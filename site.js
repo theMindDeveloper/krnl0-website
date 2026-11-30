@@ -26,7 +26,9 @@
       // panning never makes the window taller than the room its screen gives it
       const box = el.closest('.ch-media');
       const h = parseFloat(getComputedStyle(el).getPropertyValue('--h'));
-      const room = box && h && box.clientHeight ? (box.clientHeight - 18) / h : Infinity;
+      const mh = box ? parseFloat(box.style.getPropertyValue('--mh')) : 0;
+      const roomH = mh || (box ? box.clientHeight : 0);
+      const room = h && roomH ? (roomH - 18) / h : Infinity;
       const least = Math.max(s, Math.min(MIN_PAN, room));
       const pan = s < least - 0.001;
       if (pan) s = least;
@@ -161,42 +163,67 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.live').forEach((l) => { l.classList.add('is-locked'); l.classList.remove('is-active'); }); });
 
-  /* 0b. One screen per section. The bar's switch shows which screen you are on; the column of colour squares on
-         the right ticks off each screen you have seen, like a to-do list; the day plays its six hours by itself
-         until you pick one. */
+  /* 0b. One screen per section. The bar names the screen you are on and ticks off each one you have read;
+         the day plays its six hours by itself until you pick one. */
   const sheets = $$('.sheet');
-  const screensNav = $('.screens'), screensPill = $('.screens-pill'), checks = $('.checks');
+  const topbar = $('.topbar');
+  const screensNav = $('.screens'), screensPill = $('.screens-pill'), toggle = $('.screens-toggle');
   const day = $('#day');
+  const upright = matchMedia('(max-width: 860px)');
   const shownSheets = () => sheets.filter((s) => getComputedStyle(s).display !== 'none');
+  const barH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 64;
   const seen = new Set();
-  let current = null, links = [], squares = [], running = false, markedAt = -1, force = true;
-  // a square says its name when you arrive on its screen, then goes quiet so it never sits on the page's content
-  const flash = (a) => { a.classList.add('flash'); clearTimeout(a._f); a._f = setTimeout(() => a.classList.remove('flash'), 1600); };
-  const isInk = (c) => /--ink\)|#121110/i.test(c);
+  // a screen counts as read once you have stayed on it a moment, so scrolling quickly past ticks nothing
+  const READ = 1500;
+  let current = null, links = [], running = false, force = true, since = 0;
 
   // the day: six hours, one screen
   const tabs = day ? $$('.times [role="tab"]', day) : [];
   const panes = day ? $$('.panes > .ch', day) : [];
-  const daySeen = new Set();
   let at = -1, held = false, dayOn = false, spent = 0, last = 0, hover = false;
   const HOUR = 7000;
   const showHour = (i, by) => {
     i = (i + panes.length) % panes.length;
     if (at === i) return;
-    if (at >= 0) daySeen.add(panes[at].id);
     at = i;
     const p = panes[at];
+    const h0 = upright.matches ? day.offsetHeight : 0;
     ['--field', '--deep', '--on'].forEach((k) => day.style.setProperty(k, p.style.getPropertyValue(k)));
     day.classList.toggle('dark', p.dataset.ink === 'light');
     const big = $('.ch-big', day);
     if (big) big.textContent = p.dataset.time;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === at)); t.tabIndex = k === at ? 0 : -1; t.style.setProperty('--t', '0'); });
-    panes.forEach((x, k) => x.classList.toggle('is-on', k === at));
+    panes.forEach((x, k) => { x.classList.toggle('is-on', k === at); x.inert = k !== at; });
+    // held upright the screen is as tall as this hour: it eases to its new height instead of jumping
+    if (h0) {
+      clearTimeout(day._h);
+      day.style.height = '';
+      sizeDay();
+      const h1 = day.offsetHeight;
+      if (Math.abs(h1 - h0) > 2 && !calm.matches) {
+        day.style.height = h0 + 'px';
+        void day.offsetHeight;
+        day.style.transition = 'height 520ms cubic-bezier(0.16, 1, 0.3, 1), background-color 500ms ease, color 500ms ease';
+        day.style.height = h1 + 'px';
+        day._h = setTimeout(() => { day.style.height = ''; day.style.transition = ''; }, 560);
+      }
+    }
     const strip = tabs[at].parentElement;
     if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[at].offsetLeft - (strip.clientWidth - tabs[at].offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
     spent = 0;
     if (by === 'you') { held = true; frameGate.wakeShown(); }
-    tick();
+  };
+  // held upright, a window is as wide as the screen allows but never taller than the room left under its words
+  const sizeDay = () => {
+    if (!day) return;
+    $$('.panes .ch-media', day).forEach((m) => {
+      if (!upright.matches) { m.style.removeProperty('--mh'); return; }
+      const cs = getComputedStyle(day);
+      const lip = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lip')) || 20;
+      const room = innerHeight - barH() + lip - (m.getBoundingClientRect().top - day.getBoundingClientRect().top) - parseFloat(cs.paddingBottom);
+      m.style.setProperty('--mh', Math.max(160, Math.floor(room)) + 'px');
+    });
+    $$('.fit', day).forEach(fit);
   };
   if (day && panes.length) {
     frameGate.allow = (f) => !day.contains(f) || held;
@@ -220,6 +247,9 @@
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { dayOn = e.isIntersecting; last = performance.now(); if (dayOn) run(); }, { threshold: 0.6 }).observe(day);
     showHour(0);
+    sizeDay();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeDay);
+    addEventListener('load', sizeDay);
   }
   function run() {
     if (running || held || calm.matches || !dayOn) return;
@@ -237,91 +267,66 @@
     requestAnimationFrame(step);
   }
 
-  // the bar's switch and the column of squares, numbered from the screens this device shows
+  // the bar's switch, numbered from the screens this device shows
   function build() {
-    const shown = shownSheets(), total = shown.length;
+    const shown = shownSheets();
     links = [];
-    $$('a', screensNav).forEach((a) => {
-      const s = $(a.getAttribute('href'));
-      const i = shown.indexOf(s);
+    $$(':scope > a[href^="#"]', screensNav).forEach((a) => {
+      const i = shown.indexOf($(a.getAttribute('href')));
       if (i < 0) return;
       let b = $('b', a);
       if (!b) { b = document.createElement('b'); a.prepend(b); }
       b.textContent = pad(i + 1);
       links[i] = a;
     });
-    shown.forEach((s, i) => {
-      const n = $('.sheet-n', s), next = $('.sheet-next', s);
-      if (n) n.textContent = pad(i + 1) + ' / ' + total;
-      if (next) next.textContent = shown[i + 1] ? 'Next: ' + shown[i + 1].dataset.name + ' ↓' : '';
-    });
-    if (checks) {
-      checks.innerHTML = '';
-      squares = shown.map((s, i) => {
-        const c = s.dataset.c || 'var(--paper)';
-        const a = document.createElement('a');
-        a.href = '#' + s.id;
-        a.style.setProperty('--c', c);
-        if (isInk(c)) a.classList.add('ink');
-        a.innerHTML = '<span>' + pad(i + 1) + ' ' + s.dataset.name + '</span>';
-        a.setAttribute('aria-label', s.dataset.name);
-        checks.append(a);
-        if (s === day) {
-          panes.forEach((p, k) => {
-            const sub = document.createElement('a');
-            sub.href = '#' + p.id;
-            sub.className = 'sub' + (isInk(p.style.getPropertyValue('--field')) ? ' ink' : '');
-            sub.style.setProperty('--c', p.style.getPropertyValue('--field'));
-            sub.dataset.pane = String(k);
-            sub.innerHTML = '<span>' + p.dataset.time + ' ' + tabs[k].textContent.replace(p.dataset.time, '').trim() + '</span>';
-            sub.setAttribute('aria-label', p.dataset.time);
-            checks.append(sub);
-          });
-        }
-        return a;
-      });
-      checks.hidden = false;
-    }
     current = null; force = true;
     mark();
   }
-  // which screen is under the bar now; a screen counts as done once you have moved on from it
+  // which screen is under the bar now; the one you leave is ticked if you stayed on it long enough to read it
   function mark() {
     const shown = shownSheets();
-    const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 64;
+    const top = barH();
     let i = 0;
     shown.forEach((s, k) => { if (s.getBoundingClientRect().top - top < innerHeight * 0.42) i = k; });
-    const moved = current !== i, hourMoved = markedAt !== at;
-    if (current !== null && moved && shown[current]) seen.add(shown[current].id);
-    current = i; markedAt = at;
+    const moved = current !== i, now = performance.now();
+    if (moved) {
+      if (current !== null && shown[current] && now - since >= READ) seen.add(shown[current].id);
+      current = i; since = now;
+    }
     if (shown[i] === day) run();
-    links.forEach((a, k) => { if (!a || !shown[k]) return; a.classList.toggle('cur', k === i); a.classList.toggle('done', seen.has(shown[k].id) && k !== i); });
-    squares.forEach((a, k) => { if (!shown[k]) return; a.classList.toggle('cur', k === i); a.classList.toggle('done', seen.has(shown[k].id) && k !== i); });
-    if (checks) checks.classList.toggle('in-day', shown[i] === day);
-    $$('.sub', checks || document.createElement('i')).forEach((a) => {
-      const k = Number(a.dataset.pane);
-      a.classList.toggle('cur', shown[i] === day && k === at);
-      a.classList.toggle('done', daySeen.has(panes[k].id) && !(shown[i] === day && k === at));
-      if (hourMoved && shown[i] === day && k === at) flash(a);
-    });
-    if (moved && squares[i] && shown[i] !== day) flash(squares[i]);
+    links.forEach((a, k) => { if (!a || !shown[k]) return; a.classList.toggle('cur', k === i); a.classList.toggle('done', seen.has(shown[k].id) && k !== i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     const a = links[i];
-    if (a && screensPill && (moved || force)) {
+    if (toggle && a && shown[i]) {
+      $('b', toggle).textContent = pad(i + 1);
+      $('.st-name', toggle).textContent = shown[i].dataset.name || '';
+      $('.st-of', toggle).textContent = 'of ' + shown.length;
+    }
+    if (a && screensPill && (moved || force) && screensPill.offsetParent) {
       force = false;
       screensPill.style.width = a.offsetWidth + 'px';
       screensPill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
-      if (screensNav.scrollWidth > screensNav.clientWidth) screensNav.scrollTo({ left: a.offsetLeft - (screensNav.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
     }
   }
-  function tick() { if (sheets.length && links.length) mark(); }
   if (sheets.length) {
     let q = false;
     addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; mark(); }); }, { passive: true });
-    wide.addEventListener ? wide.addEventListener('change', build) : wide.addListener(build);
-    addEventListener('resize', () => { force = true; mark(); });
+    const again = () => { build(); sizeDay(); };
+    upright.addEventListener ? upright.addEventListener('change', again) : upright.addListener(again);
+    addEventListener('resize', () => { force = true; mark(); sizeDay(); });
     build();
   }
-  // a link to one hour of the day (the cube's tiles, the squares) opens that hour on the day screen
+  // on smaller screens the switch is one button that opens the list of screens
+  if (toggle && topbar) {
+    const setOpen = (on) => { topbar.classList.toggle('is-open', on); toggle.setAttribute('aria-expanded', String(on)); };
+    toggle.addEventListener('click', () => { const on = !topbar.classList.contains('is-open'); setOpen(on); if (on) { const c = $('a.cur', screensNav) || $('a', screensNav); if (c) c.focus({ preventScroll: true }); } });
+    screensNav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (topbar.classList.contains('is-open') && !topbar.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && topbar.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+    const wideBar = matchMedia('(min-width: 1380px)');
+    const shut = () => { if (wideBar.matches) setOpen(false); force = true; mark(); };
+    wideBar.addEventListener ? wideBar.addEventListener('change', shut) : wideBar.addListener(shut);
+  }
+  // a link to one hour of the day (the cube's tiles) opens that hour on the day screen
   const openHour = (id) => {
     const k = panes.findIndex((p) => p.id === id);
     if (k < 0) return false;
@@ -336,7 +341,7 @@
   });
   if (location.hash && panes.some((p) => '#' + p.id === location.hash)) requestAnimationFrame(() => openHour(location.hash.slice(1)));
 
-  // two windows in one hour: on a phone, one at a time
+  // two windows in one hour: held upright, one at a time
   $$('.win-pick').forEach((pick) => {
     const pair = $('.ch-media.pair', pick.closest('.ch'));
     if (!pair) return;
@@ -781,7 +786,7 @@
         const idx = Number(li.dataset.k), has = li.classList.contains('in');
         if (idx >= k) { li.classList.remove('in'); return; }
         if (has) return;
-        if (!calm.matches && k - prev <= 2 && was[idx] && !li.dataset.flying) {
+        if (pinned.matches && k - prev <= 2 && was[idx] && !li.dataset.flying) {
           li.dataset.flying = '1';
           fly(was[idx], li, () => { delete li.dataset.flying; if (idx < shown) li.classList.add('in'); });
         } else li.classList.add('in');
@@ -789,17 +794,25 @@
       if (count) count.textContent = String(k);
       nine.classList.toggle('all', k >= 9);
     };
-    // the scene is one screen: once most of it is in view, the apps are closed one by one, by the clock, not by the wheel
-    let playing = 0;
-    const play = () => {
-      if (playing || shown >= 9) return;
-      playing = setInterval(() => { if (shown >= 9) { clearInterval(playing); playing = 0; return; } set(shown + 1); }, 260);
+    // the screen holds still while you scroll on, and each step of the scroll closes one more app
+    const pinned = matchMedia('(min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    const pin = $('.nine-pin', nine);
+    let played = false;
+    nineStep = () => {
+      const r = nine.getBoundingClientRect();
+      if (pinned.matches) {
+        const p = clamp((barH() - r.top) / Math.max(1, r.height - pin.offsetHeight), 0, 1);
+        const k = clamp(Math.floor(p * 10.4), 0, 9);
+        return k === shown ? null : () => set(k);
+      }
+      if (calm.matches) { if (played) return null; played = true; return () => set(9); }
+      // not held still (short screens): the apps close as the list and the grid pass through the screen
+      const c = cols.getBoundingClientRect();
+      const p = clamp((innerHeight * 0.82 - c.top) / (c.height * 0.8), 0, 1);
+      const k = clamp(Math.floor(p * 9.6), 0, 9);
+      return k === shown ? null : () => set(k);
     };
-    if (calm.matches || !('IntersectionObserver' in window)) set(9);
-    else {
-      set(0);
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) setTimeout(play, 250); }, { threshold: 0.6 }).observe(nine);
-    }
+    set(pinned.matches || !calm.matches ? 0 : 9);
   }
   if ('IntersectionObserver' in window) {
     const awayWatch = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '80px 0px' });

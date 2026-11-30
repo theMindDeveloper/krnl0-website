@@ -29,7 +29,7 @@
 
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=36cdfe07fe">
+<link rel="stylesheet" href="site.css?v=ad6071f199">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KRNL0","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Timer, to-dos, habits, calendar, clock, focus sounds and analytics on one canvas, working together. Free, no account, and your plans stay on your computer.","author":{"@type":"Person","name":"theMindDeveloper","url":"https://github.com/theMindDeveloper"},"downloadUrl":"https://github.com/theMindDeveloper/krnl0/releases/latest","softwareVersion":"0.17.2"}</script>
 </head>
@@ -38,26 +38,27 @@
 
 <header class="topbar" id="top">
   <a class="brand" href="#home" aria-label="KRNL0, back to the top"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt=""><span>KRNL0</span></a>
-  <nav class="screens" aria-label="The screens of this page">
+  <button type="button" class="screens-toggle" aria-expanded="false" aria-controls="screens" aria-label="Screens of this page"><b>01</b><span class="st-name">Home</span><small class="st-of"></small><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <nav class="screens" id="screens" aria-label="The screens of this page">
     <i class="screens-pill" aria-hidden="true"></i>
     <a href="#home">Home</a>
-    <a href="#start" class="wide-only">Start</a>
+    <a href="#start">Start</a>
     <a href="#replaces">One app</a>
     <a href="#day">A day</a>
     <a href="#phone">Phone</a>
     <a href="#new">New</a>
     <a href="#faq">Questions</a>
     <a href="#get">Get it</a>
+    <span class="screens-more"><a href="download.html">How to install</a><a href="server.html">Your own server</a><a href="privacy.html">Privacy</a></span>
   </nav>
+  <a class="btn btn-sm bar-srv" href="server.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="long">Your own server</span><span class="short">Server</span></a>
   <a class="btn btn-sm bar-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a>
 </header>
-<nav class="checks" aria-label="Sections you have seen" hidden></nav>
 
 <main id="main">
 
 <!-- ═══ HERO: the cube of nine apps, and a day you can drag ═══ -->
 <section class="hero sheet" id="home" data-name="Home" data-c="var(--acid)" aria-labelledby="title">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">Home</span><span class="sheet-next"></span></header>
   <div class="hero-main">
     <div class="hero-copy">
       <h1 id="title" class="lines"><span class="line"><span data-line style="--i:0">One app</span></span> <span class="line"><span data-line style="--i:1">instead of nine.</span></span></h1>
@@ -117,8 +118,7 @@
 </section>
 
 <!-- ═══ TWO WAYS TO START ═══ -->
-<section class="start sheet wide-only" id="start" data-name="Start" data-c="var(--paper)" aria-labelledby="start-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">Start</span><span class="sheet-next"></span></header>
+<section class="start sheet" id="start" data-name="Start" data-c="var(--paper)" aria-labelledby="start-h">
   <div class="start-head">
     <h2 id="start-h">Start in a minute.</h2>
     <p>Install it on your computer. If you want your day on your phone too, add your own server.</p>
@@ -154,7 +154,6 @@
 
 <!-- ═══ ONE APP INSTEAD OF NINE ═══ -->
 <section class="nine sheet" id="replaces" data-name="One app" data-c="var(--ink)" aria-labelledby="nine-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">One app</span><span class="sheet-next"></span></header>
   <div class="nine-pin">
     <div class="nine-head">
       <h2 id="nine-h">Nine tabs closed.</h2>
@@ -195,7 +194,6 @@
 <!-- ═══ A DAY IN IT ═══ -->
 <section class="day sheet" id="day" aria-label="A day in KRNL0" data-name="A day" data-c="var(--purple)" style="--field:var(--purple);--deep:#8F6FF0;--on:var(--ink)">
   <p class="ch-big" aria-hidden="true">07:00</p>
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">A day in it</span><span class="sheet-next"></span></header>
   <div class="times" role="tablist" aria-label="Pick a time of day">
     <button type="button" role="tab" id="t-plan" aria-controls="plan" aria-selected="true" tabindex="0" style="--c:var(--purple)"><b>07:00</b><span>Plan</span><i aria-hidden="true"></i></button>
     <button type="button" role="tab" id="t-calendar" aria-controls="calendar" aria-selected="false" tabindex="-1" style="--c:var(--cyan)"><b>08:30</b><span>Calendar</span><i aria-hidden="true"></i></button>
@@ -239,10 +237,12 @@
   </article>
 
   <article class="ch ch-focus" id="focus" role="tabpanel" aria-labelledby="t-focus" data-time="10:00" data-end="13:00" style="--field:var(--acid);--deep:#B2DC38;--on:var(--ink)">
-    <div class="ch-grid duo">
-      <div class="ch-copy">
-        <p class="ch-time"><b>10:00</b> Focus</p>
-        <h2 data-rise>Press start. It records what you do.</h2>
+    <div class="ch-grid wide">
+      <div class="ch-copy row">
+        <div>
+          <p class="ch-time"><b>10:00</b> Focus</p>
+          <h2 data-rise>Press start. It records what you do.</h2>
+        </div>
         <p data-rise>The timer knows what is planned now and writes the minutes onto that task. Prefer the 25-minute rhythm? Switch to Sessions. Add rain, a fire or your own music while you work.</p>
         <div class="win-pick" role="group" aria-label="Pick a window"><button type="button" aria-pressed="true">Timer</button><button type="button" aria-pressed="false">Radio</button></div>
       </div>
@@ -299,8 +299,7 @@
 </section>
 
 <!-- ═══ ON YOUR PHONE ═══ -->
-<section class="phone sheet" id="phone" data-name="Phone" data-c="var(--purple)" aria-labelledby="phone-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">Phone</span><span class="sheet-next"></span></header>
+<section class="phone sheet" id="phone" data-name="Phone" data-c="var(--rust)" aria-labelledby="phone-h">
   <div class="phone-copy">
     <h2 id="phone-h" data-rise>Your day, on your phone too.</h2>
     <p data-rise>Keep your boards in step with a small server you run at home. Every computer you connect shows the same day, and your phone opens it in its browser. Nothing goes to anyone else's cloud.</p>
@@ -313,13 +312,10 @@
 </section>
 
 <!-- ═══ NEW ═══ -->
-<section class="news sheet" id="new" data-name="New" data-c="var(--paper)" aria-labelledby="new-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">New</span><span class="sheet-next"></span></header>
+<section class="news sheet" id="new" data-name="New" data-c="var(--cyan)" aria-labelledby="new-h">
   <div class="news-head">
-    <p class="ver-chip" data-rise>v<span data-krnl-v>0.17.2</span></p>
-    <h2 id="new-h" data-rise>What's new</h2>
-    <p data-rise>Drag to add your time, name any time you spent, and pick your own colour.</p>
-    <a class="btn btn-quiet" href="https://github.com/theMindDeveloper/krnl0/releases/latest" data-rise>All the release notes</a>
+    <h2 id="new-h" data-rise>What's new in <span data-krnl-v>0.17.2</span></h2>
+    <a class="btn btn-ink" href="https://github.com/theMindDeveloper/krnl0/releases/latest" data-rise>All the release notes</a>
   </div>
   <ul class="news-list">
     <li data-rise><b>Hold, then drag</b><span>On an iPad or a phone, hold a plan still for a moment and drag it to a new time. A quick swipe still scrolls.</span></li>
@@ -336,7 +332,6 @@
 
 <!-- ═══ QUESTIONS ═══ -->
 <section class="faq sheet" id="faq" data-name="Questions" data-c="var(--ink)" aria-labelledby="faq-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">Questions</span><span class="sheet-next"></span></header>
   <div class="faq-head"><h2 id="faq-h" data-rise>Fair questions</h2><p data-rise>Not answered here?</p><a class="btn btn-ghost" href="https://github.com/theMindDeveloper/krnl0/issues" data-rise>Ask on GitHub</a><p class="faq-line" data-rise>Free for Windows. No account. Your plans stay on your computer.</p></div>
   <div class="faq-list">
     <details open><summary>Is it free?</summary><p>Yes. KRNL0 costs nothing: no subscription, no trial, no account. The code is public, so anyone can see how it works and use it, but not to build a competing product.</p></details>
@@ -353,7 +348,6 @@
 
 <!-- ═══ DOWNLOAD ═══ -->
 <section class="cta sheet" id="get" data-name="Get it" data-c="var(--acid)" aria-labelledby="cta-h">
-  <header class="sheet-bar" aria-hidden="true"><span class="sheet-n"></span><span class="sheet-name">Get it</span><span class="sheet-next"></span></header>
   <p class="ch-big" aria-hidden="true">22:00</p>
   <div class="done-strip" data-settle aria-hidden="true"><div class="rowb"><i style="--c:var(--ink);--f:1.4;--n:0"></i><i style="--c:var(--cyan);--f:1;--n:1"></i><i style="--c:var(--rust);--f:1.8;--n:2"></i><i style="--c:var(--purple);--f:1.2;--n:3"></i><i style="--c:var(--paper);--f:1;--n:4"></i><i style="--c:var(--ink);--f:1.5;--n:5"></i></div><b>Day done: 6 of 6 plans</b></div>
   <div class="cta-in">
@@ -401,6 +395,6 @@
 
 <div class="dock" id="dock"><button type="button" class="btn btn-acid" id="dock-send">Send to my computer</button></div>
 
-<script src="site.js?v=207bcd0d5a" defer></script>
+<script src="site.js?v=ff1d93113f" defer></script>
 </body>
 </html>
