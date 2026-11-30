@@ -1117,7 +1117,7 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
   .faq.sheet details p { padding: 0 12px 10px; font-size: 15px; line-height: 1.42; }
   .cta.sheet h2 { font-size: clamp(38px, min(13vw, 8vh), 64px); }
   .cta.sheet .actions .btn { flex: 1 1 100%; min-height: 50px; }
-  .cta.sheet .actions .btn:nth-child(3) { display: none; }
+  .cta.sheet .actions > a[href*="github.com/theMindDeveloper/krnl0"]:not([data-dl]) { display: none; }
   .cta.sheet .cta-steps { display: none; }
   .cta.sheet .foot { display: grid; gap: 6px; }
   .cta.sheet .blocks { display: none; }
@@ -1167,3 +1167,28 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
 .radio-slot { border-radius: 4.5% / 4.3%; background: none; }
 .radio-slot .live { background: none; }
 .panes .win:has(img[src*="-dark"]) { background: #070707; border-color: rgba(0, 0, 0, 0.5); }
+
+/* ── phones, checked on a real iPhone (2026-11-30) ── */
+@media (max-width: 860px) {
+  /* the first screen grows with what it holds, so the Today card never slides over the words */
+  .hero.sheet { height: auto; min-height: calc(var(--sheet) + var(--lip)); }
+  .hero.sheet .hero-main { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .hero.sheet .hero-main h1 { font-size: clamp(40px, min(17cqw, 8.4svh), 96px); }
+  /* the six hours as two rows of three, all in view; the big time stays out of a phone's way */
+  .day .ch-big { display: none; }
+  .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; gap: 6px; }
+  .times button { min-width: 0; min-height: 46px; padding: 7px 10px; gap: 4px; border-radius: 11px; }
+  .times button b { font-size: 13px; }
+  .times button span { font-size: 13.5px; }
+  .times button::before { right: 8px; top: 8px; width: 10px; height: 10px; border-radius: 3px; }
+  /* what's new: the cards slide sideways only, so they are never pushed up and cut */
+  .js .news.sheet .news-list { overflow-y: hidden; overscroll-behavior-x: contain; align-items: stretch; }
+  .js .news.sheet .news-list [data-rise] { opacity: 1; transform: none; }
+  .js .news.sheet .news-list li, .js .news.sheet .news-list li:first-child { min-height: 0; }
+  .news-pager button:disabled { background: rgba(18, 17, 16, 0.16); color: rgba(18, 17, 16, 0.4); opacity: 1; }
+}
+/* send to my computer: a button on the last screen, not a pill floating over every screen */
+.dock.in-flow { position: static; inset: auto; width: 100%; padding: 0; background: none; transform: none !important; pointer-events: auto; }
+.dock.in-flow .btn { width: 100%; min-height: 50px; padding: 0 20px; border-radius: 10px; font-size: 16.5px; background: var(--ink); color: var(--acid); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
