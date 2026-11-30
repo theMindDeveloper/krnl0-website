@@ -853,9 +853,8 @@ iframe.is-live { opacity: 1; }
    screen, so there are no empty bands. The bar names the screen you are on and ticks off the ones you have read. */
 :root { --bar: 64px; --lip: 26px; --sheet: calc(100vh - var(--bar)); }
 @supports (height: 100svh) { :root { --sheet: calc(100svh - var(--bar)); } }
-html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
+html.paged { scroll-padding-top: var(--bar); }
 .paged body { background: var(--ink); }
-@media (max-height: 520px) { html.paged { scroll-snap-type: none; } }
 
 /* ── the bar: KRNL0, the screens, your own server, download ── */
 .topbar { position: sticky; top: 0; z-index: 45; height: var(--bar); display: flex; align-items: center; gap: 12px; padding: 0 var(--margin); background: var(--ink); color: var(--paper); }
@@ -1222,3 +1221,7 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
   .js .news.sheet .news-list { scroll-snap-type: x mandatory; scroll-padding: 0 var(--margin); gap: calc(var(--margin) * 2); }
   .js .news.sheet .news-list li, .js .news.sheet .news-list li:first-child { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 }
+
+/* the page settles on a screen in script (see site.js 0d), only in the direction you scroll; every screen has its real
+   size from the start, so nothing above you changes height while you scroll */
+.paged .sheet, .paged .phone, .paged .news, .paged .faq, .paged .cta, .paged .foot { content-visibility: visible; contain-intrinsic-size: none; }
