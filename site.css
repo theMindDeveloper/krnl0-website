@@ -1145,3 +1145,24 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
 @media (max-width: 560px) { .phone.sheet .phone-pics { width: min(100%, calc((var(--sheet) - 360px) / 0.95)); } }
 /* on a phone the send-link pill floats over the page; the page keeps no empty band for it */
 @media (max-width: 860px) and (pointer: coarse) { .paged body { padding-bottom: 0; } }
+
+/* ── the day's windows: pictures of the app with the parts that move, no whole app inside ── */
+.panes .live { container-type: inline-size; }
+.tick { position: absolute; z-index: 2; left: 20%; width: 61%; top: 23.5%; height: 21%; display: flex; align-items: center; justify-content: center; gap: 1.9cqw; background: #181818; color: #f3f3f1; font: 640 18.6cqw/1 var(--f-t); font-variant-numeric: tabular-nums; letter-spacing: -0.035em; padding-left: 1cqw; pointer-events: none; }
+.tick i { display: grid; gap: 4.2cqw; align-content: center; height: 100%; }
+.tick i::before, .tick i::after { content: ''; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #3d3d3d; }
+.tick b { font-weight: inherit; }
+.rain { position: absolute; z-index: 2; left: 4%; right: 4%; top: 13%; height: 42%; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.rain i { position: absolute; left: var(--x); top: -12%; width: 0.7cqw; height: 4.5cqw; border-radius: 1cqw; background: rgba(150, 185, 230, 0.55); animation: rain-fall var(--d) linear var(--t) infinite; }
+@keyframes rain-fall { to { transform: translateY(260cqw); } }
+.ch-canvas .live:not(.is-pan) { cursor: grab; touch-action: pan-y; }
+.ch-canvas .live:not(.is-pan).is-grab { cursor: grabbing; }
+.ch-canvas .live:not(.is-pan) > img { width: 118%; height: 118%; max-width: none; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
+/* changing the hour: the words fade up, then the window follows; nothing else moves at the same time */
+@media (prefers-reduced-motion: no-preference) {
+  .js .panes > .ch.is-on { animation: none; }
+  .js .panes > .ch.is-on .ch-copy { animation: pane-in 480ms var(--ease-expo) both; }
+  .js .panes > .ch.is-on .ch-media { animation: win-in 720ms var(--ease-expo) 60ms both; }
+}
+@media (prefers-reduced-motion: reduce) { .rain { display: none; } }
+@keyframes win-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }

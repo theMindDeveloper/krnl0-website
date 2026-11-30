@@ -109,7 +109,7 @@
     const far = new IntersectionObserver((entries) => entries.forEach((e) => { if (!e.isIntersecting) putAway(e.target); }), { rootMargin: touch ? '2000px 0px' : '3800px 0px' });
     $$('iframe[data-src]').forEach((f) => { near.observe(f); far.observe(f); });
   } else $$('iframe[data-src]').forEach(wake);
-  if (!manual && 'fetch' in window) {
+  if (!manual && 'fetch' in window && $('iframe[data-src]')) {
     const warm = () => {
       fetch('app/index.html').then((r) => (r.ok ? r.text() : '')).then((html) => {
         const m = /<script[^>]+src="\.\/(assets\/app-[^"]+\.js)"/.exec(html);
@@ -341,6 +341,58 @@
   });
   if (location.hash && panes.some((p) => '#' + p.id === location.hash)) requestAnimationFrame(() => openHour(location.hash.slice(1)));
 
+
+  /* 0c. The day's windows are pictures of the app with the parts that move: the timer counts, the radio rains,
+         the canvas drifts and can be dragged. No app runs inside them, so an hour shows at once. */
+  if (day) {
+    // every hour's picture is fetched once the page has loaded, so changing the hour never waits
+    const eager = () => $$('.panes img', day).forEach((im) => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
+    if (document.readyState === 'complete') setTimeout(eager, 300); else addEventListener('load', () => setTimeout(eager, 300), { once: true });
+    const tickEl = $('.tick', day);
+    if (tickEl) {
+      const [mm, ss] = $$('b', tickEl);
+      let t = 36 * 60 + 4;
+      setInterval(() => { if (document.hidden || !dayOn) return; t += 1; mm.textContent = pad(Math.floor(t / 60) % 100); ss.textContent = pad(t % 60); }, 1000);
+    }
+    const rain = $('.rain', day);
+    if (rain && !calm.matches) {
+      for (let k = 0; k < 26; k++) {
+        const i = document.createElement('i');
+        i.style.setProperty('--x', (Math.random() * 98).toFixed(1) + '%');
+        i.style.setProperty('--d', (0.9 + Math.random() * 0.9).toFixed(2) + 's');
+        i.style.setProperty('--t', (-Math.random() * 2).toFixed(2) + 's');
+        rain.append(i);
+      }
+    }
+    const cv = $('.ch-canvas .live', day);
+    if (cv) {
+      const img = $('img', cv);
+      let px = 0, py = 0, drag = null, idle = 0;
+      const room = () => ({ x: cv.clientWidth * 0.18, y: cv.clientHeight * 0.18 });
+      const put = () => { const r = room(); px = clamp(px, -r.x, 0); py = clamp(py, -r.y, 0); img.style.setProperty('--px', px.toFixed(1) + 'px'); img.style.setProperty('--py', py.toFixed(1) + 'px'); };
+      cv.addEventListener('pointerdown', (e) => {
+        if (cv.classList.contains('is-pan') || e.button) return;
+        drag = { x: e.clientX - px, y: e.clientY - py };
+        cv.classList.add('is-grab');
+        try { cv.setPointerCapture(e.pointerId); } catch (_) { /* gone */ }
+      });
+      cv.addEventListener('pointermove', (e) => { if (!drag) return; px = e.clientX - drag.x; py = e.clientY - drag.y; put(); });
+      const drop = () => { if (!drag) return; drag = null; cv.classList.remove('is-grab'); idle = performance.now(); };
+      cv.addEventListener('pointerup', drop);
+      cv.addEventListener('pointercancel', drop);
+      // left alone, the board drifts slowly, as if someone were looking around it
+      if (!calm.matches) {
+        const drift = (now) => {
+          requestAnimationFrame(drift);
+          if (drag || !dayOn || cv.classList.contains('is-pan') || !cv.closest('.ch.is-on') || now - idle < 2500) return;
+          const r = room(), k = now / 1000;
+          const tx = -r.x * (0.5 + 0.5 * Math.sin(k * 0.22)), ty = -r.y * (0.5 + 0.5 * Math.sin(k * 0.17 + 1.2));
+          px += (tx - px) * 0.02; py += (ty - py) * 0.02; put();
+        };
+        requestAnimationFrame(drift);
+      }
+    }
+  }
   // two windows in one hour: held upright, one at a time
   $$('.win-pick').forEach((pick) => {
     const pair = $('.ch-media.pair', pick.closest('.ch'));
@@ -851,7 +903,7 @@
   };
 
   /* 8. A window lies back as it comes up the page, faces you in the middle, and tips away as it leaves. */
-  const depths = $$('.depth');
+  const depths = $$('.depth').filter((d) => !d.closest('.panes'));
   const near = new Set();
   if ('IntersectionObserver' in window) {
     const watch = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); }), { rootMargin: '300px 0px' });
@@ -934,7 +986,7 @@
   }
 
   /* 10. Arrivals: the parts of a section come in once, in reading order. */
-  const arriving = $$('[data-rise], [data-settle], .ch [data-open]');
+  const arriving = $$('[data-rise], [data-settle], .ch [data-open]').filter((el) => { if (!el.closest('.panes')) return true; el.classList.add('is-in'); return false; });
   if ('IntersectionObserver' in window && !calm.matches) {
     const groups = new Map();
     arriving.forEach((el) => {
