@@ -989,7 +989,10 @@
 
   /* 10b. On a phone a Windows program cannot be installed: a bar offers to send the link to a computer. */
   const dock = $('#dock'), send = $('#dock-send');
-  if (dock && send && 'IntersectionObserver' in window) {
+  // on the paged home page it is a button on the last screen, next to the download, instead of a pill over every screen
+  const flowHome = dock && document.documentElement.classList.contains('paged') && $('#get .actions');
+  if (flowHome) { flowHome.prepend(dock); dock.classList.add('in-flow', 'is-on'); }
+  else if (dock && 'IntersectionObserver' in window) {
     const here = new Set();
     const update = () => dock.classList.toggle('is-on', !here.size);
     const io = new IntersectionObserver((entries) => {
@@ -999,6 +1002,8 @@
     [$('.hero .actions'), $('#get'), $('.foot')].filter(Boolean).forEach((el) => io.observe(el));
     here.add($('.hero .actions'));
     update();
+  }
+  if (send) {
     send.addEventListener('click', () => {
       const url = location.href.split('#')[0].replace(/index\.html$/, '');
       if (navigator.share) { navigator.share({ title: 'KRNL0', text: 'Your whole day, one canvas', url }).catch(() => {}); return; }
