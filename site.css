@@ -1155,9 +1155,6 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
 .rain { position: absolute; z-index: 2; left: 4%; right: 4%; top: 13%; height: 42%; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
 .rain i { position: absolute; left: var(--x); top: -12%; width: 0.7cqw; height: 4.5cqw; border-radius: 1cqw; background: rgba(150, 185, 230, 0.55); animation: rain-fall var(--d) linear var(--t) infinite; }
 @keyframes rain-fall { to { transform: translateY(260cqw); } }
-.ch-canvas .live:not(.is-pan) { cursor: grab; touch-action: pan-y; }
-.ch-canvas .live:not(.is-pan).is-grab { cursor: grabbing; }
-.ch-canvas .live:not(.is-pan) > img { width: 118%; height: 118%; max-width: none; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
 /* changing the hour: the words fade up, then the window follows; nothing else moves at the same time */
 @media (prefers-reduced-motion: no-preference) {
   .js .panes > .ch.is-on { animation: none; }
@@ -1166,3 +1163,7 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
 }
 @media (prefers-reduced-motion: reduce) { .rain { display: none; } }
 @keyframes win-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+/* the radio is its own rounded picture; dark windows sit on dark, so no light hairline shows round their edges */
+.radio-slot { border-radius: 4.5% / 4.3%; background: none; }
+.radio-slot .live { background: none; }
+.panes .win:has(img[src*="-dark"]) { background: #070707; border-color: rgba(0, 0, 0, 0.5); }

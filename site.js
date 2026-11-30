@@ -342,8 +342,8 @@
   if (location.hash && panes.some((p) => '#' + p.id === location.hash)) requestAnimationFrame(() => openHour(location.hash.slice(1)));
 
 
-  /* 0c. The day's windows are pictures of the app with the parts that move: the timer counts, the radio rains,
-         the canvas drifts and can be dragged. No app runs inside them, so an hour shows at once. */
+  /* 0c. The day's windows are pictures of the app with the parts that move: the timer counts, the radio rains;
+         the rest are still pictures. No app runs inside them, so an hour shows at once. */
   if (day) {
     // every hour's picture is fetched once the page has loaded, so changing the hour never waits
     const eager = () => $$('.panes img', day).forEach((im) => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
@@ -364,35 +364,8 @@
         rain.append(i);
       }
     }
-    const cv = $('.ch-canvas .live', day);
-    if (cv) {
-      const img = $('img', cv);
-      let px = 0, py = 0, drag = null, idle = 0;
-      const room = () => ({ x: cv.clientWidth * 0.18, y: cv.clientHeight * 0.18 });
-      const put = () => { const r = room(); px = clamp(px, -r.x, 0); py = clamp(py, -r.y, 0); img.style.setProperty('--px', px.toFixed(1) + 'px'); img.style.setProperty('--py', py.toFixed(1) + 'px'); };
-      cv.addEventListener('pointerdown', (e) => {
-        if (cv.classList.contains('is-pan') || e.button) return;
-        drag = { x: e.clientX - px, y: e.clientY - py };
-        cv.classList.add('is-grab');
-        try { cv.setPointerCapture(e.pointerId); } catch (_) { /* gone */ }
-      });
-      cv.addEventListener('pointermove', (e) => { if (!drag) return; px = e.clientX - drag.x; py = e.clientY - drag.y; put(); });
-      const drop = () => { if (!drag) return; drag = null; cv.classList.remove('is-grab'); idle = performance.now(); };
-      cv.addEventListener('pointerup', drop);
-      cv.addEventListener('pointercancel', drop);
-      // left alone, the board drifts slowly, as if someone were looking around it
-      if (!calm.matches) {
-        const drift = (now) => {
-          requestAnimationFrame(drift);
-          if (drag || !dayOn || cv.classList.contains('is-pan') || !cv.closest('.ch.is-on') || now - idle < 2500) return;
-          const r = room(), k = now / 1000;
-          const tx = -r.x * (0.5 + 0.5 * Math.sin(k * 0.22)), ty = -r.y * (0.5 + 0.5 * Math.sin(k * 0.17 + 1.2));
-          px += (tx - px) * 0.02; py += (ty - py) * 0.02; put();
-        };
-        requestAnimationFrame(drift);
-      }
-    }
   }
+
   // two windows in one hour: held upright, one at a time
   $$('.win-pick').forEach((pick) => {
     const pair = $('.ch-media.pair', pick.closest('.ch'));
