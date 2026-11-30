@@ -312,6 +312,70 @@
     const shut = () => { if (wideBar.matches) setOpen(false); force = true; mark(); };
     wideBar.addEventListener ? wideBar.addEventListener('change', shut) : wideBar.addListener(shut);
   }
+
+  /* 0d. Settling on a screen. When you stop scrolling, the page finishes the move you started: it lands on the
+         screen you were heading into, and only ever in the direction you were going, so scrolling up never pulls
+         you back down. Inside a screen taller than the window (the nine tabs, a tall first screen) it lets you be. */
+  if (sheets.length) {
+    let dir = 0, lastY = scrollY, from = scrollY, timer = 0, touching = false, ours = false, oursAt = 0, resting = true;
+    const SETTLE = 160;
+    const stops = () => {
+      const bar = barH(), vh = innerHeight - bar;
+      const lip = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lip')) || 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const out = [];
+      shownSheets().forEach((s, i, all) => {
+        const top = s.getBoundingClientRect().top + scrollY - bar;
+        out.push(top);
+        // a screen taller than the window can also be left resting with its own bottom in view
+        const h = s.offsetHeight - (i < all.length - 1 ? lip : 0);
+        if (h > vh + 4) out.push(top + h - vh);
+      });
+      out.push(max);
+      return out.map((y) => Math.max(0, Math.min(max, Math.round(y))));
+    };
+    const settle = () => {
+      if (touching || dir === 0 || topbar.classList.contains('is-open')) return;
+      const a = document.activeElement;
+      if (a && a.matches && a.matches('input, textarea, select')) return;
+      const y = scrollY, vh = innerHeight - barH();
+      // a nudge is not a move: the page stays where you left it
+      if (Math.abs(y - from) < vh * 0.06) return;
+      const list = stops();
+      let up = null, down = null;
+      list.forEach((s) => { if (s > y + 2 && (down === null || s < down)) down = s; if (s < y - 2 && (up === null || s > up)) up = s; });
+      // between two screens the page goes on to the next one in your direction;
+      // inside a screen taller than the window (the nine tabs) it only finishes a move that is nearly done
+      const free = (down === null ? Infinity : down) - (up === null ? -Infinity : up) > vh * 1.15;
+      let to = null;
+      if (dir > 0 && down !== null && (!free || down - y < vh * 0.4)) to = down;
+      if (dir < 0 && up !== null && (!free || y - up < vh * 0.4)) to = up;
+      if (to === null) return;
+      ours = true; oursAt = performance.now();
+      scrollTo({ top: to, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (ours) {
+        // our own glide: it ends when the page stops moving
+        if (performance.now() - oursAt > 3000) ours = false;
+        lastY = y; clearTimeout(timer); timer = setTimeout(() => { ours = false; resting = true; from = scrollY; }, SETTLE); return;
+      }
+      if (resting) { from = lastY; resting = false; }
+      if (Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      clearTimeout(timer);
+      timer = setTimeout(() => { resting = true; settle(); }, SETTLE);
+    }, { passive: true });
+    addEventListener('touchstart', () => { touching = true; ours = false; clearTimeout(timer); if (resting) from = scrollY; }, { passive: true });
+    addEventListener('touchend', () => { touching = false; clearTimeout(timer); timer = setTimeout(() => { resting = true; settle(); }, SETTLE + 60); }, { passive: true });
+    // a wheel or a key during our glide hands the page straight back to you
+    addEventListener('wheel', () => { ours = false; }, { passive: true });
+    addEventListener('keydown', () => { ours = false; });
+    // links to a screen (the switch, the menu) land exactly; nothing to finish afterwards
+    document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { dir = 0; ours = true; oursAt = performance.now(); } });
+  }
+
   // a link to one hour of the day (the cube's tiles) opens that hour on the day screen
   const openHour = (id) => {
     const k = panes.findIndex((p) => p.id === id);
