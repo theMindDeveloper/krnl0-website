@@ -348,13 +348,13 @@
     // every hour's picture is fetched once the page has loaded, so changing the hour never waits
     const eager = () => $$('.panes img', day).forEach((im) => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
     if (document.readyState === 'complete') setTimeout(eager, 300); else addEventListener('load', () => setTimeout(eager, 300), { once: true });
-    const tickEl = $('.tick', day);
+    const tickEl = $('.win-time', day);
     if (tickEl) {
       const [mm, ss] = $$('b', tickEl);
       let t = 36 * 60 + 4;
       setInterval(() => { if (document.hidden || !dayOn) return; t += 1; mm.textContent = pad(Math.floor(t / 60) % 100); ss.textContent = pad(t % 60); }, 1000);
     }
-    const rain = $('.rain', day);
+    const rain = $('.win-rain', day);
     if (rain && !calm.matches) {
       for (let k = 0; k < 26; k++) {
         const i = document.createElement('i');
