@@ -187,29 +187,15 @@
     if (at === i) return;
     at = i;
     const p = panes[at];
-    const h0 = upright.matches ? day.offsetHeight : 0;
     ['--field', '--deep', '--on'].forEach((k) => day.style.setProperty(k, p.style.getPropertyValue(k)));
     day.classList.toggle('dark', p.dataset.ink === 'light');
     const big = $('.ch-big', day);
     if (big) big.textContent = p.dataset.time;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === at)); t.tabIndex = k === at ? 0 : -1; t.style.setProperty('--t', '0'); });
     panes.forEach((x, k) => { x.classList.toggle('is-on', k === at); x.inert = k !== at; });
-    // held upright the screen is as tall as this hour: it eases to its new height instead of jumping
-    if (h0) {
-      clearTimeout(day._h);
-      day.style.height = '';
-      sizeDay();
-      const h1 = day.offsetHeight;
-      if (Math.abs(h1 - h0) > 2 && !calm.matches) {
-        day.style.height = h0 + 'px';
-        void day.offsetHeight;
-        day.style.transition = 'height 520ms cubic-bezier(0.16, 1, 0.3, 1), background-color 500ms ease, color 500ms ease';
-        day.style.height = h1 + 'px';
-        day._h = setTimeout(() => { day.style.height = ''; day.style.transition = ''; }, 560);
-      }
-    }
+    // held upright every hour keeps the screen's height (the hours share one place), so nothing below moves
     const strip = tabs[at].parentElement;
-    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[at].offsetLeft - (strip.clientWidth - tabs[at].offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    if (getComputedStyle(strip).overflowX !== 'visible' && strip.scrollWidth > strip.clientWidth + 1) strip.scrollTo({ left: tabs[at].offsetLeft - (strip.clientWidth - tabs[at].offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
     spent = 0;
     if (by === 'you') { held = true; frameGate.wakeShown(); }
   };
@@ -391,11 +377,22 @@
     pager.className = 'news-pager';
     pager.innerHTML = '<button type="button" aria-label="Previous">&#8592;</button><output aria-live="polite"></output><button type="button" aria-label="Next">&#8594;</button>';
     newsList.after(pager);
-    const [prev, out, next] = pager.children, n = newsList.children.length;
-    const upd = () => { const i = Math.round(newsList.scrollLeft / Math.max(1, newsList.clientWidth)); out.textContent = (i + 1) + ' of ' + n; prev.disabled = i <= 0; next.disabled = i >= n - 1; };
-    prev.addEventListener('click', () => newsList.scrollBy({ left: -newsList.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' }));
-    next.addEventListener('click', () => newsList.scrollBy({ left: newsList.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' }));
-    newsList.addEventListener('scroll', upd, { passive: true });
+    const [prev, out, next] = pager.children, items = [...newsList.children], n = items.length;
+    // where each card starts inside the row, measured, so a step is exactly one card
+    const stopAt = (li) => Math.min(newsList.scrollWidth - newsList.clientWidth, Math.max(0, li.getBoundingClientRect().left - newsList.getBoundingClientRect().left + newsList.scrollLeft - (parseFloat(getComputedStyle(newsList).scrollPaddingLeft) || 0)));
+    const nearest = () => { let best = 0, d = Infinity; items.forEach((li, k) => { const dd = Math.abs(stopAt(li) - newsList.scrollLeft); if (dd < d) { d = dd; best = k; } }); return best; };
+    let page = 0;
+    const upd = () => { page = nearest(); out.textContent = (page + 1) + ' of ' + n; prev.disabled = page <= 0; next.disabled = page >= n - 1; };
+    const go = (k) => { k = Math.max(0, Math.min(n - 1, k)); page = k; newsList.scrollTo({ left: stopAt(items[k]), behavior: calm.matches ? 'auto' : 'smooth' }); out.textContent = (k + 1) + ' of ' + n; prev.disabled = k <= 0; next.disabled = k >= n - 1; };
+    prev.addEventListener('click', () => go(page - 1));
+    next.addEventListener('click', () => go(page + 1));
+    // when a swipe comes to rest, it rests on a whole card
+    let rest = 0;
+    newsList.addEventListener('scroll', () => {
+      clearTimeout(rest);
+      rest = setTimeout(() => { upd(); const want = stopAt(items[page]); if (Math.abs(newsList.scrollLeft - want) > 2) newsList.scrollTo({ left: want, behavior: calm.matches ? 'auto' : 'smooth' }); }, 140);
+    }, { passive: true });
+    addEventListener('resize', () => { newsList.scrollLeft = stopAt(items[page]); upd(); });
     upd();
   }
 
