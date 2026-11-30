@@ -1192,3 +1192,33 @@ html.paged { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); }
 /* send to my computer: a button on the last screen, not a pill floating over every screen */
 .dock.in-flow { position: static; inset: auto; width: 100%; padding: 0; background: none; transform: none !important; pointer-events: auto; }
 .dock.in-flow .btn { width: 100%; min-height: 50px; padding: 0 20px; border-radius: 10px; font-size: 16.5px; background: var(--ink); color: var(--acid); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ── phones, second pass (2026-11-30) ── */
+@media (max-width: 860px) {
+  /* the first screen: one screen tall, the words behind a big cube, no day strip */
+  .hero.sheet { height: auto; min-height: calc(var(--sheet) + var(--lip)); grid-template-rows: minmax(0, 1fr); gap: 0; }
+  .hero.sheet .strip { display: none; }
+  .hero.sheet .hero-main { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; height: 100%; }
+  .hero.sheet .hero-main h1 { order: 1; position: relative; z-index: 1; margin: 0; padding: 0; font-size: clamp(38px, min(12.6cqw, 7.4svh), 84px); line-height: 0.98; will-change: transform; }
+  .hero.sheet .hero .lines [data-line], .hero.sheet .lines [data-line] { white-space: nowrap; }
+  .hero.sheet .hero-main .cube-col { order: 2; position: relative; z-index: 2; display: block; flex: 1 1 0; min-height: 210px; margin: -0.55em -16px 0; font-size: clamp(38px, min(12.6cqw, 7.4svh), 84px); will-change: transform; pointer-events: none; }
+  .hero.sheet .hero-main .cube-col .cube-scene { pointer-events: auto; }
+  .hero.sheet .cube-scene { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+  .hero.sheet .hero-main .lead { order: 3; position: relative; z-index: 3; max-width: 26ch; margin: 0; font-size: clamp(17px, 4.6vw, 20px); line-height: 1.3; }
+  .hero.sheet .hero-main .actions { order: 4; position: relative; z-index: 3; margin-top: 14px; }
+  .hero.sheet .hero-main .meta, .hero.sheet .cube-say { display: none; }
+
+  /* the day: every hour keeps the same height, so tapping an hour never moves the page */
+  .js .panes { align-items: start; }
+  .js .panes > .ch:not(.is-on) { display: grid; visibility: hidden; pointer-events: none; }
+  .js .panes .ch-media.pair { display: grid; justify-items: center; align-items: start; }
+  .js .panes .ch-media.pair > * { grid-area: 1 / 1; }
+  .js .panes .ch-media.pair > :not(.is-pick) { display: block; visibility: hidden; pointer-events: none; }
+}
+@media (max-width: 600px) {
+  .hero.sheet .hero-main h1 { font-size: clamp(36px, min(12.6cqw, 7svh), 64px); }
+  .hero.sheet .hero-main .cube-col { font-size: clamp(36px, min(12.6cqw, 7svh), 64px); }
+  /* what's new: one whole card per page, a swipe never stops between two */
+  .js .news.sheet .news-list { scroll-snap-type: x mandatory; scroll-padding: 0 var(--margin); gap: calc(var(--margin) * 2); }
+  .js .news.sheet .news-list li, .js .news.sheet .news-list li:first-child { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+}
