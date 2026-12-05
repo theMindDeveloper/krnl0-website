@@ -1,6 +1,6 @@
 /* The sub pages in the clean system: their own components, on one light page like the home page. */
 .hd .mark { display: none; }
-.sheet, .s-lime, .s-rust, .s-cyan, .s-purple, .s-ink, .sheet.os-sec, .steps-sheet, .pg-sheet, .pv-sheet { background: none; color: var(--ink); margin-top: 0; border-radius: 0; box-shadow: inset 0 1px 0 var(--line); --ink-2: #57534a; --ink-3: #8a8478; --line: rgba(22, 21, 19, 0.1); }
+.sheet, .s-lime, .s-rust, .s-cyan, .s-purple, .s-ink, .sheet.os-sec, .steps-sheet, .pg-sheet, .pv-sheet { background: none; color: var(--ink); margin-top: 0; border-radius: 0; box-shadow: inset 0 1px 0 var(--line); --ink-2: #45423b; --ink-3: #666156; --line: rgba(22, 21, 19, 0.1); }
 .pg-sheet { box-shadow: none; padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 72px); }
 .sheet::before, .sheet::after { display: none !important; }
 .ways-band { box-shadow: inset 0 1px 0 var(--line); }
@@ -32,3 +32,25 @@
 .hd .menu nav a[aria-current='page'] { background: none; }
 @media (hover: hover) { .hd .menu nav a:hover { background: var(--panel); } }
 
+/* polish round: running text at the page's body size, labels in the text face, nothing that scrolls sideways */
+:root { --t-small: 17px; }
+.step-t p, .stack .small, .os-body .small { font-size: 17px; line-height: 1.55; }
+.aib-tag { font: 600 15px/1.2 var(--f-t); }
+.aib h2 { font: 760 clamp(30px, 3.4vw, 50px)/1.02 var(--f-d); letter-spacing: -0.035em; text-wrap: balance; }
+.pv-when { font: 500 15px/1.2 var(--f-t); }
+.seg button { font-size: 15px; }
+.works span { font-size: 15px; }
+.code::after { font-size: 13px; max-width: calc(100% - 132px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tv-stage .seg { flex-wrap: wrap; overflow-x: visible; }
+.seg button { transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out); }
+.seg button:active { transform: scale(0.97); }
+/* polish round, part three: code in the site's own mono (the browser's default for <code> was winning), no label under 13px, a flat picker */
+.code code, .code-out code { font: inherit; }
+.dl-big small, .dx-plate small, .dx-ver-list li span, .habits small { font-size: 13px; }
+.seg button[aria-selected='true'], .tv-stage .seg button[aria-pressed='true'] { box-shadow: none; }
+/* polish round, part four: copy buttons a finger can hit, the typing dots at rest when motion is off, a readable line on Privacy */
+@media (pointer: coarse) { .code .s-copy { min-height: 40px; padding: 0 14px; } .seg button { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .aib .dots i { animation: none !important; } }
+.pv-body { max-width: 600px; }
+/* the small green "saved" pill: a darker green, so it passes 4.5:1 on its tint */
+.pill-s { color: #14603a; }

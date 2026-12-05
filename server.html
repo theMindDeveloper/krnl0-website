@@ -19,8 +19,8 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="paper.css?v=b04ac4801b">
-<link rel="stylesheet" href="k.css?v=c9a58c1534">
-<link rel="stylesheet" href="sub.css?v=66ef751f5a">
+<link rel="stylesheet" href="k.css?v=3541da6403">
+<link rel="stylesheet" href="sub.css?v=1d9e42d0d4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -60,8 +60,8 @@
 <section class="wrap ai-sec" aria-label="Help from your AI">
     <div class="aib" data-prompt="docker" data-seq>
       <div>
-        <p class="aib-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Stuck or unsure?</p>
-        <h3>Let your AI set this up with you</h3>
+        <p class="aib-tag">Stuck or unsure?</p>
+        <h2>Let your AI set this up with you</h2>
         <p>Copy the instructions, paste them into your AI assistant, and answer a few questions. It explains every step and waits for your OK.</p>
         <button class="copy" type="button"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy instructions for your AI</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button>
         <div class="works"><small>Paste it into</small><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>any assistant</span></div>
@@ -83,7 +83,7 @@
 
 <section class="sec" aria-labelledby="need-h">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow" data-n="01" data-in><i></i>Before you start</p><h2 id="need-h" class="h2" data-in>What you need.</h2></div>
+    <div class="sec-head"><h2 id="need-h" class="h2" data-in>What you need.</h2></div>
     <ul class="facts">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>A computer that stays on</b><span>A Raspberry Pi, a NAS, a home server or an old laptop. 64-bit Linux, or anything that runs Docker.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>KRNL0 0.13 or newer</b><span>On each computer you want in sync. On Windows the app updates itself; on a Mac it tells you when a new version is out.</span></li>
@@ -94,7 +94,7 @@
 
 <section class="sheet s-ink steps-sheet" id="install" aria-labelledby="s-h">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow" data-n="02" data-in><i></i>Set it up</p><h2 id="s-h" class="h2" data-in>Set it up in four steps.</h2><p class="lead" data-in style="--i:1">Each step says what you will see, and what to do about it.</p></div>
+    <div class="sec-head"><h2 id="s-h" class="h2" data-in>Set it up in four steps.</h2><p class="lead" data-in style="--i:1">Each step says what you will see, and what to do about it.</p></div>
     <ol class="steps">
       <li class="step" id="docker">
         <span class="step-n" aria-hidden="true">1</span>
@@ -142,7 +142,7 @@
 
 <section class="sec" aria-labelledby="know-h">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow" data-n="03" data-in><i></i>Safety</p><h2 id="know-h" class="h2" data-in>Safe by default.</h2></div>
+    <div class="sec-head"><h2 id="know-h" class="h2" data-in>Safe by default.</h2></div>
     <ul class="facts">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted, always</b><span>Every connection is HTTPS. The app checks the server's fingerprint, and its key stays in your computer's keychain. Passwords are stored only as hashes.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Your data, one folder</b><span>Everything lives in one folder on your server, with a backup every day. Nothing is sent anywhere, apart from a daily check for a new version, which you can switch off.</span></li>
@@ -153,7 +153,7 @@
 
 <section class="sec" id="cmds" aria-labelledby="cmds-h">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow" data-n="04" data-in><i></i>Commands</p><h2 id="cmds-h" class="h2" data-in>Everyday commands.</h2><p class="lead" data-in style="--i:1">Type them on the server. With Docker, put <code class="c">docker exec -it krnl0</code> in front.</p></div>
+    <div class="sec-head"><h2 id="cmds-h" class="h2" data-in>Everyday commands.</h2><p class="lead" data-in style="--i:1">Type them on the server. With Docker, put <code class="c">docker exec -it krnl0</code> in front.</p></div>
     <dl class="cmds">
       <div><dt><code>krnl0 status</code></dt><dd>Is it running, its address and fingerprint, and whether a new version is out.</dd></div>
       <div><dt><code>krnl0 doctor</code></dt><dd>Checks everything, and says how to fix what isn't right.</dd></div>
@@ -207,7 +207,7 @@
 </div></footer>
 
 <script src="ai.js?v=1806538787" defer></script>
-<script src="tabs.js?v=03d36607a4" defer></script>
+<script src="tabs.js?v=08ef8dc5ea" defer></script>
 <script src="paper.js?v=e3ac4b5c66" defer></script>
 </body>
 </html>
