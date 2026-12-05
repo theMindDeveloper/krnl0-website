@@ -20,3 +20,15 @@
 .os-sec .eyebrow, .sec-head .eyebrow { margin-bottom: 18px; }
 .faq-head .eyebrow { margin-bottom: 18px; }
 .os-body, .step { background: var(--panel) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
+
+/* a sheet that was black on the old pages is light here, so its quiet links are dark like every other */
+.s-ink .pl { background: rgba(22, 21, 19, 0.08); color: var(--ink); }
+@media (hover: hover) { .s-ink .pl:hover { background: rgba(22, 21, 19, 0.15); } }
+
+/* the top bar is the home page's bar, to the pixel: these undo what the older stylesheet of these pages adds to it */
+.hd .acts, .hd .menu + .acts { margin-left: 0; }
+.hd .menu nav { gap: 0; min-width: 210px; }
+.hd .menu nav a { font-size: inherit; background: none; transition: none; }
+.hd .menu nav a[aria-current='page'] { background: none; }
+@media (hover: hover) { .hd .menu nav a:hover { background: var(--panel); } }
+
