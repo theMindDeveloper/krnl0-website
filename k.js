@@ -18,106 +18,139 @@
     reveal.forEach((e) => io.observe(e));
   }
 
-
-  // 01, nine tabs closed: the scene stays put while the page scrolls. One by one the nine separate apps are
-  // struck through, and the part of the real app that replaces each one lights up. Parts that are not in the
-  // default layout open in the picture when their app is named: Habits, Analytics and the Canvas take the
-  // Calendar's place, the board list, the Radio and the Assistant open over it. Pointing at an app shows where
-  // it went; a window takes you to its hour in Your day.
-  const nx = $('#nx');
-  if (nx) {
-    const pin = $('.nx-pin', nx), apps = $$('.nx-app', nx), spots = $$('.nx-hot', nx), view = $('.nx-view', nx), pan = $('.nx-pan', nx),
-      num = $('.nx-n', nx), cap = $('.nx-cap span', nx), whole = $('.nx-whole', nx);
-    const W = 1280, H = 1052, N = apps.length;   // the picture, in the app's own pixels
-    const narrow = matchMedia('(max-width: 760px)');
-    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-    const order = apps.map((a) => a.dataset.k), at = (k) => order.indexOf(k);
-    const AREA = ['habit', 'calendar', 'analytics', 'canvas'];   // these share the big area on the right
-    let n = still ? N : 0, all = still, peek = null, stuck = null, wide = false, loaded = false;
-    nx.classList.add('is-live');
-    if (still) nx.classList.add('is-still');
-
-    // the cut-outs of the parts are fetched when the scene comes near
-    const load = () => { if (loaded) return; loaded = true; spots.forEach((s) => { if (s.dataset.im) s.style.setProperty('--im', `url("${s.dataset.im}")`); }); };
-    if ('IntersectionObserver' in window) new IntersectionObserver((en, io) => { if (en.some((e) => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '120% 0px' }).observe(nx); else load();
-
-    const spotOf = (k) => spots.find((s) => s.dataset.k === k);
-    // the part the picture is about right now: the one pointed at, else the one that was just struck
-    const nowKey = () => peek || stuck || (!all && n > 0 ? order[n - 1] : null);
-    const place = () => {
-      if (!narrow.matches) { pan.style.transform = ''; pan.style.removeProperty('--z'); return; }
-      const b = view.getBoundingClientRect();
-      if (!b.width) return;
-      // a small screen shows a slice of the picture near the app's real size
-      const FW = Math.min(W, Math.max(438, b.width / 0.9)), FH = Math.min(H, (FW * b.height) / b.width), panH = (b.width * H) / W;
-      if (wide) { pan.style.setProperty('--z', 1); pan.style.transform = `translate(0, ${Math.max(0, (b.height - panH) / 2)}px) scale(1)`; return; }
-      const z = W / FW, s = nowKey() && spotOf(nowKey());
-      let fx = 0, fy = 0;
-      if (s) {
-        const [x, y, w, h] = s.dataset.r.split(',').map(Number);
-        // a wide part that reads from the left (names, then their rows) is shown from its left edge
-        fx = clamp(s.hasAttribute('data-left') && w > FW ? x - 10 : x + w / 2 - FW / 2, 0, W - FW);
-        fy = clamp(h > FH - 24 ? y - 12 : y + h / 2 - FH / 2, 0, H - FH);
-      }
-      pan.style.setProperty('--z', z);
-      pan.style.transform = `translate(${(-fx / W) * 100 * z}%, ${(-fy / H) * 100 * z}%) scale(${z})`;
-    };
-    const show = () => {
-      const k = nowKey(), s = k && spotOf(k), pointed = !!(peek || stuck);
-      // of the parts that share the big area, the one struck last is the one showing
-      const area = all ? null : AREA.filter((a) => at(a) < n).pop();
-      if (s && s.dataset.im) load();
-      nx.classList.toggle('is-all', all);
-      nx.classList.toggle('has-hot', pointed && !!s);
-      apps.forEach((a, i) => { a.classList.toggle('is-out', i < n); a.classList.toggle('is-hot', !!s && a.dataset.k === k); });
-      spots.forEach((el) => {
-        const key = el.dataset.k, lit = el.classList.contains('is-pop') ? el === s
-          : el.classList.contains('is-part') ? key === area || el === s
-          : all || at(el.dataset.with || key) < n;
-        el.classList.toggle('is-lit', lit);
-        el.classList.toggle('is-hot', el === s);
-      });
-      const count = `${n} of ${N}`, line = s ? s.dataset.line : 'in one place.';
-      if (num.textContent !== count) num.textContent = count;
-      if (cap.textContent !== line) { cap.textContent = line; cap.classList.remove('is-new'); void cap.offsetWidth; cap.classList.add('is-new'); }
-      place();
-    };
+  // 01, one canvas: the real app taken apart into its windows, each floating over the board on hairline legs.
+  // Scrolling is the only thing that drives it: the windows land one by one and the count of separate apps
+  // falls to one canvas; on a wide screen the view then turns to face the app as it really looks.
+  // A window is also a link to its hour in Your day.
+  const asm = $('#asm');
+  if (asm) {
+    const pin = $('.asm-pin', asm), scene = $('.asm-scene', asm), brd = $('.asm-board', asm), count = $('.asm-count', asm);
+    const BW = 1600, BH = 976, RZ = -33, RX = 53, D = 3600, RAD = Math.PI / 180, PAD = 0.94;
+    const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => v * v * (3 - 2 * v);
+    const wins = $$('.asm-w', brd).map((el, i) => {
+      const n = (k) => parseFloat(el.style.getPropertyValue(k));
+      const w = { el, i, x: n('--x'), y: n('--y'), w: n('--w'), h: n('--h'), lift: +el.dataset.lift, landed: null, f: 0, z: 0, dx: 0, dy: 0, sock: $(`.asm-s[data-k="${el.dataset.k}"]`, brd) };
+      // it floats straight above its own outline on the board, so each of its legs comes down on that outline's corner
+      w.ox = 0; w.oy = 0;
+      return w;
+    });
+    // a screen too low to hold the words and the picture together gets the finished app, standing still
+    const low = matchMedia('(max-height: 560px)');
+    // On a phone or an upright screen the picture is not held in place: it sits in the page and plays as it scrolls up the screen.
+    const flow = matchMedia('(max-width: 760px), (orientation: portrait)');
+    let quiet = still || low.matches;
+    asm.classList.add('is-live');
+    asm.classList.toggle('is-still', quiet);
+    scene.style.perspective = `${D}px`;
+    let p = quiet ? 1 : 0, pT = p, SW = 0, SH = 0, seen = false, raf = 0, openNow = -1, drawn = '';
+    const size = () => { SW = scene.clientWidth; SH = scene.clientHeight; drawn = ''; };
     const read = () => {
-      if (still) return;
-      const r = nx.getBoundingClientRect(), span = r.height - pin.offsetHeight, top = bar ? bar.offsetHeight : 0;
-      const p = span > 4 ? clamp((top - r.top) / span) : 1;
-      const nn = clamp(Math.floor(p * (N + 1.6) + 0.5), 0, N), aa = p >= (N + 0.9) / (N + 1.6);
-      if (nn !== n || aa !== all) { n = nn; all = aa; show(); }
+      if (quiet) { p = pT = 1; return; }
+      if (flow.matches) {
+        // it starts once most of the picture is on the screen, and is whole when the picture sits in the middle of the screen
+        // (or, on a screen too short for that, when the heading reaches the top bar)
+        const r = scene.getBoundingClientRect(), bar = document.querySelector('.hd'), top = (bar ? bar.offsetHeight : 68) + 16;
+        const mid = top - 16 + (innerHeight - top + 16 - r.height) / 2;
+        const start = innerHeight - r.height * 0.6, end = Math.max(top - 8, Math.min(start - 180, Math.max(mid, top + (r.top - pin.getBoundingClientRect().top))));
+        pT = clamp((start - r.top) / (start - end));
+        return;
+      }
+      const r = asm.getBoundingClientRect(), span = r.height - pin.offsetHeight;
+      pT = span > 0 ? clamp((parseFloat(getComputedStyle(pin).top) - r.top) / span) : 1;
     };
-    const go = (pane) => {
-      const tab = document.getElementById('tab-' + pane), day = document.getElementById('day');
+
+    // Where a point of the board lands on the screen for a given camera, the same sum the browser does.
+    const fit = (pts, cz, sz, cx, sx) => {
+      let s = 1, tx = 0, ty = 0;
+      for (let pass = 0; pass < 7; pass++) {
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const [x, y, z] of pts) {
+          const a = x * cz - y * sz, b = x * sz + y * cz, v = b * cx - z * sx, d = b * sx + z * cx;
+          const k = pass ? D / (D - d * s) : 1, px = (tx + a * s) * k, py = (ty + v * s) * k;
+          if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+        }
+        s *= Math.min(SW * PAD / (x1 - x0), SH * PAD / (y1 - y0));
+        if (pass) { tx -= (x0 + x1) / 2; ty -= (y0 + y1) / 2; }
+      }
+      return [s, tx, ty];
+    };
+
+    const frame = (now) => {
+      raf = 0;
+      if (!SW || !SH) size();
+      if (!SW || !SH) return;
+      // the picture follows the scroll with a little give, so a mouse wheel's steps come out as one motion
+      p += (pT - p) * (quiet ? 1 : 0.2);
+      if (Math.abs(pT - p) < 0.0004) p = pT;
+      const t = now / 1000, e = clamp(p / 0.92);
+      // The windows land one by one, then the view turns to face the app. Drawn small, they float a little higher so the legs still show.
+      const high = SW < 620 ? 1.4 : 1, L1 = 0.7, CA = 0.56, turn = ease(clamp((e - CA) / (1 - CA)));
+      const rz = RZ * (1 - turn), rx = RX * (1 - turn), step = (L1 - 0.04 - 0.2) / (wins.length - 1);
+      const pts = [[-BW / 2, -BH / 2, 0], [BW / 2, -BH / 2, 0], [-BW / 2, BH / 2, 0], [BW / 2, BH / 2, 0]];
+      let open = 0, moving = p !== pT;
+      for (const w of wins) {
+        const f = ease(clamp((e - 0.04 - w.i * step) / 0.2));
+        w.f = f; w.z = w.lift * high * (1 - f); w.dx = w.ox * (1 - f); w.dy = w.oy * (1 - f);
+        const l = w.x + w.dx - BW / 2, u = w.y + w.dy - BH / 2;
+        pts.push([l, u, w.z], [l + w.w, u, w.z], [l, u + w.h, w.z], [l + w.w, u + w.h, w.z]);
+        if (f < 1) moving = true;
+        const landed = f > 0.985;
+        if (!landed) open++;
+        if (landed !== w.landed) {
+          const first = w.landed === null;
+          w.landed = landed;
+          if (landed && !first && !quiet && w.el.animate) w.el.animate([{ boxShadow: '0 0 0 0 rgba(201, 241, 88, 0.9)' }, { boxShadow: '0 0 0 30px rgba(201, 241, 88, 0)' }], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        }
+      }
+      const [s, tx, ty] = fit(pts, Math.cos(rz * RAD), Math.sin(rz * RAD), Math.cos(rx * RAD), Math.sin(rx * RAD));
+      // once every window is down, the rest of the app (its top bar, its edges) fades in under them
+      const whole = ease(clamp((e - L1) / 0.08));
+      const key = `${s.toFixed(4)}|${tx.toFixed(1)}|${ty.toFixed(1)}|${rz.toFixed(2)}|${rx.toFixed(2)}|${whole.toFixed(3)}`;
+      if (key !== drawn || moving) {
+        drawn = key;
+        brd.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, ${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        brd.style.setProperty('--c', whole.toFixed(3));
+        // the hairlines keep their weight on the screen however small the board is drawn
+        brd.style.setProperty('--hw', `${Math.max(1.5, 1.15 / s).toFixed(2)}px`); brd.style.setProperty('--lw', `${Math.max(2.4, 1.25 / s).toFixed(2)}px`);
+        for (const w of wins) {
+          const bob = quiet ? 0 : Math.sin(t * 0.9 + w.i * 1.7) * 8 * (1 - w.f), z = Math.max(0, w.z + bob) + 1;   // a landed window lies a hair above the board, so a tap finds the window and not the board under it
+          w.el.style.transform = `translate3d(${w.dx.toFixed(1)}px, ${w.dy.toFixed(1)}px, ${z.toFixed(1)}px)`;
+          w.el.style.setProperty('--z', z.toFixed(1));
+          w.el.style.setProperty('--l', (1 - w.f).toFixed(2));
+          w.sock.style.opacity = (1 - w.f).toFixed(2);
+        }
+      }
+      if (open !== openNow) {
+        openNow = open;
+        count.textContent = open ? `${open} separate app${open > 1 ? 's' : ''}` : 'One canvas';
+        asm.classList.toggle('is-one', !open);
+      }
+      // the windows that still float bob a little, so the picture keeps drawing while it is in view
+      if (seen && moving && !quiet) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    // a tap anywhere on a window opens its hour; the board is asked which window lies under the finger
+    const go = (el) => {
+      const tab = document.getElementById('tab-' + el.dataset.go), day = document.getElementById('day');
       if (tab) tab.click();
       if (day) day.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     };
-    [...apps, ...spots].forEach((el) => {
-      const k = el.dataset.k;
-      el.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') { peek = k; show(); } });
-      el.addEventListener('pointerleave', () => { if (peek === k) { peek = null; show(); } });
-      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { peek = k; show(); } });
-      el.addEventListener('blur', () => { if (peek === k) { peek = null; show(); } });
-      el.addEventListener('click', (ev) => {
-        if (el.dataset.go && !narrow.matches) { ev.preventDefault(); go(el.dataset.go); return; }
-        if (el.dataset.go) ev.preventDefault();
-        stuck = stuck === k ? null : k;
-        if (stuck && wide) setWide(false);
-        show();
-      });
+    brd.addEventListener('click', (ev) => {
+      let el = ev.target.closest && ev.target.closest('.asm-w');
+      if (!el && ev.clientX + ev.clientY > 0) el = document.elementsFromPoint(ev.clientX, ev.clientY).find((x) => x.classList && x.classList.contains('asm-w'));
+      if (!el) return;
+      ev.preventDefault(); go(el);
     });
-    const setWide = (v) => { wide = v; whole.setAttribute('aria-pressed', String(v)); whole.textContent = v ? 'Closer' : 'Whole app'; nx.classList.toggle('is-wide', v); };
-    whole.hidden = false;
-    whole.addEventListener('click', () => { setWide(!wide); if (wide) stuck = null; show(); });
-
-    addEventListener('scroll', read, { passive: true });
-    addEventListener('resize', () => { read(); show(); });
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(view);
-    if (narrow.addEventListener) narrow.addEventListener('change', show);
-    read(); show();
+    addEventListener('scroll', () => { read(); kick(); }, { passive: true });
+    addEventListener('resize', () => { size(); read(); kick(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { size(); kick(); }).observe(scene);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) kick(); }).observe(asm); else seen = true;
+    const mode = () => { quiet = still || low.matches; asm.classList.toggle('is-still', quiet); size(); read(); kick(); };
+    if (low.addEventListener) { low.addEventListener('change', mode); flow.addEventListener('change', mode); }
+    size(); read(); kick();
   }
+
   // Pictures on rendered screens: the studio render has blank screens, and each real screen picture is laid
   // exactly into the four corners Blender reported for it, so it stays sharp at any size.
   const homography = (w, h, p) => {
@@ -200,6 +233,17 @@
     look();
   }
 
+  // The closing panel: two weeks of one habit. Every day is a button; a tap ticks it or clears it, and the count follows.
+  const hab = $('#hab');
+  if (hab) {
+    const days = $$('.hab-d', hab), n = $('.hab-n b', hab);
+    days.forEach((d) => d.addEventListener('click', () => {
+      const on = d.getAttribute('aria-pressed') !== 'true';
+      d.setAttribute('aria-pressed', String(on));
+      d.classList.remove('is-pop'); if (on && !still) { void d.offsetWidth; d.classList.add('is-pop'); }
+      n.textContent = days.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
+    }));
+  }
   // Your day: six hours, one window at a time. It plays on its own until you pick one.
   const tabsEl = $('.tabs[role="tablist"]');
   if (tabsEl) {
