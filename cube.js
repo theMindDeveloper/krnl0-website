@@ -67,12 +67,13 @@
     // the cube is as big as the first screen allows, never bigger than its column
     const size = () => {
       const col = scene.parentElement;
-      const cs = getComputedStyle(hero);
       const kw = col.clientWidth / (wide.matches ? 624 : 600);
-      let kh = wide.matches ? (innerHeight * 0.5) / 610 : col.clientHeight / 610;
+      let kh = col.clientHeight / 610;
       if (wide.matches) {
-        const strip = $('#strip');
-        const room = innerHeight - hero.offsetTop - (strip ? strip.offsetHeight : 0) - parseFloat(cs.rowGap) - parseFloat(cs.paddingBottom)
+        // the first screen, less the bar, the panel's own padding and the caption under the cube
+        const inner = $('.hero-in', hero) || hero, ps = getComputedStyle(inner);
+        const screen = Math.min(innerHeight - hero.offsetTop - 8, 820);
+        const room = screen - (parseFloat(ps.paddingTop) || 0) - (parseFloat(ps.paddingBottom) || 0)
           - (say ? say.offsetHeight : 0) - (parseFloat(getComputedStyle(col).rowGap) || 0);
         kh = room / 610;
       }

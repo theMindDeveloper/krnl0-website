@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRNL0 on TRMNL: your day on an e-ink screen</title>
+<meta name="description" content="Put your day on the wall. A TRMNL e-ink screen shows what you are doing now, today's calendar, your to-dos and habits, from your own KRNL0 server.">
+<link rel="icon" href="assets/krnl0-logo-128.png">
+<meta name="theme-color" content="#f3f0e6">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KRNL0">
+<meta property="og:url" content="https://krnl0.com/trmnl.html">
+<link rel="canonical" href="https://krnl0.com/trmnl.html">
+<meta property="og:title" content="KRNL0 on TRMNL: your day on an e-ink screen">
+<meta property="og:description" content="What you are doing now, today's calendar, your to-dos and habits, on an e-ink screen in the hall. From your own KRNL0 server.">
+<meta property="og:image" content="https://krnl0.com/assets/og-3.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="apple-touch-icon" href="assets/krnl0-logo-180.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/trmnl/device-straight.webp" as="image">
+<link rel="stylesheet" href="paper.css?v=b04ac4801b">
+<link rel="stylesheet" href="k.css?v=9db48bb7a5">
+<link rel="stylesheet" href="sub.css?v=60a2094eb0">
+<link rel="stylesheet" href="eink.css?v=5ae7e254c3">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="top"><div class="wrap hd-in">
+  <a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a>
+  <nav class="links" aria-label="Site"><a href="index.html">The app</a><a href="download.html">Install</a><a href="server.html">Your server</a><a href="trmnl.html" aria-current="page">E-ink screen</a></nav>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site"><a href="index.html">The app</a><a href="download.html">Install</a><a href="server.html">Your server</a><a href="trmnl.html" aria-current="page">E-ink screen</a></nav></details>
+  <div class="acts"><a class="gh" href="https://github.com/theMindDeveloper/krnl0" aria-label="KRNL0 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.98c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg></a><a class="btn btn-sm btn-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a></div>
+</div></header>
+
+
+
+<main id="main" class="pg">
+
+<section class="sheet s-cyan pg-sheet" aria-labelledby="tv-h">
+  <div class="wrap pg-hero tv-hero">
+    <div>
+      <h1 id="tv-h" class="display" data-in>Your day on the wall.</h1>
+      <p class="lead" data-in style="--i:1">A TRMNL e-ink screen shows what you are doing now, today's calendar, your to-dos and habits. It reads them from your own KRNL0 server and updates by itself.</p>
+      <div class="acts" data-in style="--i:2">
+        <a class="btn" href="#setup">Set it up</a>
+      </div>
+    </div>
+    <div class="tv-stage">
+      <figure class="dv" id="dv-hero" data-dv data-auto="6500" data-w="1392" data-h="869" data-corners="109.3,131.44,1272.7,131.44,1254.36,767.92,127.64,767.92">
+        <img class="dv-img" src="assets/trmnl/device-straight.webp" width="1392" height="869" alt="">
+        <div class="dv-scr"><img src="assets/trmnl/look-today.webp" width="1600" height="960" alt="Today: focus on Write the methods section until 09:37, the next events, five to-dos and four habits"></div>
+      </figure>
+      <div class="dv-looks seg" data-for="dv-hero" role="group" aria-label="Pick a screen">
+        <button type="button" aria-pressed="true" data-src="assets/trmnl/look-today.webp" data-alt="Today: focus now, the next events, to-dos and habits">Today<i></i></button>
+        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-clock.webp" data-alt="Day clock: two 12-hour dials with every block of the day">Day clock<i></i></button>
+        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-calendar.webp" data-alt="Calendar: today on the whole screen">Calendar<i></i></button>
+        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-week.webp" data-alt="Week: Monday to Sunday side by side">Week<i></i></button>
+        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-overview.webp" data-alt="Overview: the morning dial, focus, calendar, to-dos and habits">Overview<i></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ai-sec" aria-label="Help from your AI">
+    <div class="aib" data-prompt="trmnl" data-seq>
+      <div>
+        <p class="aib-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Stuck or unsure?</p>
+        <h3>Let your AI set this up with you</h3>
+        <p>Copy the instructions, paste them into your AI assistant, and answer a few questions. It explains every step and waits for your OK.</p>
+        <button class="copy" type="button"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy instructions for your AI</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button>
+        <div class="works"><small>Paste it into</small><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>any assistant</span></div>
+        <div class="after">
+          <ol><li><b>Open your AI</b>Any assistant you already use.</li><li><b>Paste</b>Then press send.</li><li><b>Answer</b>It asks a few short questions.</li></ol>
+          <button class="peek" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Read exactly what you copied</button>
+          <pre class="prompt"></pre>
+        </div>
+      </div>
+      <div class="chat" aria-label="An example of what happens in your AI assistant">
+        <div class="chat-top"><i></i><i></i><i></i><span>your AI assistant</span></div>
+        <div class="b you">[you paste the instructions]</div>
+        <div class="b ai">Hi. First: do you use Terminus at home, or TRMNL's own service?<div class="chips"><span>Terminus</span><span>Not sure</span></div></div>
+        <div class="b ai">Not sure is fine. Open your screen's settings and tell me what it says under Server.</div>
+        <div class="b ai dots"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+</section>
+
+<section class="sheet s-ink steps-sheet" id="setup" aria-labelledby="setup-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow" data-n="01" data-in><i></i>Set it up</p>
+      <h2 id="setup-h" class="h2" data-in>Set it up in four steps.</h2>
+      <p class="lead" data-in style="--i:1">You need a TRMNL or another 800 × 480 e-ink screen, <a class="pl" href="server.html">your KRNL0 server</a> 0.3 or newer, and KRNL0 0.19 or newer on your computer.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <div class="step-t"><h3 class="h3">Turn on views on your server</h3><p>Once. They are off until you turn them on.</p></div>
+        <div data-tabs>
+          <div class="seg" role="tablist" aria-label="How your server runs"><button type="button" role="tab" aria-selected="true">Docker</button><button type="button" role="tab" aria-selected="false">Linux</button></div>
+          <div class="code" data-label="on the server" role="tabpanel"><pre><code><em>$ </em>docker exec -it krnl0 krnl0 config set viewsApi on
+<em>$ </em>cd ~/krnl0
+<em>$ </em>docker compose restart</code></pre><button class="s-copy" type="button" data-copy="docker exec -it krnl0 krnl0 config set viewsApi on&#10;cd ~/krnl0&#10;docker compose restart"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
+          <div class="code" data-label="on the server" role="tabpanel" hidden><pre><code><em>$ </em>krnl0 config set viewsApi on
+<em>$ </em>sudo systemctl restart krnl0</code></pre><button class="s-copy" type="button" data-copy="krnl0 config set viewsApi on&#10;sudo systemctl restart krnl0"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <div class="step-t"><h3 class="h3">Make a key for the screen</h3><p>In KRNL0, open Settings, then Connected services, then New key. Name it after the screen, tick Today and Week, and press Make the key. Copy the key and the address: the key is shown only once.</p></div>
+        <figure class="form" aria-label="KRNL0's Connected services, making a key called Hall screen">
+          <span class="form-row"><b>Name</b><span class="form-f">Hall screen</span></span>
+          <span class="form-row"><b>What it can read</b><span class="form-checks"><span><i class="on"></i>Today</span><span><i class="on"></i>Week</span><span><i></i>Timer</span></span></span>
+          <span class="form-row"><b>Key</b><span class="form-f mono">k0v_7Rk2····················</span></span>
+          <span class="form-row"><b>Address</b><span class="form-f mono">https://192.168.1.20:8443/api/v1/views/today</span></span>
+        </figure>
+      </li>
+      <li class="step step-wide">
+        <span class="step-n" aria-hidden="true">3</span>
+        <div class="step-t"><h3 class="h3">Let Terminus trust your server</h3><p>Terminus connects over HTTPS. Use your own domain or Tailscale, or add your server's certificate from <code class="c">https://&lt;server&gt;:8443/ca.crt</code> to the machine Terminus runs on. <a class="pl" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md">How to add it</a></p></div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">4</span>
+        <div class="step-t"><h3 class="h3">Connect the screen</h3><p>With Terminus, one command makes a screen for each look and a playlist. It asks for your Terminus login, your server's address and the key.</p></div>
+        <div data-tabs>
+          <div class="seg" role="tablist" aria-label="Which service draws your screen"><button type="button" role="tab" aria-selected="true">Terminus</button><button type="button" role="tab" aria-selected="false">TRMNL's service</button></div>
+          <div class="code" data-label="on the machine Terminus runs on" role="tabpanel"><pre><code><em>$ </em>git clone https://github.com/theMindDeveloper/krnl0-trmnl
+<em>$ </em>cd krnl0-trmnl
+<em>$ </em>node scripts/terminus-setup.mjs</code></pre><button class="s-copy" type="button" data-copy="git clone https://github.com/theMindDeveloper/krnl0-trmnl&#10;cd krnl0-trmnl&#10;node scripts/terminus-setup.mjs"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
+          <div class="plain" role="tabpanel" hidden><p>In TRMNL, add a Private Plugin with the Polling strategy. Use the address as the polling URL, <code class="c">authorization=Bearer k0v_…</code> as the header, and a file from <a class="pl" href="https://github.com/theMindDeveloper/krnl0-trmnl/tree/main/templates/trmnl">templates/trmnl</a> as the markup.</p></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="questions" aria-labelledby="q-h">
+  <div class="wrap faq">
+    <div class="faq-head"><p class="eyebrow" data-n="02" data-in><i></i>Questions</p><h2 id="q-h" class="h2" data-in>Good to know.</h2><p class="lead" data-in style="--i:1">Stuck?<a class="btn btn-2 btn-sm" href="https://github.com/theMindDeveloper/krnl0-trmnl/issues">Ask on GitHub</a></p></div>
+    <div class="qa">
+      <details open><summary>Does my day leave my home?</summary><p>Not with Terminus: everything stays on your own machines. With TRMNL's service, your day and the key pass through TRMNL's servers, and your KRNL0 server must be reachable from the internet.</p></details>
+      <details><summary>Can the screen change anything?</summary><p>No. Its key can only read your day, never notes, files or other boards. Delete the key in Settings and the screen stops at once.</p></details>
+      <details><summary>How fast does it update?</summary><p>Terminus fetches your day every minute. The screen shows it when it wakes, as often as its refresh rate in Terminus says. Its button wakes it at once.</p></details>
+      <details><summary>Which screens work?</summary><p>A TRMNL, or any 800 × 480 e-ink screen that Terminus or TRMNL's service can drive.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<section class="ways-band" aria-labelledby="ways-h"><div class="wrap"><h2 id="ways-h" class="h3">Three ways to use KRNL0</h2></div><nav class="wrap ways" aria-labelledby="ways-h"><a href="download.html" style="--g:#c9f158"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 27h8M16 22v5M16 10v7M13 14l3 3 3-3"/></svg><b>Install</b><span>Windows, Mac and Linux</span></a><a href="server.html" style="--g:#a78bfa"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2.5"/><rect x="5" y="18" width="22" height="9" rx="2.5"/><path d="M10 9.5h.01M10 22.5h.01M15 9.5h7M15 22.5h7"/></svg><b>Your server</b><span>Your phone and every computer</span></a><a href="trmnl.html" style="--g:#22d3ee" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="3"/><path d="M12 27h8M8 11h9M8 15h12M8 19h6"/></svg><b>E-ink screen</b><span>Your day on a TRMNL</span></a></nav></section>
+</main>
+
+<footer class="ft" aria-label="KRNL0"><div class="wrap">
+  <div class="ft-in">
+    <div class="ft-brand"><a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a><p>Your whole day on one canvas. Free, and built in public.</p></div>
+    <div><h3>The app</h3><ul>
+      <li><a href="index.html#day">A day in it</a></li>
+      <li><a href="index.html#everywhere">Phone and wall</a></li>
+      <li><a href="index.html#new">What's new</a></li>
+      <li><a href="index.html#faq">Questions</a></li>
+    </ul></div>
+    <div><h3>Get it</h3><ul>
+      <li><a href="download.html#windows">For Windows</a></li>
+      <li><a href="download.html#mac">For Mac</a></li>
+      <li><a href="download.html#linux">For Linux</a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/releases">Every release<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
+    <div><h3>Your server</h3><ul>
+      <li><a href="server.html">What it does</a></li>
+      <li><a href="server.html#install">Install it</a></li>
+      <li><a href="server.html#phone">Open it on your phone</a></li>
+      <li><a href="trmnl.html">E-ink screen</a></li>
+    </ul></div>
+    <div><h3>Source and help</h3><ul>
+      <li><a href="https://github.com/theMindDeveloper/krnl0">KRNL0 on GitHub<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/issues">Report a problem<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
+  </div>
+  <div class="ft-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.19.0</span></span></div>
+</div></footer>
+
+<script src="ai.js?v=1806538787" defer></script>
+<script src="eink.js?v=06308110c7" defer></script>
+<script src="tabs.js?v=03d36607a4" defer></script>
+<script src="paper.js?v=e3ac4b5c66" defer></script>
+</body>
+</html>

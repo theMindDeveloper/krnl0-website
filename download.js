@@ -21,7 +21,8 @@
   const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   const phone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1);
   const detected = /Win/i.test(plat) || /Windows/i.test(ua) ? 'windows' : /Mac/i.test(plat) || /Mac OS X/i.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) && !/Android/i.test(ua) ? 'linux' : 'windows';
-  const os = phone ? 'windows' : detected;
+  const fromHash = () => { const h = location.hash.slice(1); return OSES.includes(h) ? h : null; };
+  let os = fromHash() || (phone ? 'windows' : detected);
   if (phone) { const p = $('.dx-phone'); if (p) p.hidden = false; }
   if (!phone) $$('.dx-plate').forEach((p) => p.classList.toggle('is-yours', p.dataset.os === os));
 
@@ -46,8 +47,8 @@
     $$('[role="option"]', list).forEach((o, j) => o.setAttribute('aria-selected', String(j === i)));
     // the big button: this computer's file for the chosen version
     const mine = r.files[os];
-    if (mine) { go.href = mine.url; k('go-t').textContent = `Download for ${NAME[os]}`; k('meta').textContent = `${r.tag} · ${mine.size} · ${mine.name}`; }
-    else { go.href = r.page; k('go-t').textContent = 'See this release'; k('meta').textContent = `${r.tag} has no ${NAME[os]} file yet. Pick another version.`; }
+    if (mine) { go.href = mine.url; k('go-t').textContent = `Download for ${NAME[os]}`; const m = k('meta'), f = document.createElement('span'); m.textContent = `${r.tag} · ${mine.size}`; f.className = 'dl-file'; f.textContent = ` · ${mine.name}`; m.append(f); }
+    else { go.href = r.page; k('go-t').textContent = 'See this release'; k('meta').textContent = `No ${NAME[os]} file yet`; }
     // each system: its plate and its section
     OSES.forEach((o) => {
       const f = r.files[o], alt = f ? null : newest(o), sec = document.getElementById(o), plate = $(`.dx-plate[data-os="${o}"]`);
@@ -94,6 +95,19 @@
     const first = rels.findIndex((r) => r.files[os]);              // start on the newest version this computer can use
     show(first < 0 ? 0 : first);
   };
+
+  // only the chosen computer is shown: its card, its steps, its AI help
+  const choose = (o) => {
+    os = o;
+    $$('.dx-plate').forEach((p) => { p.hidden = p.dataset.os !== o; });
+    OSES.forEach((s) => { const sec = document.getElementById(s); if (sec) sec.hidden = s !== o; });
+    $$('.os-other button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.os === o)));
+    setIcon(o); k('go-t').textContent = `Download for ${NAME[o]}`;
+    if (releases.length) show(cur);
+  };
+  $$('.os-other button').forEach((b) => b.addEventListener('click', () => { choose(b.dataset.os); history.replaceState(null, '', '#' + b.dataset.os); }));
+  addEventListener('hashchange', () => { const h = fromHash(); if (h) choose(h); });
+  choose(os);
 
   // GitHub's answer is kept for an hour, so moving around the site doesn't ask again
   try { const c = JSON.parse(sessionStorage.getItem('krnl-rels') || 'null'); if (c && Date.now() - c.at < 36e5) { fill(c.rels); return; } } catch (_) {}

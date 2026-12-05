@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" class="paged">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KRNL0: your whole day on one canvas</title>
 <meta name="description" content="KRNL0 puts your timer, to-do list, habits, calendar, clock, focus sounds and time analytics on one canvas, working together. Free, no account, and your plans stay on your computer.">
 <link rel="icon" href="assets/krnl0-logo-128.png">
-<meta name="theme-color" content="#c9f158">
+<meta name="theme-color" content="#f3f0e6">
 <meta name="color-scheme" content="light">
 <meta name="author" content="theMindDeveloper">
 <meta property="og:type" content="website">
@@ -18,72 +18,49 @@
 <meta property="og:image" content="https://krnl0.com/assets/og-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KRNL0: plan the day, watch it happen. Timer, to-dos, habits, calendar, clock, radio and analytics on one canvas">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KRNL0: your whole day on one canvas">
-<meta name="twitter:description" content="Timer, to-dos, habits, calendar and clock in one app. Free, no account, private.">
 <meta name="twitter:image" content="https://krnl0.com/assets/og-3.jpg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="apple-touch-icon" href="assets/krnl0-logo-180.png">
-
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dc459a698d">
+<link rel="stylesheet" href="k.css?v=9db48bb7a5">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KRNL0","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Timer, to-dos, habits, calendar, clock, focus sounds and analytics on one canvas, working together. Free, no account, and your plans stay on your computer.","author":{"@type":"Person","name":"theMindDeveloper","url":"https://github.com/theMindDeveloper"},"downloadUrl":"https://github.com/theMindDeveloper/krnl0/releases/latest","softwareVersion":"0.19.0"}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="topbar" id="top">
-  <a class="brand" href="#home" aria-label="KRNL0, back to the top"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt=""><span>KRNL0</span></a>
-  <button type="button" class="screens-toggle" aria-expanded="false" aria-controls="screens" aria-label="Screens of this page"><b>01</b><span class="st-name">Home</span><small class="st-of"></small><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
-  <nav class="screens" id="screens" aria-label="The screens of this page">
-    <i class="screens-pill" aria-hidden="true"></i>
-    <a href="#home">Home</a>
-    <a href="#start">Start</a>
-    <a href="#replaces">One app</a>
-    <a href="#day">A day</a>
-    <a href="#phone">Phone</a>
-    <a href="#new">New</a>
-    <a href="#faq">Questions</a>
-    <a href="#get">Get it</a>
-    <span class="screens-more"><a href="download.html">How to install</a><a href="server.html">Your own server</a><a href="privacy.html">Privacy</a></span>
-  </nav>
-  <a class="btn btn-sm bar-srv" href="server.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="long">Your own server</span><span class="short">Server</span></a>
-  <a class="btn btn-sm bar-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a>
-</header>
-
+<header class="hd" id="top"><div class="wrap hd-in">
+  <a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a>
+  <nav class="links" aria-label="Site"><a href="index.html" aria-current="page">The app</a><a href="download.html">Install</a><a href="server.html">Your server</a><a href="trmnl.html">E-ink screen</a></nav>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site"><a href="index.html" aria-current="page">The app</a><a href="download.html">Install</a><a href="server.html">Your server</a><a href="trmnl.html">E-ink screen</a></nav></details>
+  <div class="acts"><a class="gh" href="https://github.com/theMindDeveloper/krnl0" aria-label="KRNL0 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.98c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg></a><a class="btn btn-sm btn-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a></div>
+</div></header>
+<nav class="list" id="list" aria-label="On this page"><ol><li data-for="one"><a href="#one"><i></i><span>One app</span></a></li><li data-for="day"><a href="#day"><i></i><span>Your day</span></a></li><li data-for="everywhere"><a href="#everywhere"><i></i><span>Every screen</span></a></li><li data-for="new"><a href="#new"><i></i><span>What's new</span></a></li><li data-for="faq"><a href="#faq"><i></i><span>Questions</span></a></li><li data-for="get"><a href="#get"><i></i><span>Get KRNL0</span></a></li></ol></nav>
 <main id="main">
-
-<!-- ═══ HERO: the cube of nine apps, and a day you can drag ═══ -->
-<section class="hero sheet" id="home" data-name="Home" data-c="var(--acid)" aria-labelledby="title">
-  <div class="hero-main">
-    <div class="hero-copy">
-      <h1 id="title" class="lines"><span class="line"><span data-line style="--i:0">One app</span></span> <span class="line"><span data-line style="--i:1">instead of nine.</span></span></h1>
-      <p class="lead" data-load style="--d:420ms"><span class="lead-long">Your timer, to-dos, habits, calendar, focus sounds, whiteboard and time tracking live on one canvas and work together. Plan the day, then watch it happen.</span><span class="lead-short">Timer, to-dos, habits and calendar, together on one canvas.</span></p>
-      <div class="actions" data-load style="--d:500ms">
-        <a class="btn" data-dl href="https://github.com/theMindDeveloper/krnl0/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg>Download for Windows</a>
-        <a class="btn btn-onacid" href="#day">Follow a day in it</a>
-      </div>
-      <p class="meta" data-load style="--d:560ms">Free for Windows and Mac. No account. Your plans stay on your computer.<span class="meta-links"><a class="chip-link" href="download.html#mac">Download for Mac</a><a class="chip-link" href="server.html">Your own server</a></span></p>
-    </div>
-
-    <div class="cube-col">
+<section class="hero" aria-labelledby="h1"><div class="hero-panel"><div class="hero-in">
+  <div class="hero-copy">
+    <a class="hero-new" href="trmnl.html" data-in><b>New</b><span>Your day on an e-ink screen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <h1 class="hero-h" id="h1" data-in style="--i:1"><span>One app</span> <span>instead of nine.</span></h1>
+    <p class="lead" data-in style="--i:2">Your timer, to-dos, habits, calendar and time tracking on one canvas, working together. <b>Plan the day, then watch it happen.</b></p>
+    <div class="acts" data-in style="--i:3"><a class="btn" data-dl href="https://github.com/theMindDeveloper/krnl0/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download for Windows</span></a><a class="btn btn-2" data-dl-other href="download.html#mac">Download for Mac</a></div>
+    <p class="hero-facts" data-in style="--i:4"><span>Free</span><span>No account</span><span>Your plans stay on your computer</span></p>
+  </div>
+  <div class="cube-col">
       <div class="cube-scene" id="cube-scene">
         <div class="cube-floor" aria-hidden="true"></div>
         <div class="cube" id="cube" role="group" aria-label="The nine parts of KRNL0 on one cube. Drag to turn it, or pick a part.">
           <div class="face f-front">
-            <a class="t t-todo" href="#plan" data-tile="todo" data-say="To-dos: every plan has its day, its time and its length"><span class="row done"><i></i><b style="width:58%"></b></span><span class="row tick"><i></i><b style="width:74%"></b></span><span class="row"><i></i><b style="width:46%"></b></span><em>To-dos</em></a>
-            <a class="t t-cal" href="#calendar" data-tile="cal" data-say="Calendar: plans, events and classes on one calendar"><span class="grid"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><u></u></span><em>Calendar</em></a>
-            <a class="t t-habit" href="#habits" data-tile="habit" data-say="Habits: one tap a day, and the streak counts itself"><span class="sq a"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i></span><span class="sq c"><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i><i></i><i></i></span><span class="sq r"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i><i></i></span><em>Habits</em></a>
-            <a class="t t-boards" href="#canvas" data-tile="boards" data-say="Boards: one board per project, each with its own plans"><span class="stack"><i></i><i></i><i></i></span><em>Boards</em></a>
-            <a class="t t-timer" href="#focus" data-tile="timer" data-say="Timer: it records what you are doing, minute by minute"><span class="rec"></span><strong class="digits" data-digits>36:12</strong><em>Timer</em></a>
-            <a class="t t-stats" href="#review" data-tile="stats" data-say="Analytics: planned against spent, in plain words"><span class="bars"><i style="--h:38%"></i><i style="--h:64%"></i><i style="--h:46%"></i><i style="--h:88%"></i><i style="--h:58%"></i><i style="--h:74%"></i></span><em>Analytics</em></a>
-            <a class="t t-canvas" href="#canvas" data-tile="canvas" data-say="Canvas: notes, pictures and files next to your plans"><span class="note n1"></span><span class="note n2"></span><span class="note n3"></span><em>Canvas</em></a>
-            <a class="t t-radio" href="#focus" data-tile="radio" data-say="Radio: rain, fire or your own music while you work"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>Radio</em></a>
-            <a class="t t-ask" href="#faq" data-tile="ask" data-say="Assistant: ask in plain words, if you like"><span class="bub you"></span><span class="bub it"><i></i><i></i><i></i></span><em>Assistant</em></a>
+            <a class="t t-todo" href="#plan" data-say="To-dos: every plan has its day, its time and its length"><span class="row done"><i></i><b style="width:58%"></b></span><span class="row tick"><i></i><b style="width:74%"></b></span><span class="row"><i></i><b style="width:46%"></b></span><em>To-dos</em></a>
+            <a class="t t-cal" href="#calendar" data-say="Calendar: plans, events and classes on one calendar"><span class="grid"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><u></u></span><em>Calendar</em></a>
+            <a class="t t-habit" href="#habits" data-say="Habits: one tap a day, and the streak counts itself"><span class="sq a"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i></span><span class="sq c"><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i><i></i><i></i></span><span class="sq r"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="pop"></i><i></i><i></i></span><em>Habits</em></a>
+            <a class="t t-boards" href="#canvas" data-say="Boards: one board per project, each with its own plans"><span class="stack"><i></i><i></i><i></i></span><em>Boards</em></a>
+            <a class="t t-timer" href="#focus" data-say="Timer: it records what you are doing, minute by minute"><span class="rec"></span><strong class="digits">36:12</strong><em>Timer</em></a>
+            <a class="t t-stats" href="#review" data-say="Analytics: planned against spent, in plain words"><span class="bars"><i style="--h:38%"></i><i style="--h:64%"></i><i style="--h:46%"></i><i style="--h:88%"></i><i style="--h:58%"></i><i style="--h:74%"></i></span><em>Analytics</em></a>
+            <a class="t t-canvas" href="#canvas" data-say="Canvas: notes, pictures and files next to your plans"><span class="note n1"></span><span class="note n2"></span><span class="note n3"></span><em>Canvas</em></a>
+            <a class="t t-radio" href="#focus" data-say="Radio: rain, fire or your own music while you work"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>Radio</em></a>
+            <a class="t t-ask" href="#faq" data-say="Assistant: ask in plain words, if you like"><span class="bub you"></span><span class="bub it"><i></i><i></i><i></i></span><em>Assistant</em></a>
           </div>
           <div class="face f-top" aria-hidden="true"><i></i><i></i><i class="k-cyan"></i><i></i><i></i><i></i><i class="k-paper"></i><i></i><i></i></div>
           <div class="face f-right" aria-hidden="true"><i></i><i class="k-rust"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k-purple"></i></div>
@@ -93,308 +70,159 @@
           <div class="core" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
         </div>
       </div>
-      <p class="cube-say" id="cube-say" aria-live="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 0 1-13.7 5.6L4 15.4M4 20v-4.6h4.6"/></svg><span>Turn the cube, or pick a part.</span></p>
     </div>
+</div></div></section>
+<section class="sec bub bub-ink one" id="one" aria-labelledby="one-h"><div class="wrap">
+  <div class="one-head">
+    <p class="eyebrow task" data-n="01" data-task><i></i>One app</p>
+    <h2 class="big" id="one-h"><span>Nine tabs</span> <span><em>closed.</em></span></h2>
+    <p class="lead">What you kept in nine separate apps is one window now, and its parts share your plans.</p>
   </div>
-
-  <div class="strip" id="strip" data-load style="--d:640ms">
-    <div class="strip-head"><b>Today</b><div class="strip-set" role="group" aria-label="Show a different day"><button type="button" data-set="work" aria-pressed="true">Work</button><button type="button" data-set="student" aria-pressed="false">Student</button><button type="button" data-set="shifts" aria-pressed="false">Shifts</button><button type="button" data-set="home" aria-pressed="false">At home</button></div><span class="strip-hint">Drag a block to move it</span><output class="strip-out" id="strip-out">Review the proposal, 14:00 to 15:00</output></div>
-    <div class="strip-pan"><div class="strip-in">
-    <div class="strip-track" id="strip-track">
-      <button type="button" class="blk" data-s="7" data-e="7.75" style="--s:7;--e:7.75;--c:var(--acid)" data-n="Run">Run</button>
-      <button type="button" class="blk" data-s="9.5" data-e="11" style="--s:9.5;--e:11;--c:var(--purple)" data-n="Quarterly report">Report</button>
-      <button type="button" class="blk" data-s="11.25" data-e="12" style="--s:11.25;--e:12;--c:var(--cyan)" data-n="Client call">Call</button>
-      <button type="button" class="blk" data-s="12.5" data-e="13.5" style="--s:12.5;--e:13.5;--c:var(--paper)" data-n="Lunch with Anna">Lunch</button>
-      <button type="button" class="blk" data-s="14" data-e="15" style="--s:14;--e:15;--c:var(--rust)" data-n="Review the proposal">Review</button>
-      <button type="button" class="blk" data-s="15.5" data-e="16.25" style="--s:15.5;--e:16.25;--c:var(--cyan)" data-n="Emails">Mail</button>
-      <button type="button" class="blk" data-s="18" data-e="19" style="--s:18;--e:19;--c:var(--acid)" data-n="Gym">Gym</button>
-      <button type="button" class="blk" data-s="20.75" data-e="21.5" style="--s:20.75;--e:21.5;--c:var(--purple)" data-n="Read">Read</button>
-      <b class="strip-now" id="strip-now" aria-hidden="true">now</b>
-    </div>
-    <div class="strip-scale" aria-hidden="true"><span>06:00</span><span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span></div>
-    </div></div>
-    <p class="strip-note">Drag a block, or swipe to see the whole day.</p>
-  </div>
-</section>
-
-<!-- ═══ TWO WAYS TO START ═══ -->
-<section class="start sheet" id="start" data-name="Start" data-c="var(--paper)" aria-labelledby="start-h">
-  <div class="start-head">
-    <h2 id="start-h">Start in a minute.</h2>
-    <p>Install it on your computer. If you want your day on your phone too, add your own server.</p>
-  </div>
-  <div class="start-cards">
-    <article class="start-card c1">
-      <svg class="start-art art-install" viewBox="0 0 400 380" aria-hidden="true" focusable="false">
-        <rect x="10" y="10" width="380" height="250" rx="34"/>
-        <rect x="170" y="258" width="60" height="56" />
-        <rect x="100" y="306" width="200" height="30" rx="15"/>
-        <path class="art-cut" d="M200 62v122M146 130l54 54 54-54M138 218h124"/>
-      </svg>
-      <h3>Install it</h3>
-      <p>Free for Windows and Mac, with a step-by-step guide for each. No account, and your plans stay on your computer.</p>
-      <div class="start-chips"><a href="download.html#windows">Windows</a><a href="download.html#mac">Mac</a><a href="download.html#linux">Linux</a></div>
-      <p class="start-time">About a minute, no account needed.</p>
-      <a class="btn" href="download.html">How to install</a>
-    </article>
-    <article class="start-card c2">
-      <svg class="start-art art-server" viewBox="0 0 400 380" aria-hidden="true" focusable="false">
-        <rect x="10" y="10" width="380" height="104" rx="30"/>
-        <rect x="10" y="138" width="380" height="104" rx="30"/>
-        <rect x="10" y="266" width="380" height="104" rx="30"/>
-        <g class="art-cut"><path d="M150 62h190M150 190h190M150 318h190"/><circle class="art-dot" cx="84" cy="62" r="13"/><circle class="art-dot" cx="84" cy="190" r="13"/><circle class="art-dot" cx="84" cy="318" r="13"/></g>
-      </svg>
-      <h3>Add your own server</h3>
-      <p>Optional. Keep the same board on every computer, and open it on your phone in its browser. Nothing goes to anyone else's cloud.</p>
-      <p class="start-time">About ten minutes, with Docker or one command.</p>
-      <a class="btn" href="server.html">Set up your server</a>
-    </article>
-  </div>
-</section>
-
-<!-- ═══ ONE APP INSTEAD OF NINE ═══ -->
-<section class="nine sheet" id="replaces" data-name="One app" data-c="var(--ink)" aria-labelledby="nine-h">
-  <div class="nine-pin">
-    <div class="nine-head">
-      <h2 id="nine-h">Nine tabs closed.</h2>
-      <p>Everything you kept in separate apps, in one place that knows how the parts fit together.</p>
-    </div>
-    <div class="nine-cols">
-      <ol class="was" aria-label="Apps you may be using today">
-        <li><s>Forest</s><span>focus timer</span></li>
-        <li><s>Todoist</s><span>to-dos</span></li>
-        <li><s>Streaks</s><span>habits</span></li>
-        <li><s>Google Calendar</s><span>calendar</span></li>
-        <li><s>Notion</s><span>projects</span></li>
-        <li><s>Toggl</s><span>time tracking</span></li>
-        <li><s>Miro</s><span>whiteboard</span></li>
-        <li><s>Noisli</s><span>focus sounds</span></li>
-        <li><s>a chat tab</s><span>assistant</span></li>
-      </ol>
-      <div class="one">
-        <div class="grid9-fit fit" style="--w:420;--h:420">
-          <ul class="grid9" aria-label="The parts of KRNL0">
-            <li data-tile="todo" data-k="1">To-dos</li>
-            <li data-tile="cal" data-k="3">Calendar</li>
-            <li data-tile="habit" data-k="2">Habits</li>
-            <li data-tile="boards" data-k="4">Boards</li>
-            <li data-tile="timer" data-k="0">Timer</li>
-            <li data-tile="stats" data-k="5">Analytics</li>
-            <li data-tile="canvas" data-k="6">Canvas</li>
-            <li data-tile="radio" data-k="7">Radio</li>
-            <li data-tile="ask" data-k="8">Assistant</li>
-          </ul>
-        </div>
-        <p class="one-foot"><b class="one-n">9</b> of 9 in one place</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ A DAY IN IT ═══ -->
-<section class="day sheet" id="day" aria-label="A day in KRNL0" data-name="A day" data-c="var(--purple)" style="--field:var(--purple);--deep:#8F6FF0;--on:var(--ink)">
-  <p class="ch-big" aria-hidden="true">07:00</p>
-  <div class="times" role="tablist" aria-label="Pick a time of day">
-    <button type="button" role="tab" id="t-plan" aria-controls="plan" aria-selected="true" tabindex="0" style="--c:var(--purple)"><b>07:00</b><span>Plan</span><i aria-hidden="true"></i></button>
-    <button type="button" role="tab" id="t-calendar" aria-controls="calendar" aria-selected="false" tabindex="-1" style="--c:var(--cyan)"><b>08:30</b><span>Calendar</span><i aria-hidden="true"></i></button>
-    <button type="button" role="tab" id="t-focus" aria-controls="focus" aria-selected="false" tabindex="-1" style="--c:var(--acid)"><b>10:00</b><span>Focus</span><i aria-hidden="true"></i></button>
-    <button type="button" role="tab" id="t-habits" aria-controls="habits" aria-selected="false" tabindex="-1" style="--c:var(--rust)"><b>13:00</b><span>Habits</span><i aria-hidden="true"></i></button>
-    <button type="button" role="tab" id="t-canvas" aria-controls="canvas" aria-selected="false" tabindex="-1" style="--c:var(--ink)"><b>15:00</b><span>Canvas</span><i aria-hidden="true"></i></button>
-    <button type="button" role="tab" id="t-review" aria-controls="review" aria-selected="false" tabindex="-1" style="--c:var(--paper)"><b>18:00</b><span>Review</span><i aria-hidden="true"></i></button>
-  </div>
-  <div class="panes">
-
-  <article class="ch ch-plan" id="plan" role="tabpanel" aria-labelledby="t-plan" data-time="07:00" data-end="08:30" style="--field:var(--purple);--deep:#8F6FF0;--on:var(--ink)">
-    <div class="ch-grid split">
-      <div class="ch-copy">
-        <p class="ch-time"><b>07:00</b> Plan</p>
-        <h2 data-rise>Type it.<br>It is planned.</h2>
-        <p data-rise>Write a plan the way you would say it. It gets its day, its time and its length, and waits in your list until its hour comes.</p>
-        <div class="typer" data-typer data-rise role="img" aria-label="An example: typing Gym tomorrow 18:00 1h adds a plan called Gym, tomorrow at 18:00, for one hour">
-          <div class="typer-bar"><span class="typer-text">Gym tomorrow 18:00 1h</span><i class="typer-caret"></i><kbd>Enter</kbd></div>
-          <div class="typer-card is-on"><b class="tc-name">Gym</b><span class="tc-chip tc-day">Tomorrow</span><span class="tc-chip tc-time">18:00</span><span class="tc-chip tc-len">1h</span></div>
+  <div class="nx" id="nx">
+    <div class="nx-pin">
+      <div class="nx-cols">
+        <ol class="nx-apps" aria-label="Nine separate apps that KRNL0 replaces"><li><button type="button" class="nx-app" data-k="pomo" aria-label="Forest, focus timer: now Timer in KRNL0"><s>Forest</s><span>focus timer</span></button></li><li><button type="button" class="nx-app" data-k="todo" aria-label="Todoist, to-dos: now To-dos in KRNL0"><s>Todoist</s><span>to-dos</span></button></li><li><button type="button" class="nx-app" data-k="habit" aria-label="Streaks, habits: now Habits in KRNL0"><s>Streaks</s><span>habits</span></button></li><li><button type="button" class="nx-app" data-k="calendar" aria-label="Google Calendar, calendar: now Calendar in KRNL0"><s>Google Calendar</s><span>calendar</span></button></li><li><button type="button" class="nx-app" data-k="boards" aria-label="Notion, projects: now Boards in KRNL0"><s>Notion</s><span>projects</span></button></li><li><button type="button" class="nx-app" data-k="analytics" aria-label="Toggl, time tracking: now Analytics in KRNL0"><s>Toggl</s><span>time tracking</span></button></li><li><button type="button" class="nx-app" data-k="canvas" aria-label="Miro, whiteboard: now Canvas in KRNL0"><s>Miro</s><span>whiteboard</span></button></li><li><button type="button" class="nx-app" data-k="radio" aria-label="Noisli, focus sounds: now Radio in KRNL0"><s>Noisli</s><span>focus sounds</span></button></li><li><button type="button" class="nx-app" data-k="orb" aria-label="a chat tab, assistant: now Assistant in KRNL0"><s>A chat tab</s><span>assistant</span></button></li></ol>
+        <div class="nx-stage">
+          <div class="nx-frame">
+            <div class="nx-view">
+              <div class="nx-pan">
+                <img class="nx-img" src="assets/app/app-a-1280.webp" srcset="assets/app/app-a-1280.webp 1280w, assets/app/app-a.webp 2560w" sizes="(max-width: 760px) 1100px, (max-width: 1280px) 68vw, 860px" width="1280" height="1052" alt="KRNL0 with the Clock, the Timer and the To-dos list on the left and the week Calendar on the right. The timer is running on Workshop slides, with 3 hours 45 recorded today.">
+                <button type="button" class="nx-hot" data-k="clock" data-r="3,47,429,366" data-line="Clock: the session you are in, and what is still planned today." data-with="pomo" style="--x:0.234%;--y:4.468%;--w:33.516%;--h:34.791%;border-radius:1.86% / 2.19%;--bs:298.37% 287.43%;--bp:0.353% 6.851%" aria-label="Clock"></button><a class="nx-hot" data-k="pomo" data-r="3,420,429,372" data-line="Timer, instead of Forest." data-go="focus" href="#focus" style="--x:0.234%;--y:39.924%;--w:33.516%;--h:35.361%;border-radius:1.86% / 2.15%;--bs:298.37% 282.80%;--bp:0.353% 61.765%" aria-label="Timer, instead of Forest: see it up close"></a><a class="nx-hot" data-k="todo" data-r="3,798,429,251" data-line="To-dos, instead of Todoist." data-go="plan" href="#plan" style="--x:0.234%;--y:75.856%;--w:33.516%;--h:23.859%;border-radius:1.86% / 3.19%;--bs:298.37% 419.12%;--bp:0.353% 99.625%" aria-label="To-dos, instead of Todoist: see it up close"></a><a class="nx-hot is-part" data-k="habit" data-r="439,47,838,699" data-line="Habits, instead of Streaks. A year of every habit." data-left data-im="assets/app/part-habit.webp" data-go="habits" href="#habits" style="--x:34.297%;--y:4.468%;--w:65.469%;--h:66.445%;border-radius:0.95% / 1.14%" aria-label="Habits, instead of Streaks: see it up close"></a><a class="nx-hot" data-k="calendar" data-r="439,47,838,1002" data-line="Calendar, instead of Google Calendar." data-go="calendar" href="#calendar" style="--x:34.297%;--y:4.468%;--w:65.469%;--h:95.247%;border-radius:0.95% / 0.80%;--bs:152.74% 104.99%;--bp:99.321% 94.000%" aria-label="Calendar, instead of Google Calendar: see it up close"></a><button type="button" class="nx-hot is-pop" data-k="boards" data-r="110,44,320,261" data-line="Boards, instead of Notion. One board per project." data-im="assets/app/part-boards.webp" style="--x:8.594%;--y:4.183%;--w:25.000%;--h:24.810%;border-radius:4.69% / 5.75%;--o:17% 0%" aria-label="Boards, instead of Notion"></button><a class="nx-hot is-part" data-k="analytics" data-r="439,47,838,1002" data-line="Analytics, instead of Toggl. Planned against spent." data-left data-im="assets/app/part-analytics.webp" data-go="review" href="#review" style="--x:34.297%;--y:4.468%;--w:65.469%;--h:95.247%;border-radius:0.95% / 0.80%" aria-label="Analytics, instead of Toggl: see it up close"></a><a class="nx-hot is-part" data-k="canvas" data-r="439,47,838,1002" data-line="Canvas, instead of Miro. Slides, notes and plans on one board." data-im="assets/app/part-canvas.webp" data-go="canvas" href="#canvas" style="--x:34.297%;--y:4.468%;--w:65.469%;--h:95.247%;border-radius:0.95% / 0.80%" aria-label="Canvas, instead of Miro: see it up close"></a><button type="button" class="nx-hot is-pop" data-k="radio" data-r="960,80,300,354" data-line="Radio, instead of Noisli. Rain, fire or your own playlist." data-im="assets/app/part-radio.webp" style="--x:75.000%;--y:7.605%;--w:23.438%;--h:33.650%;border-radius:5.00% / 4.24%;--o:100% 44%" aria-label="Radio, instead of Noisli"></button><button type="button" class="nx-hot is-pop" data-k="orb" data-r="797,70,340,437" data-line="Assistant, instead of a chat tab." data-im="assets/app/part-orb.webp" style="--x:62.266%;--y:6.654%;--w:26.562%;--h:41.540%;border-radius:4.41% / 3.43%;--o:91% 0%" aria-label="Assistant, instead of a chat tab"></button>
+                <span class="nx-tip" aria-hidden="true">Canvas, Habits and Analytics open here</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="ch-media" data-settle>
-        <div class="depth" style="--r:1.4148"><div class="win"><div class="live fit" style="--w:440;--h:311"><img src="assets/live/todo-light.webp" alt="The KRNL0 To-dos list: three plans left today, each with its time and length" width="520" height="440" loading="lazy"></div></div></div>
+      <div class="nx-foot">
+        <p class="nx-cap mono" aria-live="polite"><b class="nx-n">9 of 9</b><span>in one place.</span></p>
+        <button type="button" class="nx-whole" aria-pressed="false" hidden>Whole app</button>
       </div>
     </div>
-  </article>
-
-  <article class="ch ch-cal" id="calendar" role="tabpanel" aria-labelledby="t-calendar" data-time="08:30" data-end="10:00" style="--field:var(--cyan);--deep:#12B5CF;--on:var(--ink)">
-    <div class="ch-grid wide">
-      <div class="ch-copy row">
-        <div>
-          <p class="ch-time"><b>08:30</b> Calendar</p>
-          <h2 data-rise>One calendar for all of it.</h2>
-        </div>
-        <p data-rise>Plans, appointments that happen once, and classes that repeat every week sit together as cards you can read. Pick one up to move it.</p>
-      </div>
-      <div class="ch-media" data-settle>
-        <div class="depth" style="--r:1.7500"><div class="win"><div class="live fit pan" style="--w:1120;--h:640"><img src="assets/live/calendar-light.webp" alt="The KRNL0 Calendar in week view: plans, a dentist appointment, a team dinner, standups and a Spanish class that repeat" width="1120" height="640" loading="lazy"></div></div></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="ch ch-focus" id="focus" role="tabpanel" aria-labelledby="t-focus" data-time="10:00" data-end="13:00" style="--field:var(--acid);--deep:#B2DC38;--on:var(--ink)">
-    <div class="ch-grid wide">
-      <div class="ch-copy row">
-        <div>
-          <p class="ch-time"><b>10:00</b> Focus</p>
-          <h2 data-rise>Press start. It records what you do.</h2>
-        </div>
-        <p data-rise>The timer knows what is planned now and writes the minutes onto that task. Prefer the 25-minute rhythm? Switch to Sessions. Add rain, a fire or your own music while you work.</p>
-        <div class="win-pick" role="group" aria-label="Pick a window"><button type="button" aria-pressed="true">Timer</button><button type="button" aria-pressed="false">Radio</button></div>
-      </div>
-      <div class="ch-media pair" style="--sum:2.1382" data-settle>
-        <div class="depth" style="--r:1.1828"><div class="win"><div class="live fit" style="--w:440;--h:372"><img src="assets/live/pomo-dark.webp" alt="The KRNL0 Timer recording 36 minutes on the task Review the proposal" width="520" height="440" loading="lazy"><span class="win-time" aria-hidden="true"><b>36</b><i></i><b>04</b></span></div></div></div>
-        <div class="radio-slot" style="--r:0.9554"><div class="live fit" style="--w:300;--h:314"><img src="assets/live/radio.webp?v=2" alt="The KRNL0 Ambient Radio: rain, fire, synth, noise or a YouTube link" width="300" height="314" loading="lazy"><span class="win-rain" aria-hidden="true"></span></div></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="ch ch-habit" id="habits" role="tabpanel" aria-labelledby="t-habits" data-time="13:00" data-end="15:00" style="--field:var(--rust);--deep:#E26C4C;--on:var(--ink)">
-    <div class="ch-grid split flip">
-      <div class="ch-media" data-settle>
-        <div class="depth" style="--r:1.5484"><div class="win"><div class="live fit" style="--w:480;--h:310"><img src="assets/live/habit-dark.webp" alt="The KRNL0 Habits window: Morning run on a 12-day streak, Read 20 pages, Drink water" width="560" height="400" loading="lazy"></div></div></div>
-      </div>
-      <div class="ch-copy">
-        <p class="ch-time"><b>13:00</b> Habits</p>
-        <h2 data-rise>Habits you can see building.</h2>
-        <p data-rise>Morning run, reading, water. One tap a day and the week fills in. The streak counts itself, and a rest day does not break it.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="ch ch-canvas" id="canvas" role="tabpanel" aria-labelledby="t-canvas" data-time="15:00" data-end="18:00" data-ink="light" style="--field:var(--ink);--deep:#1D1B19;--on:var(--paper)">
-    <div class="ch-grid wide">
-      <div class="ch-copy row">
-        <div>
-          <p class="ch-time"><b>15:00</b> Canvas</p>
-          <h2 data-rise>Put anything next to your plan.</h2>
-        </div>
-        <p data-rise>Notes, pictures, PDFs, web pages and videos sit on the same canvas as your plans. Draw on it with the pen, and arrange it your way.</p>
-      </div>
-      <div class="ch-media" data-open>
-        <div class="win" style="--r:1.7297"><div class="live fit" style="--w:1280;--h:740"><img src="assets/live/canvas-light.webp" alt="The KRNL0 canvas: today's plan cards in a row, and under them one project in a frame: the album cover, the song as a playing video, and notes" width="1280" height="740" loading="lazy"></div></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="ch ch-review" id="review" role="tabpanel" aria-labelledby="t-review" data-time="18:00" data-end="22:00" style="--field:var(--paper);--deep:#E4DFD0;--on:var(--ink)">
-    <div class="ch-grid split">
-      <div class="ch-copy">
-        <p class="ch-time"><b>18:00</b> Review</p>
-        <h2 data-rise>See where the time went.</h2>
-        <p data-rise>Planned against spent, for every task and every day, in plain words. The clock draws the same day on a dial, with what comes next underneath.</p>
-        <div class="win-pick" role="group" aria-label="Pick a window"><button type="button" aria-pressed="true">Analytics</button><button type="button" aria-pressed="false">Clock</button></div>
-      </div>
-      <div class="ch-media pair" style="--sum:1.4221" data-settle>
-        <div class="depth" style="--r:0.7360"><div class="win"><div class="live fit" style="--w:460;--h:625"><img src="assets/live/analytics-dark.webp" alt="KRNL0 Analytics: planned and spent time for the last seven days, and where the time went" width="560" height="760" loading="lazy"></div></div></div>
-        <div class="depth" style="--r:0.6861"><div class="win"><div class="live fit" style="--w:400;--h:583"><img src="assets/live/clock-dark.webp" alt="The KRNL0 Clock: the day's plans around a clock face" width="480" height="700" loading="lazy"></div></div></div>
-      </div>
-    </div>
-  </article>
   </div>
-</section>
-
-<!-- ═══ ON YOUR PHONE ═══ -->
-<section class="phone sheet" id="phone" data-name="Phone" data-c="var(--rust)" aria-labelledby="phone-h">
-  <div class="phone-copy">
-    <h2 id="phone-h" data-rise>Your day, on your phone too.</h2>
-    <p data-rise>Keep your boards in step with a small server you run at home. Every computer you connect shows the same day, and your phone opens it in its browser. Nothing goes to anyone else's cloud.</p>
-    <a class="btn" href="server.html" data-rise>Set up your server</a>
+</div></section>
+<section class="sec bub bub-panel" id="day" aria-labelledby="day-h"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow task" data-n="02" data-task data-in><i></i>Your day</p>
+    <h2 class="h2" id="day-h" data-in>From the first plan to the evening review.</h2>
+    <p class="lead" data-in style="--i:1">Six moments of one day. Pick an hour, or let it play.</p>
   </div>
-  <figure class="phone-pics" data-settle>
-    <img src="assets/stills/srv-phone-today.webp" width="390" height="844" loading="lazy" alt="KRNL0 on a phone: Today, with the timer, the next plan and the habits">
-    <img src="assets/stills/srv-ipad.webp" width="1024" height="768" loading="lazy" alt="KRNL0 on a tablet: Today in two columns with a side rail">
+  <div class="tabs" role="tablist" aria-label="Hours of the day" data-in><button type="button" role="tab" id="tab-plan" aria-controls="plan" aria-selected="true" tabindex="0"><b>07:00</b><span>Plan</span></button><button type="button" role="tab" id="tab-calendar" aria-controls="calendar" aria-selected="false" tabindex="-1"><b>08:30</b><span>Calendar</span></button><button type="button" role="tab" id="tab-focus" aria-controls="focus" aria-selected="false" tabindex="-1"><b>10:00</b><span>Focus</span></button><button type="button" role="tab" id="tab-habits" aria-controls="habits" aria-selected="false" tabindex="-1"><b>13:00</b><span>Habits</span></button><button type="button" role="tab" id="tab-canvas" aria-controls="canvas" aria-selected="false" tabindex="-1"><b>15:00</b><span>Canvas</span></button><button type="button" role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><b>18:00</b><span>Review</span></button></div>
+  <div class="show" data-in style="--i:1">
+      <div class="pane is-on" role="tabpanel" id="plan" aria-labelledby="tab-plan" data-on>
+        <div class="pane-copy"><span class="tag">07:00 Plan</span><h3>Type it. It is planned.</h3><div><p>Write a plan the way you would say it. It gets its day, its time and its length, and waits in your list until its hour comes.</p><ul><li>Day, time and length from one line</li><li>Your own tags and colours</li><li>Overdue plans are counted at the top</li></ul></div></div>
+        <figure class="shot" style="--w:600px"><picture><source media="(max-width: 640px)" srcset="assets/day/m-todo.webp" width="350" height="470"><img src="assets/day/todo.webp" width="600" height="420" loading="lazy" alt="The KRNL0 To-dos list: plans with their times, lengths and tags"></picture></figure>
+      </div>
+<div class="pane pane-wide" role="tabpanel" id="calendar" aria-labelledby="tab-calendar" inert>
+        <div class="pane-copy"><span class="tag">08:30 Calendar</span><h3>One calendar for all of it.</h3><div><p>Plans, appointments that happen once, classes that repeat and the habits you tick, all in one calendar. Pick a card up to move it.</p><ul><li>Day, week, month and year</li><li>Repeating classes and events</li><li>Today’s habits in the same view</li></ul></div></div>
+        <figure class="shot" style="--w:1000px"><picture><source media="(max-width: 640px)" srcset="assets/day/m-calendar.webp" width="350" height="560"><img src="assets/day/calendar.webp" width="1000" height="515" loading="lazy" alt="The KRNL0 Calendar in week view with plans, habits and repeating events"></picture></figure>
+      </div>
+<div class="pane" role="tabpanel" id="focus" aria-labelledby="tab-focus" inert>
+        <div class="pane-copy"><span class="tag">10:00 Focus</span><h3>Press start. It records what you do.</h3><div><p>The timer knows what is planned now and writes the minutes onto that task.</p><ul><li>Sessions or a stopwatch</li><li>The minutes land on the plan</li><li>Forgot to start? Log the time after</li></ul></div></div>
+        <figure class="shot" style="--w:600px"><picture><source media="(max-width: 640px)" srcset="assets/day/m-timer.webp" width="350" height="420"><img src="assets/day/timer.webp" width="600" height="440" loading="lazy" alt="The KRNL0 Timer with Pay rent planned now and today’s recorded time"></picture></figure>
+      </div>
+<div class="pane" role="tabpanel" id="habits" aria-labelledby="tab-habits" inert>
+        <div class="pane-copy"><span class="tag">13:00 Habits</span><h3>Habits you can see building.</h3><div><p>One tap a day and the week fills in. The streak counts itself.</p><ul><li>Week, month and year</li><li>A rest day does not break the streak</li><li>Missed a tap? It asks about yesterday</li></ul></div></div>
+        <figure class="shot" style="--w:600px"><picture><source media="(max-width: 640px)" srcset="assets/day/m-habits.webp" width="350" height="520"><img src="assets/day/habits.webp" width="600" height="480" loading="lazy" alt="The KRNL0 Habits window with a 7-day running streak"></picture></figure>
+      </div>
+<div class="pane" role="tabpanel" id="canvas" aria-labelledby="tab-canvas" inert>
+        <div class="pane-copy"><span class="tag">15:00 Canvas</span><h3>Put anything next to your plan.</h3><div><p>Notes, pictures, PDFs, web pages and videos sit on the same canvas as your plans.</p><ul><li>Sticky notes and pictures</li><li>Draw right on the canvas</li><li>Arrange it your way</li></ul></div></div>
+        <figure class="shot" style="--w:570px"><img src="assets/day/canvas.webp" width="570" height="470" loading="lazy" alt="Plan cards and sticky notes on the KRNL0 canvas"></figure>
+      </div>
+<div class="pane" role="tabpanel" id="review" aria-labelledby="tab-review" inert>
+        <div class="pane-copy"><span class="tag">18:00 Review</span><h3>See where the time went.</h3><div><p>Planned against spent, for every task and every day. Green is the time you recorded, grey is what you planned.</p><ul><li>Planned against spent, per task</li><li>Where the time went, by kind of work</li><li>7, 30, 90 or 365 days</li></ul></div></div>
+        <figure class="shot" style="--w:640px"><picture><source media="(max-width: 640px)" srcset="assets/day/m-analytics-light.webp" width="350" height="472"><img src="assets/day/analytics-light.webp" width="640" height="437" loading="lazy" alt="KRNL0 Analytics: planned against spent for each task and each day"></picture></figure>
+      </div>
+    
+  </div>
+</div></section>
+<section class="sec ev" id="everywhere" aria-labelledby="ev-h"><div class="wrap"><div class="ev-in">
+  <div class="ev-copy">
+    <p class="eyebrow task" data-n="03" data-task data-in><i></i>Every screen</p>
+    <h2 id="ev-h" class="h2" data-in>Your day follows you.</h2>
+    <p class="lead" data-in style="--i:1">A small server at home puts the same board on your phone and on the wall. Nothing goes to anyone else's cloud.</p>
+  </div>
+  <figure class="duo3" data-map data-w="2600" data-in style="--i:1">
+    <img class="duo3-img" src="assets/day/duo.webp" width="2600" height="1411" loading="lazy" alt="An e-ink screen and a phone standing side by side, both showing today in KRNL0">
+    <div class="duo3-scr duo3-ink" data-corners="195.7,470.5,1256.5,462.4,1272.6,1090.7,202.7,1112.8" data-sw="1600" data-sh="960" data-looks="assets/trmnl/look-today.webp,assets/trmnl/look-week.webp,assets/trmnl/look-clock.webp"><img src="assets/trmnl/look-today.webp" width="1600" height="960" loading="lazy" alt=""></div>
+    <div class="duo3-scr duo3-ph" data-corners="1626.0,272.3,2086.2,276.1,2031.4,1303.6,1564.0,1278.3" data-sw="780" data-sh="1688"><img src="assets/day/phone.webp" width="780" height="1688" loading="lazy" alt=""></div>
   </figure>
-</section>
-
-<!-- ═══ NEW ═══ -->
-<section class="news sheet" id="new" data-name="New" data-c="var(--cyan)" aria-labelledby="new-h">
-  <div class="news-head">
-    <h2 id="new-h" data-rise>What's new in <span data-krnl-v>0.19.0</span></h2>
-    <a class="btn btn-ink" href="https://github.com/theMindDeveloper/krnl0/releases/latest" data-rise>All the release notes</a>
-  </div>
-  <ul class="news-list">
-    <li data-rise><b>Your day on an e-ink screen</b><span>With your own KRNL0 server, a screen in the hall can show your day: what you are doing now, the calendar, your to-dos and habits. Five ready-made looks for TRMNL screens.</span></li>
-    <li data-rise><b>One key per app</b><span>Give each screen or app its own key that can only read. You see when it last looked, and you can take it back any time.</span></li>
-    <li data-rise><b>Your layout, any way</b><span>Drag a window onto another and it sits beside it, or the two swap places. Drag it to the edge of the screen and it runs the full height. A see-through box shows where it lands.</span></li>
-    <li data-rise><b>Plans on the Clock</b><span>Drag a to-do, a card or an event onto the Clock, and it lands at the time you point at, the same as on the Calendar.</span></li>
-    <li data-rise><b>A calmer canvas</b><span>Lines between cards only show what belongs together, frames are clean outlines, and adding a task keeps your view where it is.</span></li>
-    <li data-rise><b>Hold, then drag</b><span>On an iPad or a phone, hold a plan still for a moment and drag it to a new time. A quick swipe still scrolls.</span></li>
-    <li data-rise><b>Your phone on its side</b><span>On your KRNL0 server, turn the phone sideways and it becomes a small dock: two windows you choose side by side, and the timer in the corner.</span></li>
-    <li data-rise><b>Drag to add your time</b><span>Drag across empty hours on the Calendar, or round the Clock. Time that has passed asks what it was and logs it. Time ahead becomes a task, an event or something that repeats.</span></li>
-    <li data-rise><b>Your colour</b><span>Pick one of eight accent colours, or type your own. KRNL0 keeps it readable.</span></li>
+  <ul class="ev-ways" data-in style="--i:2">
+    <li><a href="server.html"><b>On your phone</b><span>The same board in your browser. No app to install.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="trmnl.html"><b>On the wall</b><span>An e-ink screen with what is on now. It refreshes on its own.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
   </ul>
-</section>
-
-<!-- ═══ QUESTIONS ═══ -->
-<section class="faq sheet" id="faq" data-name="Questions" data-c="var(--ink)" aria-labelledby="faq-h">
-  <div class="faq-head"><h2 id="faq-h" data-rise>Fair questions</h2><p data-rise>Not answered here?</p><a class="btn btn-ghost" href="https://github.com/theMindDeveloper/krnl0/issues" data-rise>Ask on GitHub</a><p class="faq-line" data-rise>Free for Windows. No account. Your plans stay on your computer.</p></div>
-  <div class="faq-list">
-    <details open><summary>Is it free?</summary><p>Yes. KRNL0 costs nothing: no subscription, no trial, no account. The code is public, so anyone can see how it works and use it, but not to build a competing product.</p></details>
-    <details><summary>Does it need the internet?</summary><p>No. Everything is saved in one file on your own computer. No account, no tracking, no cloud. Close it, open it next week, and your day is exactly where you left it.</p></details>
-    <details><summary>Which computers does it run on?</summary><p>Windows and Mac (Apple silicon, M1 and newer). On Windows KRNL0 updates itself; on a Mac it tells you when a new version is out. On Linux you can build it yourself from the source code on GitHub.</p></details>
-    <details><summary>Can I use it on my phone?</summary><p>Yes, with your own KRNL0 server. It keeps your computers on the same board and opens it in your phone's browser. Setting one up takes about ten minutes, and the Server page shows how.</p></details>
-    <details><summary>Do I need AI?</summary><p>No. Every part works on its own. If you use Claude, you can ask it to plan or move things for you, with your own Claude plan.</p></details>
-    <details><summary>Can I change how it looks?</summary><p>Yes. Pick a style, Paper or Pro, choose a frame and your own accent colour, and switch between light and dark whenever you like.</p></details>
-    <details><summary>Where is my data?</summary><p>Your whole board is one file in Documents/krnl0 on your computer. Copy it to back it up, or move it to another computer.</p></details>
-    <details><summary>What happens to finished tasks?</summary><p>They move to a Done list, then to an Archive grouped by day. Nothing is deleted, and the time you spent stays in your analytics.</p></details>
-    <details><summary>Is it only for students?</summary><p>No. It started as a university project, and it is for anyone who wants their day in one place: work, study, training, chores, all of it.</p></details>
+</div></div></section>
+<section class="sec" id="new" aria-labelledby="new-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow task" data-n="04" data-task data-in><i></i>New in <span data-krnl-v>0.19.0</span></p><h2 id="new-h" class="h2" data-in>Small things that make the day easier.</h2><p class="lead" data-in style="--i:1">Three new things you can try right here.</p><a class="btn btn-2 btn-sm notes" href="https://github.com/theMindDeveloper/krnl0/releases/latest">All the release notes</a></div>
+    <ul class="new">
+      <li data-in><div class="pic"><img class="pic-clock" src="assets/live/new-clock.webp" width="720" height="720" loading="lazy" alt="Plans placed round the KRNL0 Clock"></div><div class="txt"><h3 class="h3">Plans on the Clock</h3><p class="small">Drag a to-do, a card or an event onto the Clock and it lands at the time you point at.</p></div></li>
+      <li data-in style="--i:1"><div class="pic"><span class="swap" aria-hidden="true"><i class="sw-a"><b><u style="--c:#b7e34a"></u>Timer</b><strong>25:00</strong><small>Review the proposal</small></i><i class="sw-b"><b><u style="--c:#22d3ee"></u>Calendar</b><em style="--c:#a6e9f4">11:15 Client call</em><em style="--c:#fbfaf6">12:30 Lunch</em><em style="--c:#f6b9a6">14:00 Proposal</em><em style="--c:#d8f28c">18:00 Gym</em></i><i class="sw-c"><b><u style="--c:#ee8466"></u>Habits</b><span class="sq-s"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><small>Morning run, 5 days</small></i></span></div><div class="txt"><h3 class="h3">Your layout, any way</h3><p class="small">Drag a window onto another and it sits beside it, or the two swap places.</p></div></li>
+      <li data-in class="acc-card" style="--i:2;--acc:#c9f158"><div class="pic"><div class="acc" role="group" aria-label="Try an accent colour">
+        <span class="acc-h"><b>Accent colour</b><output class="mono" id="acc-out">#c9f158</output></span>
+        <span class="acc-row"><button type="button" aria-pressed="true" style="--c:#c9f158" aria-label="KRNL0 green"></button><button type="button" aria-pressed="false" style="--c:#22d3ee" aria-label="Cyan"></button><button type="button" aria-pressed="false" style="--c:#60a5fa" aria-label="Blue"></button><button type="button" aria-pressed="false" style="--c:#a78bfa" aria-label="Purple"></button><button type="button" aria-pressed="false" style="--c:#f472b6" aria-label="Pink"></button><button type="button" aria-pressed="false" style="--c:#f87171" aria-label="Red"></button><button type="button" aria-pressed="false" style="--c:#fb923c" aria-label="Orange"></button><button type="button" aria-pressed="false" style="--c:#fbbf24" aria-label="Yellow"></button></span>
+        <span class="acc-demo"><span class="acc-btn">Start session</span><span class="acc-today">Fri <i>4</i></span></span>
+      </div></div><div class="txt"><h3 class="h3">Your colour</h3><p class="small">Pick one of eight accent colours, or type your own. KRNL0 keeps it readable. Try one here.</p></div></li>
+    </ul>
   </div>
 </section>
-
-<!-- ═══ DOWNLOAD ═══ -->
-<section class="cta sheet" id="get" data-name="Get it" data-c="var(--acid)" aria-labelledby="cta-h">
-  <p class="ch-big" aria-hidden="true">22:00</p>
-  <div class="done-strip" data-settle aria-hidden="true"><div class="rowb"><i style="--c:var(--ink);--f:1.4;--n:0"></i><i style="--c:var(--cyan);--f:1;--n:1"></i><i style="--c:var(--rust);--f:1.8;--n:2"></i><i style="--c:var(--purple);--f:1.2;--n:3"></i><i style="--c:var(--paper);--f:1;--n:4"></i><i style="--c:var(--ink);--f:1.5;--n:5"></i></div><b>Day done: 6 of 6 plans</b></div>
-  <div class="cta-in">
-    <p class="ch-time cta-time" data-rise><b>22:00</b> Day done</p>
-    <h2 id="cta-h" data-rise>Your whole day, one canvas.</h2>
-    <ol class="cta-steps" data-rise>
-      <li>Download the installer</li>
-      <li>Open KRNL0</li>
-      <li>Drop your first plan on today</li>
-    </ol>
-    <div class="actions" data-rise>
-      <a class="btn btn-acid" data-dl href="https://github.com/theMindDeveloper/krnl0/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg>Download for Windows</a>
-      <a class="btn btn-ghost" href="download.html">Other computers</a>
-      <a class="btn btn-ghost" href="https://github.com/theMindDeveloper/krnl0">Source on GitHub</a>
+<section class="sec bub bub-panel" id="faq" aria-labelledby="faq-h">
+  <div class="wrap"><div class="faq">
+    <div class="faq-head"><p class="eyebrow task" data-n="05" data-task data-in><i></i>Questions</p><h2 id="faq-h" class="h2" data-in>Fair questions.</h2><p class="lead" data-in style="--i:1">The things people ask before they try it. Something else?</p><a class="btn btn-2 btn-sm" href="https://github.com/theMindDeveloper/krnl0/issues">Ask on GitHub</a></div>
+    <div class="qa">
+      <details open><summary>Is it free?</summary><p>Yes. KRNL0 costs nothing: no subscription, no trial, no account. The code is public on GitHub, so anyone can see how it works.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Everything is saved in one file on your own computer. No account, no tracking, no cloud. Close it, open it next week, and your day is exactly where you left it.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>Windows and Mac (Apple silicon, M1 and newer). On Windows KRNL0 updates itself; on a Mac it tells you when a new version is out. On Linux you can build it from the source code on GitHub.</p></details>
+      <details><summary>Can I use it on my phone?</summary><p>Yes, with your own KRNL0 server. It keeps your computers on the same board and opens it in your phone's browser. <a href="server.html">The server page</a> shows how; it takes about ten minutes.</p></details>
+      <details><summary>Can it show my day on a screen in the hall?</summary><p>Yes. With your own KRNL0 server, a TRMNL e-ink screen shows what you are doing now, today's calendar, your to-dos and habits. <a href="trmnl.html">The e-ink page</a> shows how.</p></details>
+      <details><summary>Do I need AI?</summary><p>No. Every part works on its own. If you use Claude, you can ask it to plan or move things for you, with your own Claude plan.</p></details>
+      <details><summary>Can I change how it looks?</summary><p>Yes. Pick a style, Paper or Pro, choose a frame and your own accent colour, and switch between light and dark whenever you like.</p></details>
+      <details><summary>Where is my data?</summary><p>Your whole board is one file in Documents/krnl0 on your computer. Copy it to back it up, or move it to another computer.</p></details>
+      <details><summary>What happens to finished tasks?</summary><p>They move to a Done list, then to an Archive grouped by day. Nothing is deleted, and the time you spent stays in your analytics.</p></details>
+      <details><summary>Is it only for students?</summary><p>No. It started as a university project, and it is for anyone who wants their day in one place: work, study, training, chores, all of it.</p></details>
     </div>
-    <p class="cta-meta" data-rise>Free. Version <span data-krnl-v>0.19.0</span>. The Windows installer keeps itself up to date.</p>
-  </div>
-  <footer class="foot" aria-labelledby="foot-h">
-    <h2 id="foot-h" class="blocks" aria-label="KRNL0">
-      <span class="b b1"><small>keep focus</small>K</span><span class="b b2"><small>routines</small>R</span><span class="b b3"><small>now</small>N</span><span class="b b4"><small>local</small>L</span><span class="b b5"><small>zero cost</small>0</span>
-    </h2>
-    <div class="foot-cols">
-      <ul>
-        <li><a href="#replaces">One app</a></li>
-        <li><a href="#day">A day in it</a></li>
-        <li><a href="#phone">On your phone</a></li>
-        <li><a href="#new">New</a></li>
-        <li><a href="#faq">Questions</a></li>
-      </ul>
-      <ul>
-        <li><a href="download.html">Download and install</a></li>
-        <li><a href="server.html">Your own server</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="https://github.com/theMindDeveloper/krnl0">Source on GitHub</a></li>
-        <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/CHANGELOG.md">Changelog</a></li>
-        <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence</a></li>
-      </ul>
-      <p class="foot-note">Built by theMindDeveloper. Free, and the source is public.<br>© 2026 KRNL0</p>
-    </div>
-  </footer>
+  </div></div>
 </section>
-
+<section class="end bub" id="get" aria-labelledby="end-h"><div class="wrap"><div class="end-in">
+  <div>
+    <h2 class="display" id="end-h">Plan the day. Watch it happen.</h2>
+    <p class="lead">Free for Windows and Mac. No account, and your plans stay on your computer. Version <span data-krnl-v>0.19.0</span>.</p>
+    <div class="acts"><a class="btn" data-dl href="https://github.com/theMindDeveloper/krnl0/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download for Windows</span></a><a class="btn btn-2" href="download.html">Other computers</a></div>
+  </div>
+  <div class="week" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="t"></i><i></i><i></i><i></i><span class="week-cap">Two weeks of a habit, one tap a day</span></div>
+</div></div></section>
 </main>
-
-
-<div class="dock" id="dock"><button type="button" class="btn btn-acid" id="dock-send">Send to my computer</button></div>
-
-<script src="site.js?v=ecb60c3661" defer></script>
+<footer class="ft" aria-label="KRNL0"><div class="wrap">
+  <div class="ft-in">
+    <div class="ft-brand"><a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a><p>Your whole day on one canvas. Free, and built in public.</p></div>
+    <div><h3>The app</h3><ul>
+      <li><a href="index.html#day">A day in it</a></li>
+      <li><a href="index.html#everywhere">Phone and wall</a></li>
+      <li><a href="index.html#new">What's new</a></li>
+      <li><a href="index.html#faq">Questions</a></li>
+    </ul></div>
+    <div><h3>Get it</h3><ul>
+      <li><a href="download.html#windows">For Windows</a></li>
+      <li><a href="download.html#mac">For Mac</a></li>
+      <li><a href="download.html#linux">For Linux</a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/releases">Every release<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
+    <div><h3>Your server</h3><ul>
+      <li><a href="server.html">What it does</a></li>
+      <li><a href="server.html#install">Install it</a></li>
+      <li><a href="server.html#phone">Open it on your phone</a></li>
+      <li><a href="trmnl.html">E-ink screen</a></li>
+    </ul></div>
+    <div><h3>Source and help</h3><ul>
+      <li><a href="https://github.com/theMindDeveloper/krnl0">KRNL0 on GitHub<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/issues">Report a problem<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
+  </div>
+  <div class="ft-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.19.0</span></span></div>
+</div></footer>
+<script src="k.js?v=84032a7864" defer></script>
+<script src="cube.js?v=47a3c5323d" defer></script>
 </body>
 </html>
