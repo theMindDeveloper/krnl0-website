@@ -54,3 +54,8 @@
 .pv-body { max-width: 600px; }
 /* the small green "saved" pill: a darker green, so it passes 4.5:1 on its tint */
 .pill-s { color: #14603a; }
+/* the version picker is as wide as the download button over it, and its list opens to the same width */
+.hero-ink .dx-ver { width: 100%; }
+.hero-ink .dx-ver-b { width: 100%; }
+.hero-ink .dx-ver-b svg { margin-left: auto; }
+.hero-ink .dx-ver-list { right: 0; min-width: 0; }
