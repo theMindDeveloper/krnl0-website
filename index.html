@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/krnl0-logo-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="k.css?v=c9a58c1534">
+<link rel="stylesheet" href="k.css?v=3541da6403">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KRNL0","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Timer, to-dos, habits, calendar, clock, focus sounds and analytics on one canvas, working together. Free, no account, and your plans stay on your computer.","author":{"@type":"Person","name":"theMindDeveloper","url":"https://github.com/theMindDeveloper"},"downloadUrl":"https://github.com/theMindDeveloper/krnl0/releases/latest","softwareVersion":"0.19.0"}</script>
 </head>
@@ -50,7 +50,7 @@
   <div class="cube-col">
       <div class="cube-scene" id="cube-scene">
         <div class="cube-floor" aria-hidden="true"></div>
-        <div class="cube" id="cube" role="group" aria-label="The nine parts of KRNL0 on one cube. Drag to turn it, or pick a part.">
+        <div class="cube" id="cube" data-ui role="group" aria-label="The nine parts of KRNL0 on one cube. Drag to turn it, or pick a part.">
           <div class="face f-front">
             <a class="t t-todo" href="#plan" data-say="To-dos: every plan has its day, its time and its length"><span class="row done"><i></i><b style="width:58%"></b></span><span class="row tick"><i></i><b style="width:74%"></b></span><span class="row"><i></i><b style="width:46%"></b></span><em>To-dos</em></a>
             <a class="t t-cal" href="#calendar" data-say="Calendar: plans, events and classes on one calendar"><span class="grid"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><u></u></span><em>Calendar</em></a>
@@ -98,11 +98,11 @@
 </div></section>
 <section class="sec bub bub-panel" id="day" aria-labelledby="day-h"><div class="wrap">
   <div class="sec-head">
-    <p class="eyebrow task" data-n="02" data-task data-in><i></i>Your day</p>
-    <h2 class="h2" id="day-h" data-in>From the first plan to the evening review.</h2>
-    <p class="lead" data-in style="--i:1">Six moments of one day. Pick an hour, or let it play.</p>
+    <p class="eyebrow task" data-task data-in><i></i>Your day</p>
+    <h2 class="h2" id="day-h" data-in>One day, hour by hour.</h2>
+    <p class="lead" data-in style="--i:1">Seven moments of one day. Pick an hour, or let it play.</p>
   </div>
-  <div class="tabs" role="tablist" aria-label="Hours of the day" data-in><button type="button" role="tab" id="tab-plan" aria-controls="plan" aria-selected="true" tabindex="0"><b>07:00</b><span>Plan</span></button><button type="button" role="tab" id="tab-calendar" aria-controls="calendar" aria-selected="false" tabindex="-1"><b>08:30</b><span>Calendar</span></button><button type="button" role="tab" id="tab-focus" aria-controls="focus" aria-selected="false" tabindex="-1"><b>10:00</b><span>Focus</span></button><button type="button" role="tab" id="tab-habits" aria-controls="habits" aria-selected="false" tabindex="-1"><b>13:00</b><span>Habits</span></button><button type="button" role="tab" id="tab-canvas" aria-controls="canvas" aria-selected="false" tabindex="-1"><b>15:00</b><span>Canvas</span></button><button type="button" role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><b>18:00</b><span>Review</span></button></div>
+  <div class="tabs" role="tablist" aria-label="Hours of the day" data-in><button type="button" role="tab" id="tab-plan" aria-controls="plan" aria-selected="true" tabindex="0"><b>07:00</b><span>Plan</span></button><button type="button" role="tab" id="tab-calendar" aria-controls="calendar" aria-selected="false" tabindex="-1"><b>08:30</b><span>Calendar</span></button><button type="button" role="tab" id="tab-focus" aria-controls="focus" aria-selected="false" tabindex="-1"><b>10:00</b><span>Focus</span></button><button type="button" role="tab" id="tab-habits" aria-controls="habits" aria-selected="false" tabindex="-1"><b>13:00</b><span>Habits</span></button><button type="button" role="tab" id="tab-clock" aria-controls="clock" aria-selected="false" tabindex="-1"><b>14:00</b><span>Clock</span></button><button type="button" role="tab" id="tab-canvas" aria-controls="canvas" aria-selected="false" tabindex="-1"><b>15:00</b><span>Canvas</span></button><button type="button" role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><b>18:00</b><span>Review</span></button></div>
   <div class="show" data-in style="--i:1">
       <div class="pane is-on" role="tabpanel" id="plan" aria-labelledby="tab-plan" data-on>
         <div class="pane-copy"><span class="tag">07:00 Plan</span><h3>Type it. It is planned.</h3><div><p>Write a plan the way you would say it. It gets its day, its time and its length, and waits in your list until its hour comes.</p><ul><li>Day, time and length from one line</li><li>Your own tags and colours</li><li>Overdue plans are counted at the top</li></ul></div></div>
@@ -120,6 +120,10 @@
         <div class="pane-copy"><span class="tag">13:00 Habits</span><h3>Habits you can see building.</h3><div><p>One tap a day and the week fills in. The streak counts itself.</p><ul><li>Week, month and year</li><li>A rest day does not break the streak</li><li>Missed a tap? It asks about yesterday</li></ul></div></div>
         <div class="shot-w" style="--w:602px"><figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/day/m-habits.webp" width="352" height="520"><img src="assets/day/habits.webp" width="602" height="480" loading="lazy" alt="The KRNL0 Habits window: four habits, each on a 7-day streak"></picture></figure></div>
       </div>
+<div class="pane" role="tabpanel" id="clock" aria-labelledby="tab-clock" inert>
+        <div class="pane-copy"><span class="tag">14:00 Clock</span><h3>The whole day on one dial.</h3><div><p>Every plan is an arc around the clock face. One look shows what is on now and what comes next.</p><ul><li>A day view and a week view</li><li>Morning and afternoon, one tap apart</li><li>Now and next, listed under the dial</li></ul></div></div>
+        <div class="shot-w" style="--w:602px"><figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/day/m-clock.webp" width="352" height="470"><img src="assets/day/clock.webp" width="602" height="500" loading="lazy" alt="The KRNL0 Clock at 14:20: Workshop slides is on now, Cook dinner for friends comes at 6:30pm"></picture></figure></div>
+      </div>
 <div class="pane" role="tabpanel" id="canvas" aria-labelledby="tab-canvas" inert>
         <div class="pane-copy"><span class="tag">15:00 Canvas</span><h3>Put anything next to your plan.</h3><div><p>Notes, pictures, PDFs, web pages and videos sit on the same canvas as your plans.</p><ul><li>Sticky notes and pictures</li><li>Draw right on the canvas</li><li>Arrange it your way</li></ul></div></div>
         <div class="shot-w" style="--w:648px"><figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/day/m-canvas.webp" width="358" height="476"><img src="assets/day/canvas.webp" width="648" height="476" loading="lazy" alt="Slides, sticky notes and plan cards on the KRNL0 canvas"></picture></figure></div>
@@ -133,7 +137,7 @@
 </div></section>
 <section class="sec ev" id="everywhere" aria-labelledby="ev-h"><div class="wrap"><div class="ev-in">
   <div class="ev-copy">
-    <p class="eyebrow task" data-n="03" data-task data-in><i></i>Every screen</p>
+    <p class="eyebrow task" data-task data-in><i></i>Every screen</p>
     <h2 id="ev-h" class="h2" data-in>Your day follows you.</h2>
     <p class="lead" data-in style="--i:1">A small server at home puts the same board on your phone and on the wall. Nothing goes to anyone else's cloud.</p>
   </div>
@@ -143,13 +147,13 @@
     <div class="duo3-scr duo3-ph" data-corners="1626.0,272.3,2086.2,276.1,2031.4,1303.6,1564.0,1278.3" data-sw="780" data-sh="1688"><img src="assets/day/phone.webp" width="780" height="1688" loading="lazy" alt=""></div>
   </figure>
   <ul class="ev-ways" data-in style="--i:2">
-    <li><a href="server.html"><b>On your phone</b><span>The same board in your browser. No app to install.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="server.html"><b>On your phone</b><span>The same board in your phone's browser, with nothing to install.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     <li><a href="trmnl.html"><b>On the wall</b><span>An e-ink screen with what is on now. It refreshes on its own.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
   </ul>
 </div></div></section>
 <section class="sec" id="new" aria-labelledby="new-h">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow task" data-n="04" data-task data-in><i></i>New in <span data-krnl-v>0.19.0</span></p><h2 id="new-h" class="h2" data-in>Small things that make the day easier.</h2><p class="lead" data-in style="--i:1">Three new things you can try right here.</p><a class="btn btn-2 btn-sm notes" href="https://github.com/theMindDeveloper/krnl0/releases/latest">All the release notes</a></div>
+    <div class="sec-head"><p class="eyebrow task" data-task data-in><i></i>New in <span data-krnl-v>0.19.0</span></p><h2 id="new-h" class="h2" data-in>Small things, easier days.</h2><p class="lead" data-in style="--i:1">Three new things you can try right here.</p><a class="btn btn-2 btn-sm notes" href="https://github.com/theMindDeveloper/krnl0/releases/latest">All the release notes</a></div>
     <ul class="new">
       <li data-in><div class="pic"><img class="pic-clock" src="assets/live/new-clock.webp" width="720" height="720" loading="lazy" alt="Plans placed round the KRNL0 Clock"></div><div class="txt"><h3 class="h3">Plans on the Clock</h3><p class="small">Drag a to-do, a card or an event onto the Clock and it lands at the time you point at.</p></div></li>
       <li data-in style="--i:1"><div class="pic"><span class="swap" aria-hidden="true"><i class="sw-a"><b><u style="--c:#b7e34a"></u>Timer</b><strong>25:00</strong><small>Review the proposal</small></i><i class="sw-b"><b><u style="--c:#22d3ee"></u>Calendar</b><em style="--c:#a6e9f4">11:15 Client call</em><em style="--c:#fbfaf6">12:30 Lunch</em><em style="--c:#f6b9a6">14:00 Proposal</em><em style="--c:#d8f28c">18:00 Gym</em></i><i class="sw-c"><b><u style="--c:#ee8466"></u>Habits</b><span class="sq-s"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><small>Morning run, 5 days</small></i></span></div><div class="txt"><h3 class="h3">Your layout, any way</h3><p class="small">Drag a window onto another and it sits beside it, or the two swap places.</p></div></li>
@@ -163,7 +167,7 @@
 </section>
 <section class="sec bub bub-panel" id="faq" aria-labelledby="faq-h">
   <div class="wrap"><div class="faq">
-    <div class="faq-head"><p class="eyebrow task" data-n="05" data-task data-in><i></i>Questions</p><h2 id="faq-h" class="h2" data-in>Fair questions.</h2><p class="lead" data-in style="--i:1">The things people ask before they try it. Something else?</p><a class="btn btn-2 btn-sm" href="https://github.com/theMindDeveloper/krnl0/issues">Ask on GitHub</a></div>
+    <div class="faq-head"><p class="eyebrow task" data-task data-in><i></i>Questions</p><h2 id="faq-h" class="h2" data-in>Fair questions.</h2><p class="lead" data-in style="--i:1">The things people ask before they try it. Something else?</p><a class="btn btn-2 btn-sm" href="https://github.com/theMindDeveloper/krnl0/issues">Ask on GitHub</a></div>
     <div class="qa">
       <details open><summary>Is it free?</summary><p>Yes. KRNL0 costs nothing: no subscription, no trial, no account. The code is public on GitHub, so anyone can see how it works.</p></details>
       <details><summary>Does it need the internet?</summary><p>No. Everything is saved in one file on your own computer. No account, no tracking, no cloud. Close it, open it next week, and your day is exactly where you left it.</p></details>
@@ -222,7 +226,7 @@
   </div>
   <div class="ft-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.19.0</span></span></div>
 </div></footer>
-<script src="k.js?v=9f9b8247be" defer></script>
+<script src="k.js?v=09e9d2fbc4" defer></script>
 <script src="cube.js?v=47a3c5323d" defer></script>
 </body>
 </html>

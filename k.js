@@ -260,9 +260,9 @@
     };
     tabs.forEach((t, k) => t.addEventListener('click', () => { held = true; show(k); }));
     tabsEl.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault(); held = true; show(at + d, true);
+      const to = e.key === 'ArrowRight' ? at + 1 : e.key === 'ArrowLeft' ? at - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (to === null) return;
+      e.preventDefault(); held = true; show(to, true);
     });
     $('.show').addEventListener('pointerdown', () => { if (!held) { held = true; tabs[at].style.setProperty('--t', '1'); } });
     // reading pauses the day: the pointer over the window or the tabs, or the keyboard inside them
