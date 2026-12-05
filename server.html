@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KRNL0 Server — your board on your phone and every computer</title>
+<title>KRNL0 Server: your board on your phone and every computer</title>
 <meta name="description" content="Run a small KRNL0 server at home. Your computers share one board, and your phone opens it in the browser. Set up in about ten minutes with Docker or one command.">
 <link rel="icon" href="assets/krnl0-logo-128.png">
-<meta name="theme-color" content="#c9f158">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f3f0e6">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KRNL0">
 <meta property="og:title" content="KRNL0 Server">
@@ -18,312 +18,196 @@
 <link rel="apple-touch-icon" href="assets/krnl0-logo-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dc459a698d">
-<link rel="stylesheet" href="ai.css?v=b8f60f8091">
-<link rel="stylesheet" href="download.css?v=3591705e79">
-<link rel="stylesheet" href="server.css?v=eb9e002ce9">
+<link rel="stylesheet" href="paper.css?v=b04ac4801b">
+<link rel="stylesheet" href="k.css?v=9db48bb7a5">
+<link rel="stylesheet" href="sub.css?v=60a2094eb0">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="dl-page sv-page">
+<body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="top"><div class="wrap hd-in">
+  <a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a>
+  <nav class="links" aria-label="Site"><a href="index.html">The app</a><a href="download.html">Install</a><a href="server.html" aria-current="page">Your server</a><a href="trmnl.html">E-ink screen</a></nav>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site"><a href="index.html">The app</a><a href="download.html">Install</a><a href="server.html" aria-current="page">Your server</a><a href="trmnl.html">E-ink screen</a></nav></details>
+  <div class="acts"><a class="gh" href="https://github.com/theMindDeveloper/krnl0" aria-label="KRNL0 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.98c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg></a><a class="btn btn-sm btn-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a></div>
+</div></header>
 
-<header class="nav" id="top">
-  <a class="brand" href="index.html" aria-label="KRNL0, home"><img src="assets/krnl0-logo-128.png" width="30" height="30" alt=""><span>KRNL0</span></a>
-  <nav class="nav-links" aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="#install">Install</a>
-    <a href="#phone">Phone</a>
-    <a href="#connect">Computers</a>
-    <a href="download.html">Download</a>
-  </nav>
-  <a class="btn btn-sm" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg>Get KRNL0</a>
-</header>
-<nav class="paths" aria-label="Install KRNL0 or run your own server"><a class="p1" href="download.html"><svg class="start-art" viewBox="0 0 400 380" aria-hidden="true" focusable="false"><rect x="10" y="10" width="380" height="250" rx="34"/><rect x="170" y="258" width="60" height="56"/><rect x="100" y="306" width="200" height="30" rx="15"/><path class="art-cut" d="M200 62v122M146 130l54 54 54-54M138 218h124"/></svg><b>Install KRNL0</b><span>Windows, Mac and Linux</span><em>Open</em></a><a class="p2" href="server.html" aria-current="page"><svg class="start-art" viewBox="0 0 400 380" aria-hidden="true" focusable="false"><rect x="10" y="10" width="380" height="104" rx="30"/><rect x="10" y="138" width="380" height="104" rx="30"/><rect x="10" y="266" width="380" height="104" rx="30"/><g class="art-cut"><path d="M150 62h190M150 190h190M150 318h190"/><circle class="art-dot" cx="84" cy="62" r="13"/><circle class="art-dot" cx="84" cy="190" r="13"/><circle class="art-dot" cx="84" cy="318" r="13"/></g></svg><b>Your own server</b><span>Phone and every computer</span><em>You are here</em></a></nav>
 
-<main id="main" class="dx sv">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-whale" viewBox="0 0 24 24"><path d="M2.5 11.5h16.2c.6-1.5 1.9-2.3 3.3-2.1-.2 1.4-.9 2.2-2 2.5-.9 4.5-4.6 7.3-9.6 7.3-4.2 0-7.2-2.6-7.9-7.7z" fill="currentColor"/><path d="M5 8h2.4v2.4H5zM8.2 8h2.4v2.4H8.2zM11.4 8h2.4v2.4h-2.4zM8.2 4.8h2.4v2.4H8.2zM11.4 4.8h2.4v2.4h-2.4zM14.6 8H17v2.4h-2.4z" fill="currentColor"/></symbol>
-  <symbol id="i-term" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
+<main id="main" class="pg">
 
-<!-- ═══ THE IDEA: one board, three screens, one server at home ═══ -->
-<section class="dx-hero sv-hero" id="top" aria-labelledby="sv-h">
-  <div class="sv-hero-copy">
-    <p class="dx-chips"><span>Free</span><span>Runs in your home</span><span>Optional</span></p>
-    <h1 id="sv-h">One board.<br>Every <em>screen</em>.</h1>
-    <div class="sv-hero-row">
-      <p class="dx-lead">Run a small KRNL0 server at home. Your computers keep the same board, and your phone opens it in its browser. Nothing goes to anyone else's cloud.</p>
-      <div class="dx-cta">
-        <a class="dx-big" href="#install">
-          <svg class="dx-big-os" aria-hidden="true"><use href="#i-term"/></svg>
-          <span class="dx-big-t"><b>Set it up</b><small>About ten minutes, with Docker or one command</small></span>
-          <svg class="dx-big-dl sv-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
+<section class="hero hero-ink hero-wide" id="top" aria-labelledby="sv-h"><div class="hero-panel"><div class="hero-in">
+  <div class="hero-copy">
+    <p class="hero-chips" data-in><span>Free</span><span>Runs in your home</span><span>Optional</span></p>
+    <h1 class="hero-h" id="sv-h" data-in style="--i:1"><span>One board.</span> <span>Every <em>screen</em>.</span></h1>
+    <div class="hero-row" data-in style="--i:2">
+      <p class="lead">Run a small KRNL0 server at home. Your computers keep the same board, and your phone opens it in its browser. Nothing goes to anyone else's cloud.</p>
+      <a class="dl-big" href="#install">
+        <svg class="dl-big-os" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>Set it up</b><small>About ten minutes, with Docker or one command</small></span>
+        <svg class="dl-big-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
-  <div class="sv-stage">
-    <figure class="sv-dev sv-pc">
-      <span class="sv-pc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="sv-url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>192.168.1.20:8443</span></span>
-      <img src="assets/stills/srv-desktop.webp" width="1920" height="1200" alt="KRNL0 in a computer's browser: the Station with the timer, plans, calendar, clock, habits and insights, the badge saying saved and synced">
-    </figure>
-    <figure class="sv-dev sv-tab"><img src="assets/stills/srv-ipad.webp" width="1600" height="1112" alt="The same board on an iPad: Today with the timer, plans, the week's calendar and habits" loading="lazy"></figure>
-    <figure class="sv-dev sv-ph"><img src="assets/stills/srv-phone.webp" width="780" height="1688" alt="The same board on a phone: the timer running, today's plans, and the tabs Today, Calendar, Habits, Insights and Canvas" loading="lazy"></figure>
+  <div class="devs" data-in style="--i:3" role="img" aria-label="The same KRNL0 board on an e-ink wall screen, a computer, a tablet and a phone">
+    <figure class="dev dev-pc"><img src="assets/stills/srv-desktop.webp" width="1920" height="1200" alt=""></figure>
+    <figure class="dev dev-tab"><img src="assets/stills/srv-ipad.webp" width="1600" height="1112" alt=""></figure>
+    <figure class="dev dev-ink"><img src="assets/trmnl/look-today.webp" width="1600" height="960" alt=""></figure>
+    <figure class="dev dev-ph"><img src="assets/stills/srv-phone.webp" width="780" height="1688" alt=""></figure>
   </div>
-  <p class="sv-cap">The same board on every screen, from one server at home. Real screenshots.</p>
-</section>
+</div></div></section>
 
-<!-- ═══ WHAT YOU NEED ═══ -->
-<section class="sv-need" aria-labelledby="need-h">
-  <div class="sv-need-head">
-    <h2 id="need-h" class="dx-kicker">What you need</h2>
-    <p>KRNL0 works the same without a server. The server only adds your other devices.</p>
-  </div>
-  <ul>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>A computer that stays on</b><span>A Raspberry Pi, a NAS, a home server or an old laptop. 64-bit Linux, or anything that runs Docker.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>KRNL0 0.13 or newer</b><span>On each computer you want in sync. On Windows the app updates itself; on Mac and Linux it tells you when a new version is out.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b>About ten minutes</b><span>Most of it is the download. You'll choose one password on the way.</span></li>
-  </ul>
-</section>
-
-<!-- ═══ 1 · INSTALL ═══ -->
-<section class="dx-os sv-step sv-s1" id="install" aria-labelledby="s1-h">
-  <header class="dx-os-head">
-    <span class="sv-n" aria-hidden="true">1</span>
-    <h2 id="s1-h">Install the server</h2>
-    <span class="sv-head-note">Pick one. Both give you the same server.</span>
-  </header>
-  <div class="sv-ways">
-    <article class="sv-way" id="docker" aria-labelledby="docker-h">
-      <div class="sv-way-head"><svg class="sv-way-i" aria-hidden="true"><use href="#i-whale"/></svg><div><h3 id="docker-h">With Docker</h3><p>A NAS, a home server, or Docker Desktop on Windows and Mac.</p></div></div>
-      <div class="bar" data-prompt="docker">
-        <span class="ic"><svg><use href="#i-spark"/></svg></span>
-        <span class="tx"><b>Let your AI set this up</b><span>It asks if this machine stays on all day.</span></span>
-        <button class="copy" type="button"><span class="idle"><svg><use href="#i-copy"/></svg>Copy instructions</span><span class="done"><svg><use href="#i-ok"/></svg>Copied</span></button>
+<section class="wrap ai-sec" aria-label="Help from your AI">
+    <div class="aib" data-prompt="docker" data-seq>
+      <div>
+        <p class="aib-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Stuck or unsure?</p>
+        <h3>Let your AI set this up with you</h3>
+        <p>Copy the instructions, paste them into your AI assistant, and answer a few questions. It explains every step and waits for your OK.</p>
+        <button class="copy" type="button"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy instructions for your AI</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button>
+        <div class="works"><small>Paste it into</small><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>any assistant</span></div>
+        <div class="after">
+          <ol><li><b>Open your AI</b>Any assistant you already use.</li><li><b>Paste</b>Then press send.</li><li><b>Answer</b>It asks a few short questions.</li></ol>
+          <button class="peek" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Read exactly what you copied</button>
+          <pre class="prompt"></pre>
+        </div>
       </div>
-      <div class="sv-code">
-        <span class="dx-term-bar" aria-hidden="true"><i></i><i></i><i></i>Linux and Mac · terminal</span>
-<pre><code><em>$</em> curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.sh | sh</code></pre>
-        <button class="sv-copy" type="button" data-copy="curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.sh | sh"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+      <div class="chat" aria-label="An example of what happens in your AI assistant">
+        <div class="chat-top"><i></i><i></i><i></i><span>your AI assistant</span></div>
+        <div class="b you">[you paste the instructions]</div>
+        <div class="b ai">Hi. First: is this a computer that stays on all day, like a Raspberry Pi or a NAS?<div class="chips"><span>Yes, a Pi</span><span>Not sure</span></div></div>
+        <div class="b ai">Fine. Then we use Docker if it has it, or one command if not. I explain each step before you run it.</div>
+        <div class="b ai dots"><i></i><i></i><i></i></div>
       </div>
-      <div class="sv-code sv-code-2">
-        <span class="dx-term-bar" aria-hidden="true"><i></i><i></i><i></i>Windows · PowerShell</span>
-<pre><code><em>&gt;</em> irm https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.ps1 | iex</code></pre>
-        <button class="sv-copy" type="button" data-copy="irm https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.ps1 | iex"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-      </div>
-      <ol class="dx-rail">
-        <li><b>Paste it and press Enter.</b><span>It finds your address and time zone, sets up KRNL0 and its updater in <code>krnl0</code> in your home folder, and starts them.</span></li>
-        <li><b>Answer one question.</b><span>"Update by itself at night?" Either way, updates are one click in the KRNL0 app. At the end it shows the address and a one-time <b>setup code</b> for step 2.</span></li>
-      </ol>
-      <p class="sv-alt">Already ran KRNL0 with <code>docker run</code>? The same command moves it over and keeps your data. Prefer to do it by hand? <a class="sv-in" href="https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/compose.yml">compose.yml</a> and <a class="sv-in" href="https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/env.example">env.example</a> (save it as <code>.env</code>), then <code>docker volume create krnl0-data</code> and <code>docker compose up -d</code>.</p>
-    </article>
-    <article class="sv-way" id="linux" aria-labelledby="linux-h">
-      <div class="sv-way-head"><svg class="sv-way-i" aria-hidden="true"><use href="#i-term"/></svg><div><h3 id="linux-h">On Linux, one command</h3><p>Raspberry Pi OS, Ubuntu, Debian and most others, 64-bit.</p></div></div>
-      <div class="bar" data-prompt="linux-server">
-        <span class="ic"><svg><use href="#i-server"/></svg></span>
-        <span class="tx"><b>Let your AI set this up</b><span>It reads the script and explains it first.</span></span>
-        <button class="copy" type="button"><span class="idle"><svg><use href="#i-copy"/></svg>Copy instructions</span><span class="done"><svg><use href="#i-ok"/></svg>Copied</span></button>
-      </div>
-      <div class="sv-code">
-        <span class="dx-term-bar" aria-hidden="true"><i></i><i></i><i></i>terminal</span>
-<pre><code><em>$</em> curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/install.sh | sh</code></pre>
-        <button class="sv-copy" type="button" data-copy="curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/install.sh | sh"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-      </div>
-      <ol class="dx-rail">
-        <li><b>Paste it into the server's terminal.</b><span>It checks the download, then installs KRNL0 as a locked-down service with its own user, and its updater.</span></li>
-        <li><b>Answer a few questions.</b><span>Right in the terminal: what the server does, encryption, its address, your password, and whether it may update itself at night. Step 2 shows them.</span></li>
-      </ol>
-      <p class="sv-alt">Curious what it runs? <a class="sv-in" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/install.sh">Read install.sh</a> first; it's short. After that, updates are one click in the KRNL0 app.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ═══ 2 · OWNER ACCOUNT ═══ -->
-<section class="dx-os sv-step sv-s2" id="setup" aria-labelledby="s2-h">
-  <header class="dx-os-head">
-    <span class="sv-n" aria-hidden="true">2</span>
-    <h2 id="s2-h">Make it yours</h2>
-    <span class="sv-head-note">One owner, with a password only you know.</span>
-  </header>
-  <div class="dx-os-body">
-    <div>
-      <p class="dx-why">On Linux, the installer asks you in the terminal and ends with a QR code for your phone. With Docker, you do the same in your browser, with the setup code it printed.</p>
-      <ol class="dx-rail">
-        <li><b>Open the address in a browser.</b><span>The one it printed, like <code>https://192.168.1.20:8443</code>. On Windows it opens by itself.</span></li>
-        <li><b>Continue past the warning, once.</b><span>The server makes its own certificate, so the browser asks first: choose <b>Advanced</b>, then <b>Continue</b>. Want no warning at all? Use <a class="sv-in" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md">your own domain or Tailscale</a>.</span></li>
-        <li><b>Type the setup code, then choose a password.</b><span>Twelve characters or more. It's your login on every device from now on.</span></li>
-        <li><b>That's the server done.</b><span>It makes a backup every day by itself, and before every new version.</span></li>
-      </ol>
     </div>
-    <figure class="dx-art sv-art-setup" aria-hidden="true">
-      <div class="sv-tm">
-        <span class="dx-term-bar"><i></i><i></i><i></i>pi@homelab: ~ — krnl0 setup</span>
-        <div class="sv-tm-body">
-          <span class="sv-tm-logo"><svg class="sv-pix" viewBox="0 0 29 5" width="174" height="30" role="img" aria-label="KRNL0"><rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="27" y="1" width="1" height="1"/><rect x="28" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="25" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/></svg>   <i>server setup</i></span>
-<span><b>◆</b>  What should this server do?
+</section>
+
+<section class="sec" aria-labelledby="need-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow" data-n="01" data-in><i></i>Before you start</p><h2 id="need-h" class="h2" data-in>What you need.</h2></div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>A computer that stays on</b><span>A Raspberry Pi, a NAS, a home server or an old laptop. 64-bit Linux, or anything that runs Docker.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>KRNL0 0.13 or newer</b><span>On each computer you want in sync. On Windows the app updates itself; on a Mac it tells you when a new version is out.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b>About ten minutes</b><span>Most of it is the download. You'll choose one password on the way.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet s-ink steps-sheet" id="install" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow" data-n="02" data-in><i></i>Set it up</p><h2 id="s-h" class="h2" data-in>Set it up in four steps.</h2><p class="lead" data-in style="--i:1">Each step says what you will see, and what to do about it.</p></div>
+    <ol class="steps">
+      <li class="step" id="docker">
+        <span class="step-n" aria-hidden="true">1</span>
+        <div class="step-t"><h3 class="h3">Install the server</h3><p>Pick one way; both give you the same server. Paste the command and press Enter. It sets up KRNL0 and its updater, asks whether it may update itself at night, and ends with the address and a one-time <b>setup code</b>.</p><p class="small">Curious what it runs? <a class="pl" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/install.sh">Read install.sh</a> first; it's short. Already ran KRNL0 with <code class="c">docker run</code>? The same command moves it over and keeps your data.</p></div>
+        <div data-tabs>
+          <div class="seg" role="tablist" aria-label="How to install"><button type="button" role="tab" aria-selected="true">Docker</button><button type="button" role="tab" aria-selected="false">Linux, one command</button></div>
+          <div class="stack" role="tabpanel"><p class="small">A NAS, a home server, or Docker Desktop on Windows and Mac.</p><div class="code" data-label="Linux and Mac"><pre><code><em>$ </em>curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.sh | sh</code></pre><button class="s-copy" type="button" data-copy="curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.sh | sh"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div><div class="code" data-label="Windows, PowerShell"><pre><code><em>&gt; </em>irm https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.ps1 | iex</code></pre><button class="s-copy" type="button" data-copy="irm https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/docker.ps1 | iex"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div></div>
+          <div class="stack" role="tabpanel" hidden><p class="small">Raspberry Pi OS, Ubuntu, Debian and most others, 64-bit. It installs KRNL0 as a locked-down service with its own user.</p><div class="code" data-label="terminal"><pre><code><em>$ </em>curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/install.sh | sh</code></pre><button class="s-copy" type="button" data-copy="curl -fsSL https://github.com/theMindDeveloper/krnl0-server/releases/latest/download/install.sh | sh"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div></div>
+        </div>
+      </li>
+      <li class="step" id="setup">
+        <span class="step-n" aria-hidden="true">2</span>
+        <div class="step-t"><h3 class="h3">Make it yours</h3><p>Open the address it printed, like <code class="c">https://192.168.1.20:8443</code>. The browser warns once, because the server makes its own certificate: choose <b>Advanced</b>, then <b>Continue</b>. Type the setup code and choose a password of twelve characters or more.</p><p class="small">On Linux the installer asks the same in the terminal and shows a QR code for your phone. Want no warning at all? Use <a class="pl" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md">your own domain or Tailscale</a>.</p></div>
+        <div class="code code-out" data-label="krnl0 setup"><pre><code><b>◆</b>  What should this server do?
 <i>│  Website, App sync</i>
-<i>│</i>
 <b>◆</b>  Encryption
 <i>│  Nothing to set up (self-signed)</i>
-<i>│</i>
 <b>◆</b>  Address and time zone
 <i>│  192.168.1.20 · Europe/Berlin</i>
-<i>│</i>
 <b>◆</b>  Owner password
-<i>│  Saved</i></span>
-          <span class="sv-tm-done"><em>DONE</em> KRNL0 server is set up</span>
-          <span class="sv-tm-fin">
-            <svg class="sv-qr" viewBox="-2 -2 29 29"><rect x="-2" y="-2" width="29" height="29" fill="#f4efe2"/><path fill="#0a0908" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h5v1h-5zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h3v1h-3zM14 1h3v1h-3zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h3v1h-3zM12 7h2v1h-2zM16 7h1v1h-1zM0 8h3v1h-3zM4 8h5v1h-5zM10 8h2v1h-2zM13 8h6v1h-6zM22 8h1v1h-1zM3 9h3v1h-3zM10 9h2v1h-2zM13 9h2v1h-2zM18 9h2v1h-2zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h5v1h-5zM14 10h1v1h-1zM16 10h1v1h-1zM19 10h2v1h-2zM22 10h3v1h-3zM2 11h4v1h-4zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM0 12h3v1h-3zM5 12h2v1h-2zM12 12h4v1h-4zM18 12h2v1h-2zM21 12h1v1h-1zM23 12h2v1h-2zM4 13h2v1h-2zM8 13h2v1h-2zM11 13h2v1h-2zM14 13h1v1h-1zM18 13h2v1h-2zM21 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM5 14h3v1h-3zM10 14h5v1h-5zM16 14h1v1h-1zM18 14h2v1h-2zM22 14h3v1h-3zM1 15h5v1h-5zM7 15h1v1h-1zM12 15h2v1h-2zM16 15h3v1h-3zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM2 16h6v1h-6zM9 16h1v1h-1zM11 16h4v1h-4zM16 16h6v1h-6zM8 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h2v1h-2zM23 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM14 18h3v1h-3zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h2v1h-2zM16 20h6v1h-6zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h1v1h-1zM13 21h2v1h-2zM17 21h1v1h-1zM19 21h4v1h-4zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h3v1h-3zM12 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h4v1h-4zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM0 24h7v1h-7zM8 24h3v1h-3zM13 24h2v1h-2zM16 24h1v1h-1zM19 24h1v1h-1zM23 24h2v1h-2z"/></svg>
-            <span class="sv-tm-facts"><i>open</i>      <b>https://192.168.1.20:8443</b>
-<i>website</i>   <b>◆</b> on
-<i>app sync</i>  <b>◆</b> on
-<i>time zone</i> Europe/Berlin
-<i>scan with your phone</i></span>
-          </span>
-        </div>
-      </div>
-      <div class="sv-peek">
-        <img src="assets/stills/srv-setup-phone.webp" width="780" height="1688" alt="" loading="lazy">
-        <span>With Docker: the same, in your browser</span>
-      </div>
-    </figure>
+<i>│  Saved</i>
+
+<u>DONE</u> KRNL0 server is set up
+<i>open</i>  https://192.168.1.20:8443</code></pre></div>
+      </li>
+      <li class="step step-wide" id="phone">
+        <span class="step-n" aria-hidden="true">3</span>
+        <div class="step-t"><h3 class="h3">Open it on your phone</h3><p>Scan the QR code or type the same address. Your phone needs to be on your home Wi-Fi, or anywhere with Tailscale or your own domain. Continue past the warning once (on an iPhone tap <b>Show Details</b>, then <b>visit this website</b>) and log in.</p><p class="small">Today puts the timer, your plans and your habits on one screen. Hold a finger on a plan or a habit for the same menu as a right-click. No app to install.</p></div>
+      </li>
+      <li class="step" id="connect">
+        <span class="step-n" aria-hidden="true">4</span>
+        <div class="step-t"><h3 class="h3">Connect your computers</h3><p>In KRNL0, click <span class="pill-s">saved</span> in the top bar, then <b>Connect server</b>. Type the address and press Find. Check that the fingerprint matches what <code class="c">krnl0 fingerprint</code> shows on the server, tick <b>It matches my server</b>, type your password and connect.</p><p class="small">Each computer keeps working offline and catches up when it's back. Edits made on two devices at the same moment are both kept.</p></div>
+        <figure class="form" aria-label="KRNL0's Connect your server window">
+          <span class="form-row"><b>Address</b><span class="form-f mono">192.168.1.20:8443</span></span>
+          <span class="form-row"><b>Server</b><span class="form-ok">Found KRNL0 server · self-signed</span></span>
+          <span class="form-row form-fp"><b>Fingerprint</b><span class="fp mono"><span>7A:1C:2C:FD</span><span>6E:8F:FA:2E</span><span>DC:45:34:66</span><span>41:7B:E8:3D</span><span>3D:AE:6A:57</span><span>72:E2:EC:FF</span><span>0A:CA:DB:66</span><span>74:65:EA:A4</span></span></span>
+          <span class="form-row"><b></b><span class="form-checks"><span><i class="on"></i>It matches my server</span></span></span>
+          <span class="form-row"><b>Password</b><span class="form-f">••••••••••••••</span></span>
+          <span class="form-row form-btns"><b></b><span><span class="fb">Cancel</span><span class="fb fb-go">Connect</span></span></span>
+        </figure>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ═══ 3 · PHONE ═══ -->
-<section class="dx-os sv-step sv-s3" id="phone" aria-labelledby="s3-h">
-  <header class="dx-os-head">
-    <span class="sv-n" aria-hidden="true">3</span>
-    <h2 id="s3-h">Open it on your phone</h2>
-    <span class="sv-head-note">No app to install. KRNL0 opens in its browser.</span>
-  </header>
-  <div class="dx-os-body sv-body-flip">
-    <figure class="dx-art sv-art-phones">
-      <span class="sv-phone"><img src="assets/stills/srv-login-phone.webp" width="780" height="1688" alt="The KRNL0 login page on a phone: the cube, Log in, and a password field" loading="lazy"></span>
-      <span class="sv-phone sv-phone-b"><img src="assets/stills/srv-phone-today.webp" width="780" height="1688" alt="Today on a phone: the timer, today's plans with their times, and the tabs along the bottom" loading="lazy"></span>
-    </figure>
-    <div>
-      <p class="dx-why">Today puts the timer, your plans and your habits on one screen. Calendar, Habits, Insights and the Canvas are one tap away, and Focus shows the timer full size while it runs.</p>
-      <ol class="dx-rail">
-        <li><b>Scan the QR code, or type the address.</b><span>The same one as on the computer. Your phone needs to be on your home Wi-Fi, or anywhere with Tailscale or your own domain.</span></li>
-        <li><b>Continue past the warning, once.</b><span>Your phone asks too. On an iPhone tap <b>Show Details</b>, then <b>visit this website</b>.</span></li>
-        <li><b>Log in with your password.</b><span>Your board is there, with everything your computers did.</span></li>
-        <li><b>Hold a finger on a plan or a habit.</b><span>It opens the same menu as a right-click. On the Canvas, one finger moves and two zoom.</span></li>
-      </ol>
+<section class="sec" aria-labelledby="know-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow" data-n="03" data-in><i></i>Safety</p><h2 id="know-h" class="h2" data-in>Safe by default.</h2></div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted, always</b><span>Every connection is HTTPS. The app checks the server's fingerprint, and its key stays in your computer's keychain. Passwords are stored only as hashes.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Your data, one folder</b><span>Everything lives in one folder on your server, with a backup every day. Nothing is sent anywhere, apart from a daily check for a new version, which you can switch off.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><b>Updates in one click</b><span>The KRNL0 app says when a new version is out: click Update server, or let it update itself at night. It backs up first and goes back by itself if anything fails.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="cmds" aria-labelledby="cmds-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow" data-n="04" data-in><i></i>Commands</p><h2 id="cmds-h" class="h2" data-in>Everyday commands.</h2><p class="lead" data-in style="--i:1">Type them on the server. With Docker, put <code class="c">docker exec -it krnl0</code> in front.</p></div>
+    <dl class="cmds">
+      <div><dt><code>krnl0 status</code></dt><dd>Is it running, its address and fingerprint, and whether a new version is out.</dd></div>
+      <div><dt><code>krnl0 doctor</code></dt><dd>Checks everything, and says how to fix what isn't right.</dd></div>
+      <div><dt><code>krnl0 2fa enable</code></dt><dd>Adds a code from your phone to every login.</dd></div>
+      <div><dt><code>krnl0 devices</code></dt><dd>The computers connected to it. Remove one you no longer use.</dd></div>
+      <div><dt><code>krnl0 update</code></dt><dd>Is a new version out, and how did the last update go. <code class="c">krnl0 update now</code> updates.</dd></div>
+      <div><dt><code>krnl0 backup</code></dt><dd>A backup right now, on top of the daily ones.</dd></div>
+      <div><dt><code>krnl0 help</code></dt><dd>Everything else, in plain words.</dd></div>
+      <div><dt><code>krnl0 fingerprint</code></dt><dd>The eight groups your computers check when they connect.</dd></div>
+    </dl>
+    <div class="duo">
+      <div><h3 class="h3">Check it with your AI</h3><p>Not sure KRNL0 is the real thing? Your AI can explain, show you where to look, and say what it could not check.</p><div class="acts"><button class="btn btn-2" type="button" data-prompt="real"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Ask your AI if KRNL0 is real</button></div></div>
+      <div><h3 class="h3">Stuck? Ask on GitHub</h3><p>Guides, the source and every release are on GitHub, and so is the way to tell us what went wrong.</p><div class="acts"><a class="btn btn-2" href="https://github.com/theMindDeveloper/krnl0-server">The server on GitHub</a><a class="btn btn-2" href="https://github.com/theMindDeveloper/krnl0-server/issues/new">Report a problem</a></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 4 · COMPUTERS ═══ -->
-<section class="dx-os sv-step sv-s4" id="connect" aria-labelledby="s4-h">
-  <header class="dx-os-head">
-    <span class="sv-n" aria-hidden="true">4</span>
-    <h2 id="s4-h">Connect your computers</h2>
-    <span class="sv-head-note">Once on each computer with the KRNL0 app.</span>
-  </header>
-  <div class="dx-os-body">
-    <div>
-      <p class="dx-why">Each computer keeps working offline and catches up when it's back. Edits made on two devices at the same moment are both kept.</p>
-      <ol class="dx-rail">
-        <li><b>Click <span class="sv-pill">saved</span> in the top bar.</b><span>Then click <b>Connect server</b>.</span></li>
-        <li><b>Type the server's address, then Find.</b><span>KRNL0 shows the server's fingerprint: eight groups of letters and numbers.</span></li>
-        <li><b>Check that it matches.</b><span>On the server, <code>krnl0 fingerprint</code> shows the same groups (with Docker: <code>docker exec krnl0 krnl0 fingerprint</code>). Then tick <b>It matches my server</b>.</span></li>
-        <li><b>Type your password, then Connect.</b><span>The badge now says <span class="sv-pill">saved · synced</span>. Do the same on your other computers.</span></li>
-      </ol>
-    </div>
-    <figure class="dx-art sv-art-connect" aria-hidden="true">
-      <div class="sv-app">
-        <span class="sv-app-bar"><img src="assets/krnl0-logo-128.png" width="22" height="22" alt=""><b>KRNL0</b><span class="sv-badge"><i></i>saved</span></span>
-        <div class="sv-sheet">
-          <b class="sv-sheet-t">Connect your KRNL0 server</b>
-          <span class="sv-cap-s">Address</span>
-          <span class="sv-field">192.168.1.20:8443</span>
-          <span class="sv-found">Found KRNL0 server · self-signed</span>
-          <span class="sv-fp">
-            <span class="sv-cap-s">Fingerprint — compare with “krnl0 fingerprint”</span>
-            <span class="sv-fp-g"><span>7A:1C:2C:FD</span><span>6E:8F:FA:2E</span><span>DC:45:34:66</span><span>41:7B:E8:3D</span><span>3D:AE:6A:57</span><span>72:E2:EC:FF</span><span>0A:CA:DB:66</span><span>74:65:EA:A4</span></span>
-            <span class="sv-check"><i><svg viewBox="0 0 24 24"><use href="#i-ok"/></svg></i>It matches my server</span>
-          </span>
-          <span class="sv-cap-s">Password</span>
-          <span class="sv-field sv-dots">••••••••••••••</span>
-          <span class="sv-sheet-btns"><span class="sv-ghost">Cancel</span><span class="sv-go">CONNECT</span></span>
-        </div>
-      </div>
-    </figure>
-  </div>
-</section>
 
-<!-- ═══ GOOD TO KNOW ═══ -->
-<section class="dx-facts" aria-label="Good to know">
-  <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted, always</b><span>Every connection is HTTPS. The app checks the server's fingerprint, and its key stays in your computer's keychain. Passwords are stored only as hashes.</span></div>
-  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Your data, one folder</b><span>Everything lives in one folder on your server, with a backup every day. Nothing is sent anywhere, apart from a daily check for a new version, which you can switch off.</span></div>
-  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><b>Updates in one click</b><span>When a new version is out, the KRNL0 app says so: click Update server and type your password, or let it update itself at night. It backs up first and goes back by itself if anything fails.</span></div>
-</section>
-
-<!-- ═══ EVERYDAY COMMANDS ═══ -->
-<section class="sv-cmds" aria-labelledby="cmds-h">
-  <div class="sv-cmds-head">
-    <h2 id="cmds-h">Everyday commands</h2>
-    <p>Type them on the server. With Docker, put <code>docker exec -it krnl0</code> in front.</p>
-  </div>
-  <dl>
-    <div><dt><code>krnl0 status</code></dt><dd>Is it running, its address and fingerprint, and whether a new version is out.</dd></div>
-    <div><dt><code>krnl0 doctor</code></dt><dd>Checks everything, and says how to fix what isn't right.</dd></div>
-    <div><dt><code>krnl0 2fa enable</code></dt><dd>Adds a code from your phone to every login.</dd></div>
-    <div><dt><code>krnl0 devices</code></dt><dd>The computers connected to it. Remove one you no longer use.</dd></div>
-    <div><dt><code>krnl0 update</code></dt><dd>Is a new version out, and how did the last update go. <code>krnl0 update now</code> updates.</dd></div>
-    <div><dt><code>krnl0 backup</code></dt><dd>A backup right now, on top of the daily ones.</dd></div>
-    <div><dt><code>krnl0 help</code></dt><dd>Everything else, in plain words.</dd></div>
-  </dl>
-</section>
-
-<section class="ai-more" aria-labelledby="aim-h">
-  <h2 id="aim-h">Not sure where to start?</h2>
-  <p>Copy instructions for your AI assistant. It asks a few questions, explains each step, and waits for your OK before anything runs.</p>
-  <div class="pills">
-    <button class="pill quiet" type="button" data-prompt="real"><svg><use href="#i-gh"/></svg>Ask your AI if KRNL0 is real</button>
-  </div>
-</section>
-
-<section class="dx-help" aria-labelledby="help-h">
-  <h2 id="help-h">Stuck? We'll help.</h2>
-  <ul>
-    <li><a href="https://github.com/theMindDeveloper/krnl0-server"><b>The server on GitHub</b><span>Guides, the source, and every release</span><i aria-hidden="true">↗</i></a></li>
-    <li><a href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md"><b>No browser warning</b><span>Your own domain, Tailscale or your own proxy</span><i aria-hidden="true">↗</i></a></li>
-    <li><a href="https://github.com/theMindDeveloper/krnl0-server/issues/new"><b>Report a problem</b><span>Tell us what happened, and we'll fix it</span><i aria-hidden="true">↗</i></a></li>
-  </ul>
-</section>
-
+<section class="ways-band" aria-labelledby="ways-h"><div class="wrap"><h2 id="ways-h" class="h3">Three ways to use KRNL0</h2></div><nav class="wrap ways" aria-labelledby="ways-h"><a href="download.html" style="--g:#c9f158"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 27h8M16 22v5M16 10v7M13 14l3 3 3-3"/></svg><b>Install</b><span>Windows, Mac and Linux</span></a><a href="server.html" style="--g:#a78bfa" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2.5"/><rect x="5" y="18" width="22" height="9" rx="2.5"/><path d="M10 9.5h.01M10 22.5h.01M15 9.5h7M15 22.5h7"/></svg><b>Your server</b><span>Your phone and every computer</span></a><a href="trmnl.html" style="--g:#22d3ee"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="3"/><path d="M12 27h8M8 11h9M8 15h12M8 19h6"/></svg><b>E-ink screen</b><span>Your day on a TRMNL</span></a></nav></section>
 </main>
 
-
-<footer class="foot" aria-labelledby="foot-h">
-  <h2 id="foot-h" class="blocks" aria-label="KRNL0">
-    <span class="b b1"><small>keep focus</small>K</span><span class="b b2"><small>routines</small>R</span><span class="b b3"><small>now</small>N</span><span class="b b4"><small>local</small>L</span><span class="b b5"><small>zero cost</small>0</span>
-  </h2>
-  <div class="foot-cols">
-    <ul>
-      <li><a href="index.html#replaces">One app</a></li>
+<footer class="ft" aria-label="KRNL0"><div class="wrap">
+  <div class="ft-in">
+    <div class="ft-brand"><a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a><p>Your whole day on one canvas. Free, and built in public.</p></div>
+    <div><h3>The app</h3><ul>
       <li><a href="index.html#day">A day in it</a></li>
-      <li><a href="index.html#phone">On your phone</a></li>
-      <li><a href="index.html#new">New</a></li>
+      <li><a href="index.html#everywhere">Phone and wall</a></li>
+      <li><a href="index.html#new">What's new</a></li>
       <li><a href="index.html#faq">Questions</a></li>
-    </ul>
-    <ul>
-      <li><a href="download.html">Download and install</a></li>
-      <li><a href="server.html">Your own server</a></li>
+    </ul></div>
+    <div><h3>Get it</h3><ul>
+      <li><a href="download.html#windows">For Windows</a></li>
+      <li><a href="download.html#mac">For Mac</a></li>
+      <li><a href="download.html#linux">For Linux</a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/releases">Every release<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
+    <div><h3>Your server</h3><ul>
+      <li><a href="server.html">What it does</a></li>
+      <li><a href="server.html#install">Install it</a></li>
+      <li><a href="server.html#phone">Open it on your phone</a></li>
+      <li><a href="trmnl.html">E-ink screen</a></li>
+    </ul></div>
+    <div><h3>Source and help</h3><ul>
+      <li><a href="https://github.com/theMindDeveloper/krnl0">KRNL0 on GitHub<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/issues">Report a problem<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
       <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0">Source on GitHub</a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/CHANGELOG.md">Changelog</a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence</a></li>
-    </ul>
-    <p class="foot-note">Built by theMindDeveloper. Free, and the source is public.<br>© 2026 KRNL0</p>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+    </ul></div>
   </div>
-</footer>
-<script src="ai.js?v=6ab953ff0f" defer></script>
-<script src="server.js?v=727033f883" defer></script>
+  <div class="ft-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.19.0</span></span></div>
+</div></footer>
+
+<script src="ai.js?v=1806538787" defer></script>
+<script src="tabs.js?v=03d36607a4" defer></script>
+<script src="paper.js?v=e3ac4b5c66" defer></script>
 </body>
 </html>

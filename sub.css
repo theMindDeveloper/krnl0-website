@@ -1,0 +1,22 @@
+/* The sub pages in the clean system: their own components, on one light page like the home page. */
+.hd .mark { display: none; }
+.sheet, .s-lime, .s-rust, .s-cyan, .s-purple, .s-ink, .sheet.os-sec, .steps-sheet, .pg-sheet, .pv-sheet { background: none; color: var(--ink); margin-top: 0; border-radius: 0; box-shadow: inset 0 1px 0 var(--line); --ink-2: #57534a; --ink-3: #8a8478; --line: rgba(22, 21, 19, 0.1); }
+.pg-sheet { box-shadow: none; padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 72px); }
+.sheet::before, .sheet::after { display: none !important; }
+.ways-band { box-shadow: inset 0 1px 0 var(--line); }
+.hd .hd-in > nav.links a { color: var(--ink-2); background: none; }
+.hd .hd-in > nav.links a[aria-current='page'] { color: var(--ink); background: none; font-weight: 600; }
+@media (hover: hover) { .hd .hd-in > nav.links a:hover { background: rgba(22, 21, 19, 0.05); color: var(--ink); } }
+.hd .logo { color: var(--ink); }
+.ways-band { display: none; }
+.sheet, .day2 .hour { border-radius: 0 !important; margin-top: 0 !important; }
+.duo { padding-bottom: 0 !important; }
+.hd .menu summary { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.hd .menu summary svg { stroke: var(--ink); }
+.hd .menu[open] summary { background: var(--ink); }
+.hd .menu[open] summary svg { stroke: var(--bg); }
+.hd .menu nav a { color: var(--ink); }
+.facts li { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.os-sec .eyebrow, .sec-head .eyebrow { margin-bottom: 18px; }
+.faq-head .eyebrow { margin-bottom: 18px; }
+.os-body, .step { background: var(--panel) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
