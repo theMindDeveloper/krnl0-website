@@ -863,3 +863,25 @@ p, li, dd, .facts span { text-wrap: pretty; }
 .list a::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: max(100%, 24px); }
 /* a pane heading breaks into even lines, never one word alone */
 .pane-copy h3 { text-wrap: balance; }
+
+/* ===== round 5: the phone, simpler ===== */
+/* the hero's facts never break into a ragged second row: a narrow phone keeps the two short ones */
+@media (max-width: 480px) { .hero-facts span:nth-child(n+3) { display: none; } }
+/* Your day on a phone: the hours are one-line names, three over four, and each hour is a heading, one sentence and its window */
+@media (max-width: 780px) {
+  #day .sec-head .lead { display: none; }
+  #day .sec-head { margin-bottom: 20px; }
+  .tabs { gap: 6px; margin-bottom: 20px; }
+  .tabs button, .tabs button:nth-child(-n+3) { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 4px; border-radius: 10px; background: rgba(22, 21, 19, 0.05); color: var(--ink-2); text-align: center; }
+  /* the picked hour is a solid dark chip, with no line under its name; while the day plays, the chip fills from the left */
+  .tabs button[aria-selected='true'] { background: linear-gradient(90deg, var(--ink) calc(var(--t, 0) * 100%), #4a4740 0); color: #f6f4ee; }
+  .tabs button b { display: none; }
+  .tabs button::after, .tabs button:nth-child(-n+3)::after { display: none; }
+  .pane-copy .tag, .pane-copy ul { display: none; }
+}
+/* stacked under the words, the cube stands in the middle of its own space: centred on what you see of it, the same room over it as under it */
+@media (max-width: 980px) {
+  .hero-in { padding-bottom: 34px; }
+  .cube-col { margin-top: 26px; }
+  .cube-scene { transform: translate(-50%, -50%) scale(var(--k, 0.6)) translate(16px, -30px); }
+}

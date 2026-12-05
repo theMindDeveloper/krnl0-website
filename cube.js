@@ -140,17 +140,14 @@
     };
     const run = () => { if (!raf && !calm.matches) { t0 = performance.now(); raf = requestAnimationFrame(tick); } };
 
-    // on a phone the headline and the cube drift at different speeds as you scroll, and the scroll turns the cube
+    // on a phone the scroll turns the cube; the words and the cube stay where they are, so nothing slides over anything
     if (!wide.matches && !calm.matches && hero.classList.contains('hero')) {
-      const title = $('h1', hero), col = scene.parentElement;
       let queued = false;
       const drift = () => {
         queued = false;
         const y = clamp(scrollY, 0, innerHeight * 1.2);
         aim.y = y * 0.14;
         aim.x = -y * 0.02;
-        if (title) title.style.transform = 'translate3d(0, ' + (y * 0.2).toFixed(1) + 'px, 0)';
-        col.style.transform = 'translate3d(0, ' + (-y * 0.12).toFixed(1) + 'px, 0)';
         run();
       };
       addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(drift); } }, { passive: true });
