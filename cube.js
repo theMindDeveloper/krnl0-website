@@ -59,7 +59,8 @@
         const lit = x1 * LAMP[0] + y2 * LAMP[1] + z2 * LAMP[2];
         f.shade.style.opacity = (clamp((0.8 - lit) * 0.38, 0, 0.5) * litv).toFixed(3);
       });
-      glare.style.backgroundPosition = 'calc(50% + ' + clamp((ry.x - REST.y - turns * 360) * 2.4, -70, 70).toFixed(1) + '%) 0';
+      // the glare slides with the turn where a pointer leans the cube; on a touch screen it stays put, so a scroll never repaints it
+      if (swaying || held) glare.style.backgroundPosition = 'calc(50% + ' + clamp((ry.x - REST.y - turns * 360) * 2.4, -70, 70).toFixed(1) + '%) 0';
       glare.style.opacity = litv.toFixed(2);
     };
     const soft = (v, [a, b]) => (v < a ? a - band(a - v, 50) : v > b ? b + band(v - b, 50) : v);
@@ -77,7 +78,8 @@
           - (say ? say.offsetHeight : 0) - (parseFloat(getComputedStyle(col).rowGap) || 0);
         kh = room / 610;
       }
-      k = clamp(Math.min(kw, kh), 0.4, 1.3);
+      // stacked on a phone the cube may get small: the whole first screen (words, buttons and cube) comes first
+      k = clamp(Math.min(kw, kh), wide.matches ? 0.4 : 0.24, 1.3);
       scene.style.setProperty('--k', k.toFixed(3));
       REST = pose();
     };
