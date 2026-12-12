@@ -402,6 +402,51 @@
     }, { threshold: 0.35 }).observe($('.show'));
   }
 
+  // Your day on a phone held upright: the hours, the hour's heading and its whole window fit on one screen. A window too tall
+  // for what is left is drawn a little smaller (never under three quarters, so it stays readable); the section's own heading
+  // fits too when there is room. Tapping an hour brings the hours and that window fully into view.
+  const daySec = $('#day'), dayFit = matchMedia('(max-width: 780px) and (orientation: portrait)');
+  if (daySec && $('.tabs', daySec)) {
+    const figs = $$('.shot-w', daySec), dTabs = $('.tabs', daySec), dHead = $('.sec-head', daySec), dPanes = $$('.pane', daySec);
+    const out = (e) => { const c = getComputedStyle(e); return e.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom); };
+    const bar = () => { const b = $('.hd'); return b ? b.offsetHeight : 68; };
+    const fitDay = () => {
+      figs.forEach((f) => { f.style.width = ''; });
+      if (!dayFit.matches) return;
+      const vh = document.documentElement.clientHeight || innerHeight, top = bar() + 10, hin = 8;
+      const sr = daySec.getBoundingClientRect(), tr = dTabs.getBoundingClientRect(), padB = parseFloat(getComputedStyle(daySec).paddingBottom);
+      figs.forEach((f) => {
+        const pane = f.closest('.pane'), img = $('img', f), src = $$('source', f).find((x) => !x.media || matchMedia(x.media).matches) || img;
+        const nw = +src.getAttribute('width'), nh = +src.getAttribute('height'), cw = pane.clientWidth;
+        if (!nw || !nh || !cw) return;
+        const nat = cw * nh / nw, fr = f.getBoundingClientRect();
+        const rest = fr.top - tr.top;   // the hours and the hour's words, down to the top of its window
+        const withTabs = vh - top - 6 - rest, withHead = vh - top - hin - (tr.top - sr.top) - rest - padB;
+        const h = nat <= withHead ? nat : withHead >= nat * 0.9 ? withHead : Math.max(nat * 0.7, Math.min(nat, withTabs));
+        if (h < nat - 1) f.style.width = Math.floor(h * nw / nh) + 'px';
+      });
+    };
+    fitDay();
+    let lastW = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; fitDay(); } });
+    if (dayFit.addEventListener) dayFit.addEventListener('change', fitDay);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDay);
+    // a tapped hour is shown whole: the hours at the top of the screen when the window would run off it
+    dTabs.addEventListener('click', () => {
+      if (!dayFit.matches) return;
+      requestAnimationFrame(() => {
+        const on = $('.pane.is-on', daySec), vh = document.documentElement.clientHeight || innerHeight;
+        if (!on) return;
+        const t = dTabs.getBoundingClientRect(), b = on.getBoundingClientRect();
+        if (t.top < bar() || b.bottom > vh) {
+          const head = daySec.getBoundingClientRect().top;
+          const y = b.bottom - head <= vh - bar() - 16 ? head : t.top - 8;
+          scrollTo({ top: scrollY + y - bar() - 8, behavior: still ? 'auto' : 'smooth' });
+        }
+      });
+    });
+  }
+
   // Download buttons: offer the right file for this computer.
   const ua = navigator.userAgent, pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   const mac = /Mac/i.test(pf) && !/iPhone|iPad/i.test(ua);

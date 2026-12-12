@@ -925,3 +925,20 @@ p, li, dd, .facts span { text-wrap: pretty; }
   .home .hero-copy { gap: 12px; }
   .home .cube-col { margin-top: 8px; }
 }
+
+/* ===== round 7: on a phone held upright, each section is one screen. Your day: the hours and one whole window fit together ===== */
+@media (max-width: 780px) and (orientation: portrait) {
+  #day.bub.sec { padding: 28px 0 24px; }
+  #day .sec-head { margin-bottom: 14px; }
+  #day .tabs { margin-bottom: 4px; }
+  #day .bub-panel .pane, #day .pane { padding-top: 12px; gap: 12px; }
+  /* the script narrows a window that would run past the screen, keeping its shape */
+  #day .shot-w { max-width: 100%; }
+}
+/* Every screen: heading, picture and the two ways fit on one phone screen */
+@media (max-width: 780px) and (orientation: portrait) {
+  .home #everywhere.sec { padding: 36px 0 30px; }
+  .home #everywhere .ev-in { row-gap: 14px; }
+  .home #everywhere .ev-copy .lead { margin-top: 12px; }
+  .home #everywhere .ev-ways a { padding-top: 12px; padding-bottom: 12px; }
+}
