@@ -24,12 +24,12 @@
   // A window is also a link to its hour in Your day.
   const asm = $('#asm');
   if (asm) {
-    const pin = $('.asm-pin', asm), scene = $('.asm-scene', asm), brd = $('.asm-board', asm), count = $('.asm-count', asm);
-    const BW = 1600, BH = 976, RZ = -33, RX = 53, D = 3600, RAD = Math.PI / 180, PAD = 0.94;
+    const pin = $('.asm-pin', asm), scene = $('.asm-scene', asm), brd = $('.asm-board', asm), count = $('.asm-count', asm), app = $('.asm-app', brd);
+    const BW = 1600, BH = 976, RZ = -33, RX = 53, D = 3600, RAD = Math.PI / 180, PAD = 0.94, LEG = 100;
     const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => v * v * (3 - 2 * v);
     const wins = $$('.asm-w', brd).map((el, i) => {
       const n = (k) => parseFloat(el.style.getPropertyValue(k));
-      const w = { el, i, x: n('--x'), y: n('--y'), w: n('--w'), h: n('--h'), lift: +el.dataset.lift, landed: null, f: 0, z: 0, dx: 0, dy: 0, sock: $(`.asm-s[data-k="${el.dataset.k}"]`, brd) };
+      const w = { el, i, x: n('--x'), y: n('--y'), w: n('--w'), h: n('--h'), lift: +el.dataset.lift, landed: null, f: 0, z: 0, dx: 0, dy: 0, sock: $(`.asm-s[data-k="${el.dataset.k}"]`, brd), legs: $$('i', el), drawn: '', zi: 0 };
       // it floats straight above its own outline on the board, so each of its legs comes down on that outline's corner
       w.ox = 0; w.oy = 0;
       return w;
@@ -38,20 +38,79 @@
     const low = matchMedia('(max-height: 560px)');
     // On a phone or an upright screen the picture is not held in place: it sits in the page and plays as it scrolls up the screen.
     const flow = matchMedia('(max-width: 760px), (orientation: portrait)');
-    let quiet = still || low.matches;
+    // Phones and tablets (and every upright screen) draw the same scene flat: each window is a plain picture moved by a 2D matrix,
+    // the board is built at the size it is shown, and nothing is stacked in 3D. Drawn this small the perspective is a few percent,
+    // so the picture looks the same, while the browser keeps a handful of small layers instead of a hundred big ones
+    // (that pile is what made phones stutter and flash).
+    const touch = matchMedia('(hover: none) and (pointer: coarse)');
+    let quiet = still || low.matches, flat = flow.matches || touch.matches;
     asm.classList.add('is-live');
     asm.classList.toggle('is-still', quiet);
-    scene.style.perspective = `${D}px`;
-    let p = quiet ? 1 : 0, pT = p, SW = 0, SH = 0, seen = false, raf = 0, openNow = -1, drawn = '';
-    const size = () => { SW = scene.clientWidth; SH = scene.clientHeight; drawn = ''; };
+    let p = quiet ? 1 : 0, pT = p, SW = 0, SH = 0, U = 1, seen = false, raf = 0, openNow = -1, drawn = '', hwAt = 0, wholeNow = -1, HW = 1.5, LW = 2.4;
+    // Flat, the legs and the lime outlines on the board are drawn into one canvas that lies on the board, under every window,
+    // so a window hides the legs behind it just as it does in 3D. Legs lean up and to the right of the board while the windows float.
+    const ink = document.createElement('canvas'), ML = 24, MR = 420, MT = 640, MB = 24;
+    ink.className = 'asm-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    brd.insertBefore(ink, wins.length ? wins[0].el : null);
+    const pen = ink.getContext ? ink.getContext('2d') : null;
+    let BS = 1;
+    const inkSize = () => {
+      BS = Math.min(3, window.devicePixelRatio || 1);
+      const cw = (BW + ML + MR) * U, ch = (BH + MT + MB) * U;
+      ink.style.cssText = `left:${(-ML * U).toFixed(2)}px;top:${(-MT * U).toFixed(2)}px;width:${cw.toFixed(2)}px;height:${ch.toFixed(2)}px`;
+      ink.width = Math.max(1, Math.round(cw * BS)); ink.height = Math.max(1, Math.round(ch * BS));
+    };
+    const rr = (x, y, w, h, r) => {
+      if (pen.roundRect) { pen.roundRect(x, y, w, h, r); return; }
+      pen.moveTo(x + r, y); pen.arcTo(x + w, y, x + w, y + h, r); pen.arcTo(x + w, y + h, x, y + h, r); pen.arcTo(x, y + h, x, y, r); pen.arcTo(x, y, x + w, y, r); pen.closePath();
+    };
+    const inkDraw = () => {
+      if (!pen) return;
+      pen.setTransform(1, 0, 0, 1, 0, 0);
+      pen.clearRect(0, 0, ink.width, ink.height);
+      pen.setTransform(BS, 0, 0, BS, ML * U * BS, MT * U * BS);   // from here on, in the board's own pixels
+      for (const w of wins) {
+        const l = 1 - w.f;
+        if (l < 0.004) continue;
+        const x = w.x * U, y = w.y * U, ww = w.w * U, hh = w.h * U;
+        // its outline on the board, fading as it comes down
+        pen.beginPath(); rr(x + HW / 2, y + HW / 2, ww - HW, hh - HW, Math.max(0, 9 * U - HW / 2));
+        pen.lineWidth = HW; pen.strokeStyle = `rgba(201, 241, 88, ${(0.55 * l).toFixed(3)})`; pen.stroke();
+        // four legs from its corners down to the outline's corners
+        if (w.mx || w.my) {
+          pen.beginPath();
+          for (const [cx0, cy0] of [[x + LW / 2, y], [x + ww - LW / 2, y], [x + LW / 2, y + hh], [x + ww - LW / 2, y + hh]]) { pen.moveTo(cx0 + w.mx, cy0 + w.my); pen.lineTo(cx0, cy0); }
+          pen.lineWidth = LW; pen.strokeStyle = `rgba(243, 240, 230, ${(0.46 * l).toFixed(3)})`; pen.stroke();
+        }
+      }
+    };
+    const look = () => {
+      asm.classList.toggle('is-flat', flat);
+      scene.style.perspective = flat ? 'none' : `${D}px`;
+      wins.forEach((w) => { w.drawn = ''; w.zi = 0; w.el.style.zIndex = ''; w.legs.forEach((g) => { g.style.transform = ''; g.style.opacity = ''; }); w.sock.style.opacity = ''; });
+      brd.style.transform = ''; hwAt = 0;
+    };
+    look();
+    const size = () => {
+      const w = scene.clientWidth, h = scene.clientHeight;
+      if (w === SW && h === SH && U !== 0) return;
+      SW = w; SH = h; drawn = '';
+      // flat: one board unit is drawn at about one screen pixel once the windows are down
+      const u = flat && SW && SH ? Math.min(1, Math.max(0.12, Math.min(SW * PAD / BW, SH * PAD / BH))) : 1;
+      if (u !== U) { U = u; brd.style.setProperty('--u', String(+U.toFixed(4))); hwAt = 0; wins.forEach((x) => { x.drawn = ''; }); }
+      if (flat) inkSize();
+    };
+    // the screen's own height, which does not change when a phone's address bar slides in or out
+    const tall = () => document.documentElement.clientHeight || innerHeight;
     const read = () => {
       if (quiet) { p = pT = 1; return; }
       if (flow.matches) {
         // it starts once most of the picture is on the screen, and is whole when the picture sits in the middle of the screen
         // (or, on a screen too short for that, when the heading reaches the top bar)
-        const r = scene.getBoundingClientRect(), bar = document.querySelector('.hd'), top = (bar ? bar.offsetHeight : 68) + 16;
-        const mid = top - 16 + (innerHeight - top + 16 - r.height) / 2;
-        const start = innerHeight - r.height * 0.6, end = Math.max(top - 8, Math.min(start - 180, Math.max(mid, top + (r.top - pin.getBoundingClientRect().top))));
+        const vh = tall(), r = scene.getBoundingClientRect(), bar = document.querySelector('.hd'), top = (bar ? bar.offsetHeight : 68) + 16;
+        const mid = top - 16 + (vh - top + 16 - r.height) / 2;
+        const start = vh - r.height * 0.6, end = Math.max(top - 8, Math.min(start - 180, Math.max(mid, top + (r.top - pin.getBoundingClientRect().top))));
         pT = clamp((start - r.top) / (start - end));
         return;
       }
@@ -59,14 +118,14 @@
       pT = span > 0 ? clamp((parseFloat(getComputedStyle(pin).top) - r.top) / span) : 1;
     };
 
-    // Where a point of the board lands on the screen for a given camera, the same sum the browser does.
+    // Where a point of the board lands on the screen for a given camera, the same sum the browser does (flat: without perspective).
     const fit = (pts, cz, sz, cx, sx) => {
       let s = 1, tx = 0, ty = 0;
       for (let pass = 0; pass < 7; pass++) {
         let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
         for (const [x, y, z] of pts) {
           const a = x * cz - y * sz, b = x * sz + y * cz, v = b * cx - z * sx, d = b * sx + z * cx;
-          const k = pass ? D / (D - d * s) : 1, px = (tx + a * s) * k, py = (ty + v * s) * k;
+          const k = pass && !flat ? D / (D - d * s) : 1, px = (tx + a * s) * k, py = (ty + v * s) * k;
           if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
         }
         s *= Math.min(SW * PAD / (x1 - x0), SH * PAD / (y1 - y0));
@@ -86,46 +145,86 @@
       // The windows land one by one, then the view turns to face the app. Drawn small, they float a little higher so the legs still show.
       const high = SW < 620 ? 1.4 : 1, L1 = 0.7, CA = 0.56, turn = ease(clamp((e - CA) / (1 - CA)));
       const rz = RZ * (1 - turn), rx = RX * (1 - turn), step = (L1 - 0.04 - 0.2) / (wins.length - 1);
+      const cz = Math.cos(rz * RAD), sz = Math.sin(rz * RAD), cx = Math.cos(rx * RAD), sx = Math.sin(rx * RAD);
       const pts = [[-BW / 2, -BH / 2, 0], [BW / 2, -BH / 2, 0], [-BW / 2, BH / 2, 0], [BW / 2, BH / 2, 0]];
-      let open = 0, moving = p !== pT;
+      let open = 0, moving = p !== pT, floating = false;
       for (const w of wins) {
         const f = ease(clamp((e - 0.04 - w.i * step) / 0.2));
         w.f = f; w.z = w.lift * high * (1 - f); w.dx = w.ox * (1 - f); w.dy = w.oy * (1 - f);
         const l = w.x + w.dx - BW / 2, u = w.y + w.dy - BH / 2;
         pts.push([l, u, w.z], [l + w.w, u, w.z], [l, u + w.h, w.z], [l + w.w, u + w.h, w.z]);
-        if (f < 1) moving = true;
+        if (f < 1) floating = true;
         const landed = f > 0.985;
         if (!landed) open++;
         if (landed !== w.landed) {
           const first = w.landed === null;
           w.landed = landed;
-          if (landed && !first && !quiet && w.el.animate) w.el.animate([{ boxShadow: '0 0 0 0 rgba(201, 241, 88, 0.9)' }, { boxShadow: '0 0 0 30px rgba(201, 241, 88, 0)' }], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          if (landed && !first && !quiet) {
+            // a flash of lime as it lands: a ring that grows and fades (flat), or the glow the 3D scene always had
+            if (flat) { w.el.classList.remove('is-ping'); void w.el.offsetWidth; w.el.classList.add('is-ping'); }
+            else if (w.el.animate) w.el.animate([{ boxShadow: '0 0 0 0 rgba(201, 241, 88, 0.9)' }, { boxShadow: '0 0 0 30px rgba(201, 241, 88, 0)' }], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          }
         }
       }
-      const [s, tx, ty] = fit(pts, Math.cos(rz * RAD), Math.sin(rz * RAD), Math.cos(rx * RAD), Math.sin(rx * RAD));
+      // floating windows bob a little; drawn flat on a small screen that is under two pixels, so there they hold still
+      const bobs = !quiet && !flat;
+      if (bobs && floating) moving = true;
+      const [s, tx, ty] = fit(pts, cz, sz, cx, sx);
       // once every window is down, the rest of the app (its top bar, its edges) fades in under them
       const whole = ease(clamp((e - L1) / 0.08));
-      const key = `${s.toFixed(4)}|${tx.toFixed(1)}|${ty.toFixed(1)}|${rz.toFixed(2)}|${rx.toFixed(2)}|${whole.toFixed(3)}`;
+      const key = `${s.toFixed(4)}|${tx.toFixed(1)}|${ty.toFixed(1)}|${rz.toFixed(2)}|${rx.toFixed(2)}`;
       if (key !== drawn || moving) {
         drawn = key;
-        brd.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, ${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-        brd.style.setProperty('--c', whole.toFixed(3));
-        // the hairlines keep their weight on the screen however small the board is drawn
-        brd.style.setProperty('--hw', `${Math.max(1.5, 1.15 / s).toFixed(2)}px`); brd.style.setProperty('--lw', `${Math.max(2.4, 1.25 / s).toFixed(2)}px`);
-        for (const w of wins) {
-          const bob = quiet ? 0 : Math.sin(t * 0.9 + w.i * 1.7) * 8 * (1 - w.f), z = Math.max(0, w.z + bob) + 1;   // a landed window lies a hair above the board, so a tap finds the window and not the board under it
-          w.el.style.transform = `translate3d(${w.dx.toFixed(1)}px, ${w.dy.toFixed(1)}px, ${z.toFixed(1)}px)`;
-          w.el.style.setProperty('--z', z.toFixed(1));
-          w.el.style.setProperty('--l', (1 - w.f).toFixed(2));
-          w.sock.style.opacity = (1 - w.f).toFixed(2);
+        if (flat) {
+          // the board as a 2D matrix: turned, tilted and scaled (one board unit is U pixels of the element)
+          const k = s / U;
+          brd.style.transform = `matrix(${(k * cz).toFixed(5)}, ${(k * sz * cx).toFixed(5)}, ${(-k * sz).toFixed(5)}, ${(k * cz * cx).toFixed(5)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`;
+        } else {
+          brd.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, ${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        }
+        // the hairlines keep their weight on the screen however small the board is drawn; they are redrawn only when that weight
+        // has drifted a good deal, never on every frame
+        if (!hwAt || Math.abs(s - hwAt) / hwAt > 0.15) {
+          hwAt = s; HW = Math.max(1.5, 1.15 / s) * U; LW = Math.max(2.4, 1.25 / s) * U;
+          brd.style.setProperty('--hw', `${HW.toFixed(3)}px`);
+          brd.style.setProperty('--lw', `${LW.toFixed(3)}px`);
+        }
+        if (flat) {
+          // a window floats up off the board: flat, that is a shift straight up the screen, which is this step on the board
+          const tan = cx > 0.05 ? sx / cx : 0, order = [];
+          for (const w of wins) {
+            const L = w.z * tan * U;
+            w.mx = w.dx * U - L * sz; w.my = w.dy * U - L * cz;
+            const tf = `translate(${w.mx.toFixed(2)}px, ${w.my.toFixed(2)}px)`;
+            if (tf !== w.drawn) { w.drawn = tf; w.el.style.transform = tf; }
+            // nearer windows are drawn over farther ones
+            const xc = w.x + w.w / 2 - BW / 2, yc = w.y + w.h / 2 - BH / 2;
+            order.push([(xc * sz + yc * cz) * sx + w.z * cx, w]);
+          }
+          order.sort((a, b) => a[0] - b[0]);
+          order.forEach(([, w], i) => { if (w.zi !== i + 1) { w.zi = i + 1; w.el.style.zIndex = String(i + 1); } });
+          inkDraw();
+        } else {
+          for (const w of wins) {
+            const bob = bobs ? Math.sin(t * 0.9 + w.i * 1.7) * 8 * (1 - w.f) : 0;
+            const z = Math.max(0, w.z + bob) + 1;   // a landed window lies a hair above the board, so a tap finds the window and not the board under it
+            const tf = `translate3d(${w.dx.toFixed(1)}px, ${w.dy.toFixed(1)}px, ${z.toFixed(1)}px)`, l = (1 - w.f).toFixed(2);
+            if (tf + l === w.drawn) continue;
+            w.drawn = tf + l;
+            w.el.style.transform = tf;
+            const lg = `rotateX(-90deg) scaleY(${(z / LEG).toFixed(4)})`;
+            for (const g of w.legs) { g.style.transform = lg; g.style.opacity = l; }
+            w.sock.style.opacity = l;
+          }
         }
       }
+      if (whole !== wholeNow) { wholeNow = whole; if (app) app.style.opacity = whole.toFixed(3); }
       if (open !== openNow) {
         openNow = open;
         count.textContent = open ? `${open} separate app${open > 1 ? 's' : ''}` : 'One canvas';
         asm.classList.toggle('is-one', !open);
       }
-      // the windows that still float bob a little, so the picture keeps drawing while it is in view
+      // it draws only while the scroll is still settling (and, in 3D, while a window floats and bobs)
       if (seen && moving && !quiet) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -145,9 +244,15 @@
     addEventListener('scroll', () => { read(); kick(); }, { passive: true });
     addEventListener('resize', () => { size(); read(); kick(); });
     if ('ResizeObserver' in window) new ResizeObserver(() => { size(); kick(); }).observe(scene);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) kick(); }).observe(asm); else seen = true;
-    const mode = () => { quiet = still || low.matches; asm.classList.toggle('is-still', quiet); size(); read(); kick(); };
-    if (low.addEventListener) { low.addEventListener('change', mode); flow.addEventListener('change', mode); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) { read(); kick(); } }).observe(asm); else seen = true;
+    const mode = () => {
+      quiet = still || low.matches;
+      asm.classList.toggle('is-still', quiet);
+      const f = flow.matches || touch.matches;
+      if (f !== flat) { flat = f; look(); }
+      SW = 0; U = 0; size(); read(); kick();
+    };
+    if (low.addEventListener) { low.addEventListener('change', mode); flow.addEventListener('change', mode); touch.addEventListener('change', mode); }
     size(); read(); kick();
   }
 

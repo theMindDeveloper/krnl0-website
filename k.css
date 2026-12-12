@@ -586,17 +586,34 @@ main > .bub { margin-top: var(--hin); }
 .asm-flat { display: block; width: 100%; height: auto; border-radius: 12px; }
 .asm.is-live .asm-flat { display: none; }
 .asm:not(.is-live) .asm-board { display: none; }
-.asm-board { --hw: 1.5px; --lw: 2.4px; position: absolute; left: 50%; top: 50%; width: 1600px; height: 976px; margin: -488px 0 0 -800px; border-radius: 14px; background: #0d0d0c radial-gradient(circle at 1.5px 1.5px, rgba(243, 240, 230, 0.13) 1.5px, transparent 2px) 0 0 / 40px 40px; box-shadow: 0 0 0 var(--hw) rgba(243, 240, 230, 0.26); transform-style: preserve-3d; will-change: transform; }
-.asm-app { position: absolute; inset: 0; border-radius: inherit; background: var(--img) 0 0 / 1600px 976px no-repeat; opacity: var(--c, 1); pointer-events: none; }
-.asm-s, .asm-w { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); border-radius: 9px; }
+/* --u: how many pixels of the element one board unit is. The 3D scene keeps 1; the flat scene (phones, tablets, upright screens)
+   builds the board at about the size it is shown, so no layer is bigger than what you see */
+.asm-board { --u: 1; --hw: 1.5px; --lw: 2.4px; position: absolute; left: 50%; top: 50%; width: calc(1600px * var(--u)); height: calc(976px * var(--u)); margin: calc(-488px * var(--u)) 0 0 calc(-800px * var(--u)); border-radius: calc(14px * var(--u)); background: #0d0d0c radial-gradient(circle at calc(1.5px * var(--u)) calc(1.5px * var(--u)), rgba(243, 240, 230, 0.13) calc(1.5px * var(--u)), transparent calc(2px * var(--u))) 0 0 / calc(40px * var(--u)) calc(40px * var(--u)); box-shadow: 0 0 0 var(--hw) rgba(243, 240, 230, 0.26); transform-style: preserve-3d; will-change: transform; }
+.asm-app { position: absolute; inset: 0; border-radius: inherit; background: var(--img) 0 0 / calc(1600px * var(--u)) calc(976px * var(--u)) no-repeat; pointer-events: none; }
+.asm-s, .asm-w { position: absolute; left: calc(var(--x) * var(--u) * 1px); top: calc(var(--y) * var(--u) * 1px); width: calc(var(--w) * var(--u) * 1px); height: calc(var(--h) * var(--u) * 1px); border-radius: calc(9px * var(--u)); }
 .asm-s { box-shadow: inset 0 0 0 var(--hw) rgba(201, 241, 88, 0.55); opacity: 0; pointer-events: none; }
-.asm-w { background: #181818 var(--img) calc(var(--x) * -1px) calc(var(--y) * -1px) / 1600px 976px no-repeat; box-shadow: 0 0 0 var(--hw) rgba(243, 240, 230, 0.22); transform-style: preserve-3d; will-change: transform; outline: 0; -webkit-tap-highlight-color: transparent; }
+.asm-w { background: #181818 var(--img) calc(var(--x) * var(--u) * -1px) calc(var(--y) * var(--u) * -1px) / calc(1600px * var(--u)) calc(976px * var(--u)) no-repeat; box-shadow: 0 0 0 var(--hw) rgba(243, 240, 230, 0.22); transform-style: preserve-3d; will-change: transform; outline: 0; -webkit-tap-highlight-color: transparent; }
 .asm-w:focus-visible { box-shadow: 0 0 0 calc(var(--hw) * 2.4) var(--lime); }
 @media (hover: hover) { .asm.is-one .asm-w:hover { box-shadow: 0 0 0 calc(var(--hw) * 2) var(--lime); } }
-.asm-w i { position: absolute; left: 0; top: 0; width: var(--lw); height: calc(var(--z, 0) * 1px); background: rgba(243, 240, 230, 0.46); opacity: var(--l, 0); transform-origin: 0 0; transform: rotateX(-90deg); pointer-events: none; }
+/* a leg is 100 units long; the script stretches it to the window's height with scaleY, so it never changes size on the page */
+.asm-w i { position: absolute; left: 0; top: 0; width: var(--lw); height: 100px; background: rgba(243, 240, 230, 0.46); opacity: 0; transform-origin: 0 0; transform: rotateX(-90deg) scaleY(0); pointer-events: none; }
 .asm-w i:nth-child(2) { left: calc(100% - var(--lw)); }
 .asm-w i:nth-child(3) { top: 100%; }
 .asm-w i:nth-child(4) { left: calc(100% - var(--lw)); top: 100%; }
+/* flat: nothing is stacked in 3D. The board and each window are small layers the script only moves; the legs and outlines are one canvas */
+.asm.is-flat .asm-board, .asm.is-flat .asm-w { transform-style: flat; }
+/* the leaning legs reach past the board's own box before it is turned; the picture keeps them to itself so the page never widens */
+.asm.is-flat .asm-scene { overflow: hidden; overflow: clip; overflow-clip-margin: 16px; }
+.asm-ink { display: none; }
+/* flat, the legs and outlines are drawn into one canvas under the windows (the script places and sizes it) */
+.asm.is-flat .asm-w i, .asm.is-flat .asm-s { display: none; }
+.asm.is-flat .asm-ink { display: block; position: absolute; pointer-events: none; will-change: transform; }
+.asm.is-flat .asm-app { will-change: opacity; }
+/* as a window lands, a lime ring grows out of its edge and fades (the same moment as the 3D glow, without redrawing the window) */
+.asm-w::after { content: none; }
+.asm.is-flat .asm-w::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 calc(var(--hw) * 2.2) rgba(201, 241, 88, 0.9); opacity: 0; pointer-events: none; }
+.asm.is-flat .asm-w.is-ping::after { animation: asm-ping 720ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes asm-ping { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(calc(1 + 60 / var(--w)), calc(1 + 60 / var(--h))); } }
 
 @media (max-width: 860px) {
   .one-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; }
@@ -884,4 +901,27 @@ p, li, dd, .facts span { text-wrap: pretty; }
   .hero-in { padding-bottom: 34px; }
   .cube-col { margin-top: 26px; }
   .cube-scene { transform: translate(-50%, -50%) scale(var(--k, 0.6)) translate(16px, -30px); }
+}
+
+/* ===== round 6: every phone, Android included. The first screen is one whole card, and the page only moves what is already drawn ===== */
+/* stacked and upright (phones, tablets held upright): the lime card fills the first screen exactly, with the same small gap under
+   it as at its sides, and the cube takes the room the words leave (the script sizes it to that room) */
+@media (max-width: 980px) and (orientation: portrait) {
+  .home .hero-panel { display: flex; flex-direction: column; min-height: calc(100vh - var(--bar) - 4px - var(--hin)); min-height: calc(100svh - var(--bar) - 4px - var(--hin)); }
+  .home .hero-in { flex: 1 0 auto; display: flex; flex-direction: column; align-items: stretch; }
+  .home .hero-copy { flex: none; }
+  .home .cube-col { flex: 1 1 0; height: auto; min-height: 160px; max-height: 560px; }
+}
+/* a phone held upright: the words sit a little closer together so the cube has room on the first screen */
+@media (max-width: 700px) and (orientation: portrait) {
+  .home .hero-in { padding-top: 26px; padding-bottom: 22px; }
+  .home .hero-copy { gap: 16px; }
+  .home .hero .acts { gap: 8px; }
+  .home .cube-col { margin-top: 14px; }
+}
+/* a short phone screen (an older Android with its bars showing): a little tighter still */
+@media (max-width: 700px) and (max-height: 700px) and (orientation: portrait) {
+  .home .hero-in { padding-top: 20px; padding-bottom: 16px; }
+  .home .hero-copy { gap: 12px; }
+  .home .cube-col { margin-top: 8px; }
 }
