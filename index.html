@@ -37,11 +37,11 @@
 <script src="study.js?v=405cc6d73f" defer></script>
 <link rel="stylesheet" href="frame.css?v=a53b5d5247">
 <script src="navigation.js?v=3a30f60a12" defer></script>
-<link rel="stylesheet" href="edition.css?v=5e45a8c040">
+<link rel="stylesheet" href="edition.css?v=2607d452dd">
 <script src="edition.js?v=04a187e665" defer></script>
-<link rel="stylesheet" href="refine.css?v=858ea908cc">
-<script src="chapters.js?v=fc160d80f3" defer></script>
-<link rel="stylesheet" href="studio26.css?v=62cb61182a">
+<link rel="stylesheet" href="refine.css?v=9a1f51d36b">
+<script src="chapters.js?v=74650ae0b0" defer></script>
+<link rel="stylesheet" href="studio26.css?v=9bd70ebdf1">
 </head>
 <body id="top" class="home v21">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
         <circle r="24" fill="#c0c0c0" stroke="#333" stroke-width="3"/><circle r="17" fill="#fb542b" stroke="none"/>
       </svg></span></a>
     <a class="object keycap far" data-depth=".35" href="#plan" aria-label="Explore to-dos"><img src="assets/studio/key.webp" width="840" height="840" alt=""></a>
-    <a class="object phones mid" data-depth=".6" href="#radio" aria-label="Explore the radio"><img src="assets/studio/headphones.webp" width="840" height="840" alt=""></a>
+    <a class="object phones mid" data-depth=".6" href="#canvas" aria-label="Explore the canvas"><img src="assets/studio/pencil.webp" width="840" height="840" alt=""></a>
     <a class="object date near" data-depth=".85" href="#calendar" aria-label="Explore the calendar"><img src="assets/edition/calendar.webp" width="840" height="840" alt=""><span class="live-date"><svg viewBox="-420 -420 840 840" aria-hidden="true"><text id="today" text-anchor="middle" x="0" y="214">24</text></svg></span></a>
     <div class="statement">
       <a class="release" href="https://github.com/theMindDeveloper/krnl0/releases/latest"><span>KRNL0 <span data-krnl-v>0.21.1</span></span> Release notes <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
@@ -122,14 +122,6 @@
       <p id="tool-copy">Start with a task. Count down a focus block or let the stopwatch run.</p>
       <div class="view-list" role="group" aria-label="Analytics views" hidden></div>
       <figure class="still-life">
-        <svg class="tool-orbits" aria-hidden="true" viewBox="0 0 800 520" preserveAspectRatio="none" fill="none" stroke="currentColor">
-          <g transform="rotate(-24 400 260)">
-            <ellipse cx="400" cy="260" rx="434" ry="153"/>
-            <ellipse cx="400" cy="260" rx="464" ry="180" stroke-dasharray="2 8" stroke-width="2"/>
-            <circle cx="92" cy="152" r="5" fill="currentColor"/>
-            <circle cx="708" cy="368" r="5" fill="currentColor"/>
-          </g>
-        </svg>
         <span class="tool-props" aria-hidden="true"></span>
         <img data-kind="pomo" width="560" height="600" src="assets/v21/tool-pomo.webp" alt="The KRNL0 Timer window" loading="lazy" class="on"><img data-kind="todo" width="600" height="600" src="assets/v21/tool-todo.webp" alt="The KRNL0 To-dos window" loading="lazy"><img data-kind="calendar" width="1040" height="660" src="assets/v21/tool-calendar.webp" alt="The KRNL0 Calendar window" loading="lazy"><img data-kind="habit" width="620" height="560" src="assets/v21/tool-habit.webp" alt="The KRNL0 Habits window" loading="lazy"><img data-kind="clock" width="560" height="600" src="assets/v21/tool-clock.webp" alt="The KRNL0 Clock window" loading="lazy"><img data-kind="canvas" width="1040" height="660" src="assets/v21/tool-canvas.webp" alt="The KRNL0 Canvas window" loading="lazy"><img data-kind="radio" width="440" height="470" src="assets/v21/tool-radio.webp" alt="The KRNL0 Radio" loading="lazy"><img data-kind="analytics" data-chapter="overview" width="640" height="700" src="assets/v21/analytics-overview.webp" alt="The KRNL0 Analytics window, Overview" loading="lazy"><img data-kind="analytics" data-chapter="rhythm" width="640" height="700" src="assets/v21/analytics-rhythm.webp" alt="The KRNL0 Analytics window, Rhythm" loading="lazy"><img data-kind="analytics" data-chapter="time" width="640" height="700" src="assets/v21/analytics-time.webp" alt="The KRNL0 Analytics window, Time" loading="lazy"><img data-kind="analytics" data-chapter="plans" width="640" height="700" src="assets/v21/analytics-plans.webp" alt="The KRNL0 Analytics window, Plans" loading="lazy"><img data-kind="analytics" data-chapter="habits" width="640" height="700" src="assets/v21/analytics-habits.webp" alt="The KRNL0 Analytics window, Habits" loading="lazy"></figure>
     </div>
@@ -162,7 +154,6 @@
       <a href="health.html" class="edition-link" id="health">
         <div class="billboard health">
           <h3>Health</h3>
-          <div class="matrix" aria-hidden="true"></div>
           <img src="assets/health/fitbit-air.webp" width="800" height="600" alt="" loading="lazy">
           <span class="jump" aria-hidden="true">↗︎</span>
           <p>See how your Fitbit readings line up with your study sessions.</p>
@@ -171,7 +162,6 @@
       <a href="server.html" class="edition-link">
         <div class="billboard server">
           <h3>Server</h3>
-          <div class="matrix" aria-hidden="true"></div>
           <img src="assets/studio/server.webp" width="840" height="840" alt="" loading="lazy">
           <span class="jump" aria-hidden="true">↗︎</span>
           <p>Sync your computers and open your plan on your phone.</p>
@@ -180,7 +170,6 @@
       <a href="trmnl.html" class="edition-link">
         <div class="billboard print-edition">
           <h3>E-ink</h3>
-          <div class="matrix" aria-hidden="true"></div>
           <img class="desk-promo" src="assets/trmnl/desk-hero.webp" width="1600" height="1360" loading="lazy" alt="">
           <span class="jump" aria-hidden="true">↗︎</span>
           <p>Put today’s schedule on a TRMNL by your desk.</p>

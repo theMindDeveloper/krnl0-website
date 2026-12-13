@@ -135,7 +135,6 @@
 .mobile img {border-width:.6cqw;border-radius:2.1cqw}
 .lineup .e-reader {width:32%;right:0;bottom:2%;background:none;padding:0;box-shadow:none;filter:drop-shadow(-1.6cqw .65cqw 2.8cqw #0009)}
 .e-reader img {border:0}
-.e-reader img+img {position:absolute;width:82%;height:73%;left:8.6%;top:15.2%;mix-blend-mode:multiply}
 .hosting-in {grid-template-columns:42% 56%}
 .hosting-in img {width:100%;height:auto;mask-image:radial-gradient(ellipse 52% 56% at 50% 49%,black 58%,transparent 96%)}
 
