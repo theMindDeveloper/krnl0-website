@@ -211,21 +211,11 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
 .billboard.print-edition {--stock:#f3f1e9;--tile:#b5a0ff;--pop:#c9f158}
 .billboard.print-edition h3 {font:400 23.8cqw/.91 Georgia,serif;letter-spacing:-.09em;left:2.4cqw;top:0}
 .billboard.print-edition img {width:45%;right:9%;top:53%;transform:translateY(-50%) rotate(-9deg)}
-.matrix {display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(6,1fr);position:absolute;bottom:0;right:-1%;width:54%;aspect-ratio:3;z-index:2;pointer-events:none;container-type:inline-size}
-.matrix i {display:grid;place-items:center;font:500 3.5cqw/1 var(--f-m);background:var(--tile);color:#090909;border:1px solid #0001}
-.matrix .tone1 {background:var(--pop)}
-.matrix .tone2 {background:#121215;color:var(--stock)}
-.matrix .tone3 {background:var(--stock);color:black}
-.billboard.server .matrix {left:-2%;width:48%}
-.billboard.health .matrix {width:47%;right:0}
-.billboard.print-edition .matrix {width:36%;right:0}
 .billboard.print-edition:before {content:"";position:absolute;inset:0 0 0 50%;background:repeating-linear-gradient(58deg,transparent 0 6cqw,#b7a4ff 6cqw 12cqw);clip-path:polygon(0 100%,100% 0,100% 100%)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
- .billboard :is(img,.jump,.matrix i) {transition:scale .45s var(--ease),translate .5s var(--ease),rotate .45s var(--ease)}
+ .billboard :is(img,.jump) {transition:scale .45s var(--ease),translate .5s var(--ease),rotate .45s var(--ease)}
  .edition-link:hover img {scale:1.045;rotate:4deg}
  .edition-link:hover .jump {rotate:45deg}
- .edition-link:hover .matrix .tone1 {translate:0 -40%}
- .edition-link:hover .matrix .tone2 {translate:0 -16%}
 }
 
 /* Five prints */
@@ -257,7 +247,6 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
  .billboard img,.billboard.server img,.billboard.print-edition img {width:74%;right:-5%;left:auto;top:78%}
  .billboard.print-edition img {width:62%;right:3%;top:80%}
  .billboard.print-edition:before {inset:54% 0 0 0}
- .billboard.server .matrix,.billboard.health .matrix,.billboard.print-edition .matrix {width:64%;left:-3%}
 }
 /* Editorial spreads */
 .spread {width:var(--frame);margin:auto}
@@ -310,7 +299,7 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
 }
 @media(max-width:380px){.sync .compare-link {display:flex;justify-content:center;margin:4px 0 0}}
 
-:is(.still,.offstage) :is(.matrix i,.eyes,.mouth) {animation-play-state:paused}
+:is(.still,.offstage) :is(.eyes,.mouth) {animation-play-state:paused}
 
 
 
@@ -327,11 +316,11 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
  .billboard.server h3 {font-size:25cqw}
  .billboard.print-edition img {top:77%;right:5%}
  .billboard.health img {width:85%;top:74%;right:0}
- .billboard.server img {top:77%;right:0}
+ .billboard.server img {width:70%;top:70%;right:0}
  .v21 #inside .chapter-mark {justify-content:center}
 }
 @media(min-width:761px){
- .billboard.server img {width:44%;left:2%}
+ .billboard.server img {width:40%;left:3%;top:49%}
  .billboard.health img {width:47%;right:6%}
  .billboard.print-edition img {width:40%;right:9%}
 }
