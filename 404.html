@@ -6,14 +6,15 @@
 <title>Not found · KRNL0</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#c9f158">
-<link rel="icon" href="assets/krnl0-logo-128.png">
+<link rel="icon" href="/assets/marks/identity/favicon.svg">
 <style>
   @font-face { font-family: 'Archivo'; font-weight: 400 800; font-display: swap; src: url(/assets/fonts/archivo-latin.woff2) format('woff2'); }
   @font-face { font-family: 'Geist'; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/geist-latin.woff2) format('woff2'); }
   @font-face { font-family: 'JetBrains Mono'; font-weight: 400 800; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2'); }
   :root { --ink: #121110; --acid: #c9f158; --cyan: #22d3ee; --rust: #ee8466; --purple: #a78bfa; --paper: #f3f0e6; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100svh; display: grid; align-content: center; gap: clamp(24px, 4vw, 48px); padding: clamp(20px, 4vw, 56px); background: var(--acid); color: var(--ink); font: 18px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body {margin:0;background:var(--acid)}
+  .missing-hero { margin: 0; min-height: 100svh; display: grid; align-content: center; gap: clamp(24px, 4vw, 48px); padding: clamp(20px, 4vw, 56px); background: var(--acid); color: var(--ink); font: 18px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); max-width: 760px; }
   .tiles i { aspect-ratio: 1; display: grid; place-items: center; border-radius: clamp(10px, 1.6vw, 20px); font: 700 clamp(30px, 6vw, 72px)/1 'JetBrains Mono', monospace; font-style: normal; }
   .tiles i:nth-child(1) { background: var(--ink); color: var(--acid); } .tiles i:nth-child(2) { background: var(--cyan); } .tiles i:nth-child(3) { background: var(--rust); }
@@ -28,13 +29,16 @@
   @media (prefers-reduced-motion: no-preference) { .tiles i:nth-child(3) { animation: wobble 4s ease-in-out infinite alternate; } }
   @keyframes wobble { from { transform: translateY(14px) rotate(4deg); } to { transform: translateY(2px) rotate(-3deg); } }
 </style>
+<link rel="stylesheet" href="/frame.css?v=a53b5d5247">
+<script src="/navigation.js?v=3a30f60a12" defer></script>
+<link rel="stylesheet" href="/studio26.css?v=62cb61182a">
 </head>
-<body>
+<body><div class="missing-hero">
 <div class="tiles" aria-hidden="true"><i>K</i><i>R</i><i>N</i><i>L</i><i>0</i></div>
 <main>
   <h1>This page is not on the plan.</h1>
   <p style="margin: 18px 0 28px">The link may be old, or the page has moved. Everything about KRNL0 is on the home page.</p>
-  <a class="go" href="./">Back to KRNL0</a>
-</main>
+  <a class="go" href="/">Back to KRNL0</a>
+</main></div>
 </body>
 </html>

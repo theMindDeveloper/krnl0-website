@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 112 112" role="img" aria-label="KRNL0">
+  <rect width="112" height="112" rx="20" fill="#050505"/>
+  <g transform="translate(8 1) scale(1)">
+  <g fill="#dbff81" transform="matrix(1 .576 -1 .576 48 0)">
+    <rect x="3.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="3.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+  </g>
+  <g fill="#c9f158" transform="matrix(1 .576 0 -1.152 0 82.944)">
+    <rect x="3.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="3.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+  </g>
+  <g fill="#a5d333" transform="matrix(-1 .576 0 -1.152 96 82.944)">
+    <rect x="3.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="3.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="3.35" width="17.3" height="17.3" rx="1.3"/>
+    <rect x="27.35" y="27.35" width="17.3" height="17.3" rx="1.3"/>
+  </g>
+  </g>
+</svg>

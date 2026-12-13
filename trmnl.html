@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KRNL0 on TRMNL: your day on an e-ink screen</title>
 <meta name="description" content="Put your day on the wall. A TRMNL e-ink screen shows what you are doing now, today's calendar, your to-dos and habits, from your own KRNL0 server.">
-<link rel="icon" href="assets/krnl0-logo-128.png">
-<meta name="theme-color" content="#f3f0e6">
-<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/marks/identity/favicon.svg">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KRNL0">
 <meta property="og:url" content="https://krnl0.com/trmnl.html">
@@ -17,61 +17,361 @@
 <meta property="og:image" content="https://krnl0.com/assets/og-3.jpg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="apple-touch-icon" href="assets/krnl0-logo-180.png">
+<link rel="apple-touch-icon" href="assets/marks/identity/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/trmnl/device-straight.webp" as="image">
-<link rel="stylesheet" href="paper.css?v=b04ac4801b">
-<link rel="stylesheet" href="k.css?v=e051adcb70">
-<link rel="stylesheet" href="sub.css?v=9aca90d339">
-<link rel="stylesheet" href="eink.css?v=5ae7e254c3">
+<link rel="preload" href="assets/trmnl/look-overview.webp" as="image">
+<link rel="stylesheet" href="paper.css?v=671e2244f6">
+<link rel="stylesheet" href="k.css?v=6685dcd59c">
+<link rel="stylesheet" href="sub.css?v=e2d3a81292">
+<link rel="stylesheet" href="eink.css?v=f21bccf592">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="study.css?v=a321cd82fe">
+<script src="study.js?v=405cc6d73f" defer></script>
+<link rel="stylesheet" href="frame.css?v=a53b5d5247">
+<script src="navigation.js?v=3a30f60a12" defer></script>
+<link rel="stylesheet" href="edition.css?v=5e45a8c040">
+<script src="edition.js?v=04a187e665" defer></script>
+<link rel="stylesheet" href="ink.css?v=d36965c84e">
+<link rel="stylesheet" href="refine.css?v=858ea908cc">
+<script src="ink.js?v=a08432a7be" defer></script>
+<script src="chapters.js?v=fc160d80f3" defer></script>
+<link rel="stylesheet" href="studio26.css?v=62cb61182a">
 </head>
-<body>
+<body id="top" class="guide ink-guide">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hd" id="top"><div class="wrap hd-in">
-  <a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a>
-  <nav class="links" aria-label="Site"><a href="index.html" data-t="The app"None>The app</a><a href="download.html" data-t="Install"None>Install</a><a href="server.html" data-t="Your server"None>Your server</a><a href="trmnl.html" data-t="E-ink screen" aria-current="page">E-ink screen</a></nav>
-  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site"><a href="index.html">The app</a><a href="download.html">Install</a><a href="server.html">Your server</a><a href="trmnl.html" aria-current="page">E-ink screen</a></nav></details>
-  <div class="acts"><a class="gh" href="https://github.com/theMindDeveloper/krnl0" aria-label="KRNL0 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.98c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg></a><a class="btn btn-sm btn-dl" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a></div>
-</div></header>
+<header class="hd site-top">
+  <div class="frame-bar">
+    <a class="site-mark" href="index.html"><img src="assets/marks/identity/lockup-on-dark.svg" width="119" height="35" alt="KRNL0"></a>
+    <nav class="full-nav" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v8H3zM15 4h6v16h-6zM3 16h8v4H3z"/></svg>Overview</a><a href="index.html#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Features</a><a href="server.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"/></svg>Server</a><a href="trmnl.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM6 9h6M6 13h12"/></svg>E-ink</a><a href="health.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-9 5 18 3-9h5"/></svg>Health</a></nav>
+    <div class="frame-links"><a class="source-link" href="https://github.com/theMindDeveloper/krnl0" aria-label="KRNL0 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.98c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg></a><a class="site-get" aria-label="Download KRNL0" href="download.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4 19.5h16"/></svg><span>Download</span></a>
+      <details class="menu"><summary aria-label="Menu"><span class="menu-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></summary>
+        <nav aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v8H3zM15 4h6v16h-6zM3 16h8v4H3z"/></svg>Overview</a><a href="index.html#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Features</a><a href="server.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"/></svg>Server</a><a href="trmnl.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM6 9h6M6 13h12"/></svg>E-ink</a><a href="health.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-9 5 18 3-9h5"/></svg>Health</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
 
 
 
 <main id="main" class="pg">
 
-<section class="sheet s-cyan pg-sheet" aria-labelledby="tv-h">
-  <div class="wrap pg-hero tv-hero">
-    <div>
-      <h1 id="tv-h" class="display" data-in>Your day on the wall.</h1>
-      <p class="lead" data-in style="--i:1">A TRMNL e-ink screen shows what you are doing now, today's calendar, your to-dos and habits. It reads them from your own KRNL0 server and updates by itself.</p>
-      <div class="acts" data-in style="--i:2">
-        <a class="btn" href="#setup">Set it up</a>
-      </div>
+<section class="showcase ink-first" aria-labelledby="tv-h">
+  <div class="vital-in">
+    <div class="product-copy">
+      <p class="product-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM6 9h12M6 13h8"/></svg>KRNL0 for TRMNL</p>
+      <h1 id="tv-h">Your day,<br>in ink.</h1>
+      <p class="summary-text">Put your plan on a TRMNL. A glance tells you what to work on now, what’s next and how much time you have.</p>
+      <a class="action" href="#ink-clock">Explore the views<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="to-guide" href="#setup">Set up</a>
     </div>
-    <div class="tv-stage">
-      <figure class="dv" id="dv-hero" data-dv data-auto="6500" data-w="1392" data-h="869" data-corners="109.3,131.44,1272.7,131.44,1254.36,767.92,127.64,767.92">
-        <img class="dv-img" src="assets/trmnl/device-straight.webp" width="1392" height="869" alt="">
-        <div class="dv-scr"><img src="assets/trmnl/look-today.webp" width="1600" height="960" alt="Today: focus on Write the methods section until 09:37, the next events, five to-dos and four habits"></div>
-      </figure>
-      <div class="dv-looks seg" data-for="dv-hero" role="group" aria-label="Pick a screen">
-        <button type="button" aria-pressed="true" data-src="assets/trmnl/look-today.webp" data-alt="Today: focus now, the next events, to-dos and habits">Today<i></i></button>
-        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-clock.webp" data-alt="Day clock: two 12-hour dials with every block of the day">Day clock<i></i></button>
-        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-calendar.webp" data-alt="Calendar: today on the whole screen">Calendar<i></i></button>
-        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-week.webp" data-alt="Week: Monday to Sunday side by side">Week<i></i></button>
-        <button type="button" aria-pressed="false" data-src="assets/trmnl/look-overview.webp" data-alt="Overview: the morning dial, focus, calendar, to-dos and habits">Overview<i></i></button>
-      </div>
+
+    <div class="ink-art">
+      <svg class="pixel-day" viewBox="0 0 420 420" aria-hidden="true">
+<rect x="81" y="21" fill="#ddd1ff"/>
+<rect x="101" y="21" fill="#ddd1ff"/>
+<rect x="301" y="21" fill="#ddd1ff"/>
+<rect x="321" y="21" fill="#ddd1ff"/>
+<rect x="81" y="41" fill="#ddd1ff"/>
+<rect x="101" y="41" fill="#ddd1ff"/>
+<rect x="301" y="41" fill="#ddd1ff"/>
+<rect x="321" y="41" fill="#ddd1ff"/>
+<rect x="41" y="61" fill="#9671fa"/>
+<rect x="81" y="61" fill="#ddd1ff"/>
+<rect x="101" y="61" fill="#ddd1ff"/>
+<rect x="141" y="61" fill="#9671fa"/>
+<rect x="161" y="61" fill="#9671fa"/>
+<rect x="181" y="61" fill="#9976ef"/>
+<rect x="201" y="61" fill="#ab8afd"/>
+<rect x="221" y="61" fill="#9976ef"/>
+<rect x="241" y="61" fill="#9671fa"/>
+<rect x="261" y="61" fill="#9671fa"/>
+<rect x="301" y="61" fill="#ddd1ff"/>
+<rect x="321" y="61" fill="#ddd1ff"/>
+<rect x="361" y="61" fill="#9671fa"/>
+<rect x="21" y="81" fill="#9671fa"/>
+<rect x="41" y="81" fill="#a785fd"/>
+<rect x="81" y="81" fill="#ddd1ff"/>
+<rect x="101" y="81" fill="#ddd1ff"/>
+<rect x="141" y="81" fill="#a785fd"/>
+<rect x="161" y="81" fill="#9671fa"/>
+<rect x="181" y="81" fill="#bea3ff"/>
+<rect x="201" y="81" fill="#bea3ff"/>
+<rect x="221" y="81" fill="#9671fa"/>
+<rect x="241" y="81" fill="#a785fd"/>
+<rect x="261" y="81" fill="#9671fa"/>
+<rect x="301" y="81" fill="#ddd1ff"/>
+<rect x="321" y="81" fill="#ddd1ff"/>
+<rect x="361" y="81" fill="#9671fa"/>
+<rect x="381" y="81" fill="#bea3ff"/>
+<rect x="21" y="101" fill="#bea3ff"/>
+<rect x="41" y="101" fill="#bea3ff"/>
+<rect x="61" y="101" fill="#9671fa"/>
+<rect x="81" y="101" fill="#a785fd"/>
+<rect x="101" y="101" fill="#9671fa"/>
+<rect x="121" y="101" fill="#bea3ff"/>
+<rect x="141" y="101" fill="#bea3ff"/>
+<rect x="161" y="101" fill="#9671fa"/>
+<rect x="181" y="101" fill="#a785fd"/>
+<rect x="201" y="101" fill="#9671fa"/>
+<rect x="221" y="101" fill="#bea3ff"/>
+<rect x="241" y="101" fill="#bea3ff"/>
+<rect x="261" y="101" fill="#9671fa"/>
+<rect x="281" y="101" fill="#a785fd"/>
+<rect x="301" y="101" fill="#9671fa"/>
+<rect x="321" y="101" fill="#bea3ff"/>
+<rect x="341" y="101" fill="#bea3ff"/>
+<rect x="361" y="101" fill="#9671fa"/>
+<rect x="381" y="101" fill="#a785fd"/>
+<rect x="21" y="141" fill="#805ee1"/>
+<rect x="41" y="141" fill="#946cff"/>
+<rect x="61" y="141" fill="#805ee1"/>
+<rect x="81" y="141" fill="#946cff"/>
+<rect x="101" y="141" fill="#805ee1"/>
+<rect x="121" y="141" fill="#946cff"/>
+<rect x="141" y="141" fill="#805ee1"/>
+<rect x="161" y="141" fill="#946cff"/>
+<rect x="181" y="141" fill="#805ee1"/>
+<rect x="201" y="141" fill="#946cff"/>
+<rect x="221" y="141" fill="#805ee1"/>
+<rect x="241" y="141" fill="#946cff"/>
+<rect x="261" y="141" fill="#805ee1"/>
+<rect x="281" y="141" fill="#946cff"/>
+<rect x="301" y="141" fill="#805ee1"/>
+<rect x="321" y="141" fill="#946cff"/>
+<rect x="341" y="141" fill="#805ee1"/>
+<rect x="361" y="141" fill="#946cff"/>
+<rect x="381" y="141" fill="#805ee1"/>
+<rect x="21" y="161" fill="#946cff"/>
+<rect x="41" y="161" fill="#946cff"/>
+<rect x="61" y="161" fill="#9369ec"/>
+<rect x="81" y="161" fill="#9369ec"/>
+<rect x="101" y="161" fill="#946cff"/>
+<rect x="121" y="161" fill="#946cff"/>
+<rect x="141" y="161" fill="#9369ec"/>
+<rect x="161" y="161" fill="#9369ec"/>
+<rect x="181" y="161" fill="#946cff"/>
+<rect x="201" y="161" fill="#946cff"/>
+<rect x="221" y="161" fill="#9369ec"/>
+<rect x="241" y="161" fill="#9369ec"/>
+<rect x="261" y="161" fill="#946cff"/>
+<rect x="281" y="161" fill="#946cff"/>
+<rect x="301" y="161" fill="#9369ec"/>
+<rect x="321" y="161" fill="#9369ec"/>
+<rect x="341" y="161" fill="#946cff"/>
+<rect x="361" y="161" fill="#946cff"/>
+<rect x="381" y="161" fill="#9369ec"/>
+<rect x="21" y="181" fill="#7951ec"/>
+<rect x="41" y="181" fill="#946cff"/>
+<rect x="61" y="181" fill="#7951ec"/>
+<rect x="81" y="181" fill="#946cff"/>
+<rect x="101" y="181" fill="#7951ec"/>
+<rect x="121" y="181" fill="#946cff"/>
+<rect x="141" y="181" fill="#7951ec"/>
+<rect x="161" y="181" fill="#946cff"/>
+<rect x="181" y="181" fill="#7951ec"/>
+<rect x="201" y="181" fill="#946cff"/>
+<rect x="221" y="181" fill="#7951ec"/>
+<rect x="241" y="181" fill="#946cff"/>
+<rect x="261" y="181" fill="#7951ec"/>
+<rect x="281" y="181" fill="#946cff"/>
+<rect x="301" y="181" fill="#7951ec"/>
+<rect x="321" y="181" fill="#946cff"/>
+<rect x="341" y="181" fill="#7951ec"/>
+<rect x="361" y="181" fill="#946cff"/>
+<rect x="381" y="181" fill="#7951ec"/>
+<rect x="21" y="201" fill="#9369ec"/>
+<rect x="41" y="201" fill="#946cff"/>
+<rect x="61" y="201" fill="#946cff"/>
+<rect x="81" y="201" fill="#9369ec"/>
+<rect x="101" y="201" fill="#9369ec"/>
+<rect x="121" y="201" fill="#946cff"/>
+<rect x="141" y="201" fill="#946cff"/>
+<rect x="161" y="201" fill="#9369ec"/>
+<rect x="181" y="201" fill="#9369ec"/>
+<rect x="201" y="201" fill="#946cff"/>
+<rect x="221" y="201" fill="#946cff"/>
+<rect x="241" y="201" fill="#9369ec"/>
+<rect x="261" y="201" fill="#9369ec"/>
+<rect x="281" y="201" fill="#946cff"/>
+<rect x="301" y="201" fill="#946cff"/>
+<rect x="321" y="201" fill="#9369ec"/>
+<rect x="341" y="201" fill="#9369ec"/>
+<rect x="361" y="201" fill="#946cff"/>
+<rect x="381" y="201" fill="#946cff"/>
+<rect x="21" y="221" fill="#805ee1"/>
+<rect x="41" y="221" fill="#946cff"/>
+<rect x="61" y="221" fill="#805ee1"/>
+<rect x="81" y="221" fill="#946cff"/>
+<rect x="101" y="221" fill="#805ee1"/>
+<rect x="121" y="221" fill="#946cff"/>
+<rect x="141" y="221" fill="#805ee1"/>
+<rect x="161" y="221" fill="#946cff"/>
+<rect x="181" y="221" fill="#805ee1"/>
+<rect x="201" y="221" fill="#946cff"/>
+<rect x="221" y="221" fill="#805ee1"/>
+<rect x="241" y="221" fill="#946cff"/>
+<rect x="261" y="221" fill="#805ee1"/>
+<rect x="281" y="221" fill="#946cff"/>
+<rect x="301" y="221" fill="#805ee1"/>
+<rect x="321" y="221" fill="#946cff"/>
+<rect x="341" y="221" fill="#805ee1"/>
+<rect x="361" y="221" fill="#946cff"/>
+<rect x="381" y="221" fill="#805ee1"/>
+<rect x="21" y="241" fill="#946cff"/>
+<rect x="41" y="241" fill="#946cff"/>
+<rect x="61" y="241" fill="#9369ec"/>
+<rect x="81" y="241" fill="#9369ec"/>
+<rect x="101" y="241" fill="#946cff"/>
+<rect x="121" y="241" fill="#946cff"/>
+<rect x="141" y="241" fill="#9369ec"/>
+<rect x="161" y="241" fill="#9369ec"/>
+<rect x="181" y="241" fill="#946cff"/>
+<rect x="201" y="241" fill="#946cff"/>
+<rect x="221" y="241" fill="#9369ec"/>
+<rect x="241" y="241" fill="#9369ec"/>
+<rect x="261" y="241" fill="#946cff"/>
+<rect x="281" y="241" fill="#946cff"/>
+<rect x="301" y="241" fill="#9369ec"/>
+<rect x="321" y="241" fill="#9369ec"/>
+<rect x="341" y="241" fill="#946cff"/>
+<rect x="361" y="241" fill="#946cff"/>
+<rect x="381" y="241" fill="#9369ec"/>
+<rect x="21" y="261" fill="#7951ec"/>
+<rect x="41" y="261" fill="#946cff"/>
+<rect x="61" y="261" fill="#7951ec"/>
+<rect x="81" y="261" fill="#946cff"/>
+<rect x="101" y="261" fill="#7951ec"/>
+<rect x="121" y="261" fill="#946cff"/>
+<rect x="141" y="261" fill="#7951ec"/>
+<rect x="161" y="261" fill="#946cff"/>
+<rect x="181" y="261" fill="#7951ec"/>
+<rect x="201" y="261" fill="#946cff"/>
+<rect x="221" y="261" fill="#7951ec"/>
+<rect x="241" y="261" fill="#946cff"/>
+<rect x="261" y="261" fill="#7951ec"/>
+<rect x="281" y="261" fill="#946cff"/>
+<rect x="301" y="261" fill="#7951ec"/>
+<rect x="321" y="261" fill="#946cff"/>
+<rect x="341" y="261" fill="#7951ec"/>
+<rect x="361" y="261" fill="#946cff"/>
+<rect x="381" y="261" fill="#7951ec"/>
+<rect x="21" y="281" fill="#9369ec"/>
+<rect x="41" y="281" fill="#946cff"/>
+<rect x="61" y="281" fill="#946cff"/>
+<rect x="81" y="281" fill="#9369ec"/>
+<rect x="101" y="281" fill="#9369ec"/>
+<rect x="121" y="281" fill="#946cff"/>
+<rect x="141" y="281" fill="#946cff"/>
+<rect x="161" y="281" fill="#9369ec"/>
+<rect x="181" y="281" fill="#9369ec"/>
+<rect x="201" y="281" fill="#946cff"/>
+<rect x="221" y="281" fill="#946cff"/>
+<rect x="241" y="281" fill="#9369ec"/>
+<rect x="261" y="281" fill="#9369ec"/>
+<rect x="281" y="281" fill="#946cff"/>
+<rect x="301" y="281" fill="#946cff"/>
+<rect x="321" y="281" fill="#9369ec"/>
+<rect x="341" y="281" fill="#9369ec"/>
+<rect x="361" y="281" fill="#946cff"/>
+<rect x="381" y="281" fill="#946cff"/>
+<rect x="21" y="301" fill="#805ee1"/>
+<rect x="41" y="301" fill="#946cff"/>
+<rect x="61" y="301" fill="#805ee1"/>
+<rect x="81" y="301" fill="#946cff"/>
+<rect x="101" y="301" fill="#805ee1"/>
+<rect x="121" y="301" fill="#946cff"/>
+<rect x="141" y="301" fill="#805ee1"/>
+<rect x="161" y="301" fill="#946cff"/>
+<rect x="181" y="301" fill="#805ee1"/>
+<rect x="201" y="301" fill="#946cff"/>
+<rect x="221" y="301" fill="#805ee1"/>
+<rect x="241" y="301" fill="#946cff"/>
+<rect x="261" y="301" fill="#805ee1"/>
+<rect x="281" y="301" fill="#946cff"/>
+<rect x="301" y="301" fill="#805ee1"/>
+<rect x="321" y="301" fill="#946cff"/>
+<rect x="341" y="301" fill="#805ee1"/>
+<rect x="361" y="301" fill="#946cff"/>
+<rect x="381" y="301" fill="#805ee1"/>
+<rect x="21" y="321" fill="#946cff"/>
+<rect x="41" y="321" fill="#946cff"/>
+<rect x="61" y="321" fill="#9369ec"/>
+<rect x="81" y="321" fill="#9369ec"/>
+<rect x="101" y="321" fill="#946cff"/>
+<rect x="121" y="321" fill="#946cff"/>
+<rect x="141" y="321" fill="#9369ec"/>
+<rect x="161" y="321" fill="#9369ec"/>
+<rect x="181" y="321" fill="#946cff"/>
+<rect x="201" y="321" fill="#946cff"/>
+<rect x="221" y="321" fill="#9369ec"/>
+<rect x="241" y="321" fill="#9369ec"/>
+<rect x="261" y="321" fill="#946cff"/>
+<rect x="281" y="321" fill="#946cff"/>
+<rect x="301" y="321" fill="#9369ec"/>
+<rect x="321" y="321" fill="#9369ec"/>
+<rect x="341" y="321" fill="#946cff"/>
+<rect x="361" y="321" fill="#946cff"/>
+<rect x="381" y="321" fill="#9369ec"/>
+<rect x="41" y="341" fill="#946cff"/>
+<rect x="61" y="341" fill="#7951ec"/>
+<rect x="81" y="341" fill="#946cff"/>
+<rect x="101" y="341" fill="#7951ec"/>
+<rect x="121" y="341" fill="#946cff"/>
+<rect x="141" y="341" fill="#7951ec"/>
+<rect x="161" y="341" fill="#946cff"/>
+<rect x="181" y="341" fill="#7951ec"/>
+<rect x="201" y="341" fill="#946cff"/>
+<rect x="221" y="341" fill="#7951ec"/>
+<rect x="241" y="341" fill="#946cff"/>
+<rect x="261" y="341" fill="#7951ec"/>
+<rect x="281" y="341" fill="#946cff"/>
+<rect x="301" y="341" fill="#7951ec"/>
+<rect x="321" y="341" fill="#946cff"/>
+<rect x="341" y="341" fill="#7951ec"/>
+<rect x="361" y="341" fill="#946cff"/></svg>
+      <img class="desk-display" src="assets/trmnl/studio-hero.webp" alt="Your schedule, day clock and habits on a TRMNL in its stand" width="1600" height="1360" fetchpriority="high">
     </div>
   </div>
 </section>
-
-<section class="wrap ai-sec" aria-label="Help from your AI">
+<section class="showcase ink-modes" id="ink-clock" aria-labelledby="views-title">
+ <div class="ink-book">
+   <div class="ink-index">
+     <p class="chapter-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM6 9h12M6 13h8"/></svg>Display layouts</p><h2 id="views-title">Five views. One screen.</h2>
+     <div class="ink-pick" role="group" aria-label="Preview an e-ink layout"><button type="button" aria-pressed="true" data-look="today" data-note="Start with the task you’re timing. When the timer stops, the next event takes its place beside your to-dos and habits.">Today<span aria-hidden="true">→</span></button>
+<button type="button" aria-pressed="false" data-look="clock" data-note="Read two halves of the day side by side. Each arc is a scheduled block. The white gaps are time you still have free.">Day clock<span aria-hidden="true">→</span></button>
+<button type="button" aria-pressed="false" data-look="calendar" data-note="See your day from top to bottom. Longer events take up more space, and tasks without a time sit alongside them.">Calendar<span aria-hidden="true">→</span></button>
+<button type="button" aria-pressed="false" data-look="week" data-note="Compare Monday through Sunday. See which days are full before you make room for another commitment.">Week<span aria-hidden="true">→</span></button>
+<button type="button" aria-pressed="false" data-look="overview" data-note="See the current half of the day on a dial alongside your focus task, appointments, to-dos and habits.">Overview<span aria-hidden="true">→</span></button></div>
+   </div>
+   <div class="print-studio" data-layout="today">
+    <div class="print-name" aria-hidden="true"><span>Today</span></div>
+    <button class="print-device" type="button" aria-label="Enlarge the selected layout"><img class="epaper" src="assets/trmnl/desk-today.webp" width="1600" height="1120" alt="Today on a TRMNL"><span class="zoom-label">View full size ↗︎</span></button>
+    <p aria-live="polite">Start with the task you’re timing. When the timer stops, the next event takes its place beside your to-dos and habits.</p>
+   </div>
+ </div>
+ <dialog aria-label="E-ink layout detail"><button type="button" aria-label="Close preview">×</button><div tabindex="0"><img alt="" width="1600" height="960"></div></dialog>
+</section>
+<section class="showcase paper-time" aria-label="Day clock">
+   <div class="clock-spread">
+    <figure class="ink-dial"><img loading="lazy" src="assets/trmnl/look-clock.webp" width="1600" height="960" alt="The afternoon dial from the Day clock layout"></figure>
+    <div class="product-copy"><p class="chapter-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>Day clock</p>
+    <h2>See the gaps.</h2><p class="summary-text">A meeting takes up a slice of the dial. The longer it runs, the wider the slice.<span class="more"> The blank space is yours.</span></p>
+    <p class="summary-text phone-hide">Keep the clock on screen or rotate it with your calendar and to-dos in a playlist. The display updates when it wakes.</p>
+    <div class="ink-spec"><div aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>800 × 480 pixels · Four shades</b><p class="phone-hide">Stripes distinguish blocks in monochrome. A read-only key lets the display fetch your day without giving it permission to change your board.</p></div></div>
+   </div>
+  </section>
+<section class="setup-flow" id="setup" aria-labelledby="guide-title">
+   <div class="setup-inner"><div class="setup-lead"><p class="chapter-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Installation</p><h2 id="guide-title">Connect your<br> display.</h2>
+   <ul><li>TRMNL or a compatible 800 × 480 display</li><li><a href="server.html">KRNL0 Server 0.3 or newer ↗︎</a></li><li><a href="download.html">KRNL0 0.19 or newer ↗︎</a></li></ul>
+   </div>
+   <div class="paths"><div class="path-menu" role="group" aria-label="Setup method"><button aria-pressed="true">AI walkthrough</button><button aria-pressed="false">Manual setup</button></div>
+   <div class="ai-sec">
     <div class="aib" data-prompt="trmnl" data-seq>
       <div>
-        <p class="aib-tag">Stuck or unsure?</p>
-        <h2>Let your AI set this up with you</h2>
-        <p>Copy the instructions, paste them into your AI assistant, and answer a few questions. It explains every step and waits for your OK.</p>
-        <button class="copy" type="button"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy instructions for your AI</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button>
+        <p class="aib-tag">Guided setup</p>
+        <h2>Start with your assistant.</h2>
+        <p>Paste these instructions into your assistant. It will ask about your setup and guide you through each step.</p>
+        <button class="copy" type="button"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy instructions</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button>
         <div class="works"><small>Paste it into</small><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>any assistant</span></div>
         <div class="after">
           <ol><li><b>Open your AI</b>Any assistant you already use.</li><li><b>Paste</b>Then press send.</li><li><b>Answer</b>It asks a few short questions.</li></ol>
@@ -82,22 +382,16 @@
       <div class="chat" aria-label="An example of what happens in your AI assistant">
         <div class="chat-top"><i></i><i></i><i></i><span>your AI assistant</span></div>
         <div class="b you">[you paste the instructions]</div>
-        <div class="b ai">Hi. First: do you use Terminus at home, or TRMNL's own service?<div class="chips"><span>Terminus</span><span>Not sure</span></div></div>
-        <div class="b ai">Not sure is fine. Open your screen's settings and tell me what it says under Server.</div>
+        <div class="b ai">Hi. First: which screen do you have, a TRMNL or another 800 × 480 e-ink display?<div class="chips"><span>A TRMNL</span><span>Another screen</span></div></div>
+        <div class="b ai">Good. We turn on views on your KRNL0 server, make a key for the screen, then connect it. I explain each step before you run it.</div>
         <div class="b ai dots"><i></i><i></i><i></i></div>
       </div>
     </div>
-</section>
-
-<section class="sheet s-ink steps-sheet" id="setup" aria-labelledby="setup-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="setup-h" class="h2" data-in>Set it up in four steps.</h2>
-      <p class="lead" data-in style="--i:1">You need a TRMNL or another 800 × 480 e-ink screen, <a class="pl" href="server.html">your KRNL0 server</a> 0.3 or newer, and KRNL0 0.19 or newer on your computer.</p>
-    </div>
+</div>
     <ol class="steps">
       <li class="step">
         <span class="step-n" aria-hidden="true">1</span>
-        <div class="step-t"><h3 class="h3">Turn on views on your server</h3><p>Once. They are off until you turn them on.</p></div>
+        <div class="step-t"><h3 class="h3">Turn on views on your server</h3><p>Enable the Views API once, then restart your server.</p></div>
         <div data-tabs>
           <div class="seg" role="tablist" aria-label="How your server runs"><button type="button" role="tab" aria-selected="true">Docker</button><button type="button" role="tab" aria-selected="false">Linux</button></div>
           <div class="code" data-label="on the server" role="tabpanel"><pre><code><em>$ </em>docker exec -it krnl0 krnl0 config set viewsApi on
@@ -119,53 +413,50 @@
       </li>
       <li class="step step-wide">
         <span class="step-n" aria-hidden="true">3</span>
-        <div class="step-t"><h3 class="h3">Let Terminus trust your server</h3><p>Terminus connects over HTTPS. Use your own domain or Tailscale, or add your server's certificate from <code class="c">https://&lt;server&gt;:8443/ca.crt</code> to the machine Terminus runs on. <a class="pl" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md">How to add it</a></p></div>
+        <div class="step-t"><h3 class="h3">If you use Terminus, check the certificate</h3><p>Terminus connects over HTTPS. Use your own domain or Tailscale, or add your server's certificate from <code class="c">https://&lt;server&gt;:8443/ca.crt</code> to the machine Terminus runs on. <a class="pl" href="https://github.com/theMindDeveloper/krnl0-server/blob/main/docs/guides/certificates.md">How to add it</a></p></div>
       </li>
       <li class="step">
         <span class="step-n" aria-hidden="true">4</span>
-        <div class="step-t"><h3 class="h3">Connect the screen</h3><p>With Terminus, one command makes a screen for each look and a playlist. It asks for your Terminus login, your server's address and the key.</p></div>
+        <div class="step-t"><h3 class="h3">Connect the screen</h3><p>Choose your display service. For Terminus, install Git and Node 20 or newer. The setup script creates all five views and a playlist. It asks for your Terminus login, your server's address and the key.</p></div>
         <div data-tabs>
           <div class="seg" role="tablist" aria-label="Which service draws your screen"><button type="button" role="tab" aria-selected="true">Terminus</button><button type="button" role="tab" aria-selected="false">TRMNL's service</button></div>
           <div class="code" data-label="on the machine Terminus runs on" role="tabpanel"><pre><code><em>$ </em>git clone https://github.com/theMindDeveloper/krnl0-trmnl
 <em>$ </em>cd krnl0-trmnl
 <em>$ </em>node scripts/terminus-setup.mjs</code></pre><button class="s-copy" type="button" data-copy="git clone https://github.com/theMindDeveloper/krnl0-trmnl&#10;cd krnl0-trmnl&#10;node scripts/terminus-setup.mjs"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
-          <div class="plain" role="tabpanel" hidden><p>In TRMNL, add a Private Plugin with the Polling strategy. Use the address as the polling URL, <code class="c">authorization=Bearer k0v_…</code> as the header, and a file from <a class="pl" href="https://github.com/theMindDeveloper/krnl0-trmnl/tree/main/templates/trmnl">templates/trmnl</a> as the markup.</p></div>
+          <div class="plain" role="tabpanel" hidden><p>Your server must be reachable over the internet. Your schedule and key pass through TRMNL’s servers. In TRMNL, add a Private Plugin with the Polling strategy. Use the address as the polling URL, <code class="c">authorization=Bearer k0v_…</code> as the header, and a file from <a class="pl" href="https://github.com/theMindDeveloper/krnl0-trmnl/tree/main/templates/trmnl">templates/trmnl</a> as the markup.</p></div>
         </div>
       </li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
-<section class="sec" id="questions" aria-labelledby="q-h">
-  <div class="wrap faq">
-    <div class="faq-head"><h2 id="q-h" class="h2" data-in>Good to know.</h2><p class="lead" data-in style="--i:1">Stuck?<a class="btn btn-2 btn-sm" href="https://github.com/theMindDeveloper/krnl0-trmnl/issues">Ask on GitHub</a></p></div>
-    <div class="qa">
-      <details open><summary>Does my day leave my home?</summary><p>Not with Terminus: everything stays on your own machines. With TRMNL's service, your day and the key pass through TRMNL's servers, and your KRNL0 server must be reachable from the internet.</p></details>
-      <details><summary>Can the screen change anything?</summary><p>No. Its key can only read your day, never notes, files or other boards. Delete the key in Settings and the screen stops at once.</p></details>
-      <details><summary>How fast does it update?</summary><p>Terminus fetches your day every minute. The screen shows it when it wakes, as often as its refresh rate in Terminus says. Its button wakes it at once.</p></details>
-      <details><summary>Which screens work?</summary><p>A TRMNL, or any 800 × 480 e-ink screen that Terminus or TRMNL's service can drive.</p></details>
-    </div>
-  </div>
-</section>
+<section class="answers" id="questions" aria-label="Questions"><div class="answers-in">
+ <div><h2>Questions</h2><a href="https://github.com/theMindDeveloper/krnl0-trmnl/issues">Ask on GitHub ↗︎</a></div>
+ <div class="answers-list"><details><summary>Does my day leave my home?</summary><p>Not with Terminus: everything stays on your own machines. With TRMNL's service, your day and the key pass through TRMNL's servers, and your KRNL0 server must be reachable from the internet.</p></details>
+<details><summary>Can the screen change anything?</summary><p>No. Its key can only read your day, never notes, files or other boards. Revoke the key in Settings to stop future updates. The last image may stay on the display.</p></details>
+<details><summary>How fast does it update?</summary><p>Terminus fetches your day every minute. The screen shows it when it wakes, as often as its refresh rate in Terminus says. Its button wakes it at once.</p></details>
+<details><summary>Why does the display use four shades?</summary><p>The templates use black, white and two greys that match a 2-bit panel. Stripes distinguish blocks even when colours are unavailable.</p></details>
+<details><summary>Which screens work?</summary><p>A TRMNL, or any 800 × 480 e-ink screen that Terminus or TRMNL's service can drive.</p></details></div></div></section>
 
 
-<section class="ways-band" aria-labelledby="ways-h"><div class="wrap"><h2 id="ways-h" class="h3">Three ways to use KRNL0</h2></div><nav class="wrap ways" aria-labelledby="ways-h"><a href="download.html" style="--g:#c9f158"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 27h8M16 22v5M16 10v7M13 14l3 3 3-3"/></svg><b>Install</b><span>Windows, Mac and Linux</span></a><a href="server.html" style="--g:#a78bfa"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2.5"/><rect x="5" y="18" width="22" height="9" rx="2.5"/><path d="M10 9.5h.01M10 22.5h.01M15 9.5h7M15 22.5h7"/></svg><b>Your server</b><span>Your phone and every computer</span></a><a href="trmnl.html" style="--g:#22d3ee" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="3"/><path d="M12 27h8M8 11h9M8 15h12M8 19h6"/></svg><b>E-ink screen</b><span>Your day on a TRMNL</span></a></nav></section>
+
 </main>
 
-<footer class="ft" aria-label="KRNL0"><div class="wrap">
-  <div class="ft-in">
-    <div class="ft-brand"><a class="logo" href="index.html"><img src="assets/krnl0-logo-128.png" width="28" height="28" alt="">KRNL0</a><p>Your whole day on one canvas. Free, and built in public.</p></div>
+<footer class="site-foot" aria-label="KRNL0"><div class="frame-end">
+  <a class="pixel-brand" href="#top" aria-label="KRNL0, back to top"><svg viewBox="0 0 48 7" aria-hidden="true"><g transform="translate(0 0)"><rect x="0" y="0" width=".945" height=".945" rx=".105"/><rect x="5" y="0" width=".945" height=".945" rx=".105"/><rect x="6" y="0" width=".945" height=".945" rx=".105"/><rect x="0" y="1" width=".945" height=".945" rx=".105"/><rect x="4" y="1" width=".945" height=".945" rx=".105"/><rect x="5" y="1" width=".945" height=".945" rx=".105"/><rect x="0" y="2" width=".945" height=".945" rx=".105"/><rect x="3" y="2" width=".945" height=".945" rx=".105"/><rect x="4" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="2" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="3" width=".945" height=".945" rx=".105"/><rect x="0" y="4" width=".945" height=".945" rx=".105"/><rect x="3" y="4" width=".945" height=".945" rx=".105"/><rect x="4" y="4" width=".945" height=".945" rx=".105"/><rect x="0" y="5" width=".945" height=".945" rx=".105"/><rect x="4" y="5" width=".945" height=".945" rx=".105"/><rect x="5" y="5" width=".945" height=".945" rx=".105"/><rect x="0" y="6" width=".945" height=".945" rx=".105"/><rect x="5" y="6" width=".945" height=".945" rx=".105"/><rect x="6" y="6" width=".945" height=".945" rx=".105"/></g><g transform="translate(8 0)"><rect x="0" y="0" width=".945" height=".945" rx=".105"/><rect x="1" y="0" width=".945" height=".945" rx=".105"/><rect x="2" y="0" width=".945" height=".945" rx=".105"/><rect x="3" y="0" width=".945" height=".945" rx=".105"/><rect x="4" y="0" width=".945" height=".945" rx=".105"/><rect x="5" y="0" width=".945" height=".945" rx=".105"/><rect x="0" y="1" width=".945" height=".945" rx=".105"/><rect x="5" y="1" width=".945" height=".945" rx=".105"/><rect x="6" y="1" width=".945" height=".945" rx=".105"/><rect x="0" y="2" width=".945" height=".945" rx=".105"/><rect x="5" y="2" width=".945" height=".945" rx=".105"/><rect x="6" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="2" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="3" width=".945" height=".945" rx=".105"/><rect x="4" y="3" width=".945" height=".945" rx=".105"/><rect x="5" y="3" width=".945" height=".945" rx=".105"/><rect x="0" y="4" width=".945" height=".945" rx=".105"/><rect x="3" y="4" width=".945" height=".945" rx=".105"/><rect x="4" y="4" width=".945" height=".945" rx=".105"/><rect x="0" y="5" width=".945" height=".945" rx=".105"/><rect x="4" y="5" width=".945" height=".945" rx=".105"/><rect x="5" y="5" width=".945" height=".945" rx=".105"/><rect x="0" y="6" width=".945" height=".945" rx=".105"/><rect x="5" y="6" width=".945" height=".945" rx=".105"/><rect x="6" y="6" width=".945" height=".945" rx=".105"/></g><g transform="translate(16 0)"><rect x="0" y="0" width=".945" height=".945" rx=".105"/><rect x="1" y="0" width=".945" height=".945" rx=".105"/><rect x="5" y="0" width=".945" height=".945" rx=".105"/><rect x="6" y="0" width=".945" height=".945" rx=".105"/><rect x="0" y="1" width=".945" height=".945" rx=".105"/><rect x="1" y="1" width=".945" height=".945" rx=".105"/><rect x="2" y="1" width=".945" height=".945" rx=".105"/><rect x="5" y="1" width=".945" height=".945" rx=".105"/><rect x="6" y="1" width=".945" height=".945" rx=".105"/><rect x="0" y="2" width=".945" height=".945" rx=".105"/><rect x="1" y="2" width=".945" height=".945" rx=".105"/><rect x="2" y="2" width=".945" height=".945" rx=".105"/><rect x="3" y="2" width=".945" height=".945" rx=".105"/><rect x="5" y="2" width=".945" height=".945" rx=".105"/><rect x="6" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="3" width=".945" height=".945" rx=".105"/><rect x="4" y="3" width=".945" height=".945" rx=".105"/><rect x="5" y="3" width=".945" height=".945" rx=".105"/><rect x="6" y="3" width=".945" height=".945" rx=".105"/><rect x="0" y="4" width=".945" height=".945" rx=".105"/><rect x="1" y="4" width=".945" height=".945" rx=".105"/><rect x="4" y="4" width=".945" height=".945" rx=".105"/><rect x="5" y="4" width=".945" height=".945" rx=".105"/><rect x="6" y="4" width=".945" height=".945" rx=".105"/><rect x="0" y="5" width=".945" height=".945" rx=".105"/><rect x="1" y="5" width=".945" height=".945" rx=".105"/><rect x="5" y="5" width=".945" height=".945" rx=".105"/><rect x="6" y="5" width=".945" height=".945" rx=".105"/><rect x="0" y="6" width=".945" height=".945" rx=".105"/><rect x="1" y="6" width=".945" height=".945" rx=".105"/><rect x="5" y="6" width=".945" height=".945" rx=".105"/><rect x="6" y="6" width=".945" height=".945" rx=".105"/></g><g transform="translate(24 0)"><rect x="0" y="0" width=".945" height=".945" rx=".105"/><rect x="1" y="0" width=".945" height=".945" rx=".105"/><rect x="0" y="1" width=".945" height=".945" rx=".105"/><rect x="1" y="1" width=".945" height=".945" rx=".105"/><rect x="0" y="2" width=".945" height=".945" rx=".105"/><rect x="1" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="0" y="4" width=".945" height=".945" rx=".105"/><rect x="1" y="4" width=".945" height=".945" rx=".105"/><rect x="0" y="5" width=".945" height=".945" rx=".105"/><rect x="1" y="5" width=".945" height=".945" rx=".105"/><rect x="0" y="6" width=".945" height=".945" rx=".105"/><rect x="1" y="6" width=".945" height=".945" rx=".105"/><rect x="2" y="6" width=".945" height=".945" rx=".105"/><rect x="3" y="6" width=".945" height=".945" rx=".105"/><rect x="4" y="6" width=".945" height=".945" rx=".105"/><rect x="5" y="6" width=".945" height=".945" rx=".105"/><rect x="6" y="6" width=".945" height=".945" rx=".105"/></g><g transform="translate(32 0)"><rect x="1" y="0" width=".945" height=".945" rx=".105"/><rect x="2" y="0" width=".945" height=".945" rx=".105"/><rect x="3" y="0" width=".945" height=".945" rx=".105"/><rect x="4" y="0" width=".945" height=".945" rx=".105"/><rect x="5" y="0" width=".945" height=".945" rx=".105"/><rect x="0" y="1" width=".945" height=".945" rx=".105"/><rect x="1" y="1" width=".945" height=".945" rx=".105"/><rect x="5" y="1" width=".945" height=".945" rx=".105"/><rect x="6" y="1" width=".945" height=".945" rx=".105"/><rect x="0" y="2" width=".945" height=".945" rx=".105"/><rect x="1" y="2" width=".945" height=".945" rx=".105"/><rect x="4" y="2" width=".945" height=".945" rx=".105"/><rect x="5" y="2" width=".945" height=".945" rx=".105"/><rect x="6" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="3" width=".945" height=".945" rx=".105"/><rect x="5" y="3" width=".945" height=".945" rx=".105"/><rect x="6" y="3" width=".945" height=".945" rx=".105"/><rect x="0" y="4" width=".945" height=".945" rx=".105"/><rect x="1" y="4" width=".945" height=".945" rx=".105"/><rect x="2" y="4" width=".945" height=".945" rx=".105"/><rect x="5" y="4" width=".945" height=".945" rx=".105"/><rect x="6" y="4" width=".945" height=".945" rx=".105"/><rect x="0" y="5" width=".945" height=".945" rx=".105"/><rect x="1" y="5" width=".945" height=".945" rx=".105"/><rect x="5" y="5" width=".945" height=".945" rx=".105"/><rect x="6" y="5" width=".945" height=".945" rx=".105"/><rect x="1" y="6" width=".945" height=".945" rx=".105"/><rect x="2" y="6" width=".945" height=".945" rx=".105"/><rect x="3" y="6" width=".945" height=".945" rx=".105"/><rect x="4" y="6" width=".945" height=".945" rx=".105"/><rect x="5" y="6" width=".945" height=".945" rx=".105"/></g><g transform="translate(41 0)"><rect x="3" y="0" width=".945" height=".945" rx=".105"/><rect x="2" y="1" width=".945" height=".945" rx=".105"/><rect x="3" y="1" width=".945" height=".945" rx=".105"/><rect x="4" y="1" width=".945" height=".945" rx=".105"/><rect x="1" y="2" width=".945" height=".945" rx=".105"/><rect x="2" y="2" width=".945" height=".945" rx=".105"/><rect x="3" y="2" width=".945" height=".945" rx=".105"/><rect x="4" y="2" width=".945" height=".945" rx=".105"/><rect x="5" y="2" width=".945" height=".945" rx=".105"/><rect x="0" y="3" width=".945" height=".945" rx=".105"/><rect x="1" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="3" width=".945" height=".945" rx=".105"/><rect x="5" y="3" width=".945" height=".945" rx=".105"/><rect x="6" y="3" width=".945" height=".945" rx=".105"/><rect x="3" y="4" width=".945" height=".945" rx=".105"/><rect x="3" y="5" width=".945" height=".945" rx=".105"/><rect x="3" y="6" width=".945" height=".945" rx=".105"/></g></svg></a>
+  <div class="frame-columns">
+    <div class="end-brand"><p>A planner you can<br> make your own.</p><a class="return-link" href="#top">Back to top ↑</a></div>
     <div><h3>The app</h3><ul>
-      <li><a href="index.html#day">A day in it</a></li>
-      <li><a href="index.html#everywhere">Phone and wall</a></li>
-      <li><a href="index.html#new">What's new</a></li>
+      <li><a href="index.html#tools">The tools</a></li>
+      <li><a href="index.html#everywhere">More from KRNL0</a></li>
+      <li><a href="health.html">Health and coach</a></li>
       <li><a href="index.html#faq">Questions</a></li>
     </ul></div>
     <div><h3>Get it</h3><ul>
       <li><a href="download.html#windows">For Windows</a></li>
       <li><a href="download.html#mac">For Mac</a></li>
       <li><a href="download.html#linux">For Linux</a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0/releases">Every release<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/releases">Every release<svg class="end-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
     </ul></div>
     <div><h3>Your server</h3><ul>
       <li><a href="server.html">What it does</a></li>
@@ -174,18 +465,18 @@
       <li><a href="trmnl.html">E-ink screen</a></li>
     </ul></div>
     <div><h3>Source and help</h3><ul>
-      <li><a href="https://github.com/theMindDeveloper/krnl0">KRNL0 on GitHub<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0/issues">Report a problem<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0">KRNL0 on GitHub<svg class="end-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/issues">Report a problem<svg class="end-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
       <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence<svg class="ft-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
+      <li><a href="https://github.com/theMindDeveloper/krnl0/blob/main/LICENSE.md">Licence<svg class="end-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></li>
     </ul></div>
   </div>
-  <div class="ft-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.19.0</span></span></div>
+  <div class="end-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.21.1</span></span></div>
 </div></footer>
 
-<script src="ai.js?v=1806538787" defer></script>
-<script src="eink.js?v=06308110c7" defer></script>
-<script src="tabs.js?v=08ef8dc5ea" defer></script>
-<script src="paper.js?v=e3ac4b5c66" defer></script>
+<script src="ai.js?v=5ec3810b75" defer></script>
+<script src="eink.js?v=16b4bbdf66" defer></script>
+<script src="tabs.js?v=e91a9d8f44" defer></script>
+<script src="paper.js?v=1b5f520ce8" defer></script>
 </body>
 </html>

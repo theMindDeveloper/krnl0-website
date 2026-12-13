@@ -101,6 +101,7 @@
     os = o;
     $$('.dx-plate').forEach((p) => { p.hidden = p.dataset.os !== o; });
     OSES.forEach((s) => { const sec = document.getElementById(s); if (sec) sec.hidden = s !== o; });
+    $$('.ai-top .os-ai[data-os]').forEach((a) => { a.hidden = a.dataset.os !== o; });
     $$('.os-other button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.os === o)));
     setIcon(o); k('go-t').textContent = `Download for ${NAME[o]}`;
     if (releases.length) show(cur);

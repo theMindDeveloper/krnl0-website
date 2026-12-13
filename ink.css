@@ -1,0 +1,109 @@
+/* TRMNL uses the same frame and split hero as Health. */
+body.ink-guide,.ink-guide .pg {background:#050505;color:#f7f7f5}
+.ink-first .product-id svg {color:var(--lilac)}
+.ink-first .summary-text {max-width:34ch}
+.to-guide {display:inline-flex;min-height:44px;align-items:center;margin-left:24px;color:inherit;text-decoration:none;font-size:16px}
+.to-guide:hover {color:var(--accent)}
+.ink-art {width:min(105%,77svh);justify-self:center;position:relative;container-type:inline-size;aspect-ratio:1}
+.ink-first .ink-art svg.pixel-day {width:100%;height:auto;position:absolute;inset:0;stroke:none;fill:revert}
+.pixel-day rect {width:18px;height:18px;rx:4px;stroke:none}
+.ink-art .dv {width:85%;position:absolute;top:29%;left:7.5%;rotate:-7deg;filter:drop-shadow(0 4cqw 2cqw #130f2077)}
+.ink-task {position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2.4cqw;padding:2.6cqw 3.6cqw;background:#202126;border-radius:4cqw;box-shadow:0 10px 24px #0005;font:540 3cqw/1.3 var(--f-t);letter-spacing:-.03em;white-space:nowrap}
+.ink-art .ink-task svg {width:7.6cqw;height:auto;color:var(--lilac);stroke-width:3}
+.ink-task small {display:block;font:430 2.45cqw/1.45 var(--f-t);color:#c6c6ce}
+.ink-task time {margin-left:2cqw;text-align:right;font-size:3.75cqw;color:var(--lilac);line-height:1}
+@media(prefers-reduced-motion:no-preference){
+ .ink-art .dv {animation:paper-in .8s var(--ease)}
+ .ink-art .pixel-day {animation:rise-sun .65s var(--ease)}
+ @keyframes paper-in {from {rotate:-15deg;translate:0 8%}}
+ @keyframes rise-sun {from {opacity:0;scale:.85}}
+}
+.ink-modes .ink-book {width:var(--frame);display:grid;grid-template-columns:32% 62%;gap:6%;align-items:center}
+.ink-modes h2 {font-size:clamp(44px,5vw,74px)}
+.ink-pick {margin-top:4svh}
+.ink-pick button {font:500 clamp(20px,1.8vw,28px)/1 var(--f-t);letter-spacing:-.04em;border:0;border-top:1px solid #303034;background:none;color:#b5b5bc;display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 0;width:100%;min-height:clamp(52px,7.3svh,76px);cursor:pointer}
+.ink-pick span {visibility:hidden}
+.ink-pick [aria-pressed=true] span {visibility:visible}
+.ink-pick button:hover,.ink-pick [aria-pressed=true] {color:var(--accent)}
+.ink-enlarge {display:block;padding:0;position:relative;width:100%;border:0;cursor:zoom-in;border-radius:14px;overflow:hidden;background:white}
+.ink-enlarge span,.ink-modes dialog button {position:absolute;right:10px;bottom:10px;border:none;background:#17171b;color:white;display:grid;place-items:center;width:44px;height:44px;border-radius:100%;font-size:24px}
+.ink-sample p,.ink-path p {font:420 clamp(16px,1.37vw,21px)/1.44 var(--f-t);letter-spacing:-.025em;color:#b5b5bc;text-wrap:pretty}
+.ink-sample p {max-width:55ch;margin-top:24px;min-height:4.4em}
+.ink-modes dialog {background:none;border:none;padding:56px 0 0;width:min(95vw,132svh,1450px);max-width:96vw}
+.ink-modes dialog::backdrop {background:#000e}
+.ink-modes dialog button {top:0;right:0;cursor:pointer;background:var(--accent);color:black}
+.ink-modes dialog div {overflow:auto}
+.ink-modes dialog img {min-width:740px;width:100%;max-width:none}
+.ink-path {display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:4svh}
+.ink-path li>div {height:min(22vw,34svh,315px);display:grid;place-items:center;position:relative}
+.ink-path img {height:95%;width:100%;object-fit:contain;position:absolute}
+.ink-path li:last-child img {height:auto;width:89%;rotate:5deg;border-radius:6px}
+.ink-path li:not(:last-child)>div:after {content:"";position:absolute;right:-25%;width:32%;height:6px;background:radial-gradient(circle,#ac91ff 2px,transparent 3px) center/14px 6px}
+.ink-path h3 {font:510 clamp(23px,2.1vw,32px)/1.1 var(--f-t);letter-spacing:-.045em;margin:28px 0 12px}
+.ink-guide #setup,.ink-guide #questions {background:#050505;color:#fafafa;--ink:#fafafa;--ink-2:#bcbcc3;--ink-3:#bcbcc3;--line:#333;--panel:#232326;--card:#252629;--bg:#141415;--paper:#202126}
+.ink-guide #setup .sec-head {display:block}
+#setup .sec-head .lead {max-width:66ch;margin-top:20px}
+.ink-guide #setup :is(.pl,.step-n),.ink-guide #questions .btn {color:var(--accent)}
+.ink-guide #setup .pl {text-decoration:none}
+.ink-guide #setup .step summary,.ink-guide #questions summary {color:#fafafa}
+.ink-guide #setup .step-t p,.ink-guide #questions .qa p {color:#bcbcc3}
+#setup .ink-assist {display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:38px;color:#bcbcc3;font-size:16px}
+.ink-assist button {border:none;cursor:pointer;border-radius:30px;background:var(--accent);color:#111;padding:14px 20px;font:550 15px var(--f-t)}
+.ink-assist .copy span {display:flex;align-items:center;gap:9px}
+.ink-assist svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.ink-assist .copy .done,.ink-assist.just .copy .idle,.ink-assist:not(.is-copied) .after,.ink-assist .prompt {display:none}
+.ink-assist.just .copy .done {display:flex}
+.ink-assist .after {width:100%}
+.ink-assist .peek {background:#222;color:white}
+.ink-assist .peek[aria-expanded=true]+pre {display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.ink-guide #questions .btn {background:none;padding:0;box-shadow:none}
+.ink-guide #questions .qa details {background:none;border-radius:0;box-shadow:none;border-top:1px solid #333}
+.ink-guide #questions .qa summary {font-weight:500;min-height:52px}
+@media(max-width:760px){
+ .ink-first .ink-art {width:min(100%,42svh)}
+ .ink-task {font-size:3.65cqw;bottom:1%;padding:3cqw}
+ .ink-task small {font-size:3cqw}
+ .ink-modes .ink-book {width:min(90%,540px);display:block;text-align:center}
+ .ink-modes h2 br {display:none}
+ .ink-pick {display:flex;justify-content:center;gap:0;margin:25px 0}
+ .ink-pick button {width:auto;min-height:44px;min-width:44px;padding:0 clamp(5px,1.9vw,13px);border:0;border-radius:24px;justify-content:center;font-size:clamp(12px,3.55vw,18px);white-space:nowrap}
+ .ink-pick span {display:none}
+ .ink-pick [aria-pressed=true] {color:black;background:var(--accent)}
+ .ink-sample p {font-size:16px;text-wrap:balance}
+ .ink-modes,.ink-route {padding-block:8svh}
+ .ink-enlarge span {width:32px;height:32px;font-size:18px;bottom:4px;right:4px}
+ .ink-path {grid-template-columns:100%;gap:32px}
+ .ink-path li {display:grid;grid-template-columns:29% 66%;column-gap:5%;align-items:center}
+ .ink-path li>div {grid-row:1/3;height:26vw}
+ .ink-path li>div:after {display:none}
+ .ink-path h3 {margin:0 0 7px;font-size:21px;align-self:end}
+ .ink-path p {font-size:15px;align-self:start}
+ .ink-route h2 {text-align:center}
+ .ink-guide #setup .ink-assist {gap:12px}
+}
+@media(min-width:761px) and (max-height:690px){.ink-first {padding:3svh 0}.ink-first .ink-art {width:min(100%,73svh)}}
+@media(max-width:760px) and (max-height:730px){.ink-first .ink-art {width:35svh}}
+
+
+.ink-guide #setup .seg {background:#232326;border-radius:32px}
+.ink-guide #setup .seg button {color:#bcbcc3;border-radius:28px}
+.ink-guide #setup .seg button[aria-selected=true] {color:black;background:var(--accent)}
+.ink-guide #setup :is(.form,.plain) {background:#1d1e22;color:white}
+.ink-guide #setup .form-row b,.ink-guide #setup .plain p {color:#ccc}
+.ink-guide #setup .form-f {background:#292a2e;color:white}
+.ink-guide #setup .form-checks {color:#eee}
+.ink-guide #setup .c {color:var(--accent);background:#262629}
+.ink-guide #questions summary:hover {color:var(--accent)}
+.ink-guide #setup .sec-head {margin-bottom:28px}
+.ink-guide #setup .ink-assist .copy {min-height:48px}
+@media(max-width:760px){
+  .ink-modes .ink-pick button {padding-inline:clamp(4px,1.55vw,12px)}
+  .ink-modes h2 br {display:block}
+  .ink-first .product-copy .to-guide {margin-left:18px}
+  .ink-art .ink-task {font-size:3.55cqw}
+}
+@media(max-width:350px){
+  .ink-modes .ink-pick button {font-size:11.5px}
+  .ink-first .product-copy .to-guide {font-size:14px}
+}
+
