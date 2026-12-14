@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krnl0.com/sitemap.xml

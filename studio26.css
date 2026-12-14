@@ -324,3 +324,26 @@ html.still .tool-props:before,html.still .tool-props:after {animation:none}
  .print-device {width:86%}
 }
 
+
+/* Phones: the hero objects are big, cut by the edges and tucked behind the headline, each floating at its own pace.
+   transform is used here because the scroll and entrance motion own translate, rotate and scale. */
+@media (max-width:640px) and (orientation:portrait) {
+  .v21 .overture .composition .object {z-index:1}
+  .v21 .overture .statement :is(.release,p,h1) {text-shadow:0 0 6px #000,0 0 18px #000}
+  .v21 .overture .composition .timepiece {width:52vw;left:-13vw;top:11%;--tilt:-14deg;--rise:-12px;--pace:7s}
+  .v21 .overture .composition .keycap {width:31vw;right:-4vw;top:22%;--tilt:17deg;--rise:14px;--pace:5.2s}
+  .v21 .overture .composition .phones {width:42vw;left:-8vw;top:auto;bottom:3%;--tilt:-9deg;--rise:10px;--pace:6.1s}
+  .v21 .overture .composition .date {width:38vw;right:-6vw;bottom:5%;--tilt:13deg;--rise:-14px;--pace:8.3s}
+}
+@media (max-width:640px) and (orientation:portrait) and (prefers-reduced-motion:no-preference) {
+  .v21 .overture .composition .object {transform:rotate(var(--tilt));animation:land .95s var(--ease-out) backwards,hero-bob var(--pace) ease-in-out infinite alternate}
+  html.still .v21 .overture .composition .object {animation-play-state:paused}
+}
+@media (max-width:640px) and (orientation:portrait) and (prefers-reduced-motion:reduce) {
+  .v21 .overture .composition .object {transform:rotate(var(--tilt))}
+}
+@keyframes hero-bob {from{transform:translateY(0) rotate(var(--tilt))} to{transform:translateY(var(--rise)) rotate(calc(var(--tilt) + 5deg))}}
+
+/* No page scrollbar: the wheel, trackpad, keys and touch still scroll. */
+html {scrollbar-width:none}
+html::-webkit-scrollbar {display:none}
