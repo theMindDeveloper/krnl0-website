@@ -74,6 +74,7 @@ body .hd.site-top {background:#050505f7;box-shadow:0 1px 0 #ffffff0f}
 .site-top nav a:nth-child(3){--key:#b59aff}
 .site-top nav a:nth-child(4){--key:#c1a0ff}
 .site-top nav a:nth-child(5){--key:#ff8268}
+.site-top nav a:nth-child(6){--key:#c6f358}
 .site-top .frame-bar nav a svg {width:17px;height:17px;stroke:var(--key);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s var(--ease)}
 .site-top .frame-bar .full-nav a:hover {background:#303036}
 .site-top .frame-bar .full-nav a:hover svg {transform:translateY(-2px) rotate(-8deg)}
