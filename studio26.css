@@ -374,3 +374,4 @@ html::-webkit-scrollbar {display:none}
   .heart-pixels.tile-in {animation:none}
   @keyframes tile-pop {from{opacity:0;transform:scale(.3)}}
 }
+@media (prefers-reduced-motion:no-preference){ .ink-art .pixel-day.tile-in {animation:none} }

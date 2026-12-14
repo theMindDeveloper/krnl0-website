@@ -64,7 +64,7 @@
         pixel.setAttribute('x',20*x+1);pixel.setAttribute('y',20*y+1);
         pixel.setAttribute('rx',3.6);pixel.setAttribute('width',18);pixel.setAttribute('height',18);
         pixel.setAttribute('fill',colors[(x*17+y*23+x*y)%colors.length]);
-        pixel.style.setProperty('--d',(Math.hypot(x-8,y-6)*38)+'ms');
+        pixel.style.setProperty('--d',(Math.hypot(x-8,y-6)*55)+'ms');
         grid.append(pixel);
       }
     });

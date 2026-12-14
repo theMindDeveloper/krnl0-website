@@ -194,3 +194,16 @@
   mark.classList.add('tile-wait');
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { mark.classList.remove('tile-wait'); mark.classList.add('tile-in'); io.disconnect(); } }, { threshold: 0.4 }).observe(mark);
 })();
+
+
+// Hero tile drawings (the E-ink page's sun) build outward from their centre, one tile at a time.
+(() => {
+  document.querySelectorAll('svg.pixel-day').forEach((svg) => {
+    const rects = [...svg.querySelectorAll('rect')];
+    if (!rects.length) return;
+    const xs = rects.map((r) => +r.getAttribute('x')), ys = rects.map((r) => +r.getAttribute('y'));
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    rects.forEach((r, i) => r.style.setProperty('--d', Math.round(Math.hypot(xs[i] - cx, ys[i] - cy) / 20 * 55) + 'ms'));
+    svg.classList.add('tile-in');
+  });
+})();
