@@ -149,7 +149,6 @@ html.still .tool-props:before,html.still .tool-props:after {animation:none}
 .print-device .epaper {width:100%;height:auto;display:block;filter:drop-shadow(0 1.4cqw 1cqw #2618374d)}
 .zoom-label {position:absolute;bottom:15%;right:-17%;padding:11px 15px;border-radius:30px;background:#1b1921;color:white;font:500 14px/1.3 var(--f-t);letter-spacing:-.025em}
 .print-studio p {max-width:60ch;margin:12px auto 0;min-height:3em;font:450 clamp(16px,1.4vw,21px)/1.4 var(--f-t);text-wrap:balance;color:#343237}
-.billboard.print-edition img.desk-promo {width:43%;right:6%;top:46%;transform:translateY(-50%);filter:drop-shadow(0 1.2cqw 1cqw #221b3a36)}
 @media(max-width:1000px){
  .ink-modes .ink-index {grid-template-columns:100%}
  .ink-first .ink-art {width:min(100%,49svh)}
@@ -161,7 +160,6 @@ html.still .tool-props:before,html.still .tool-props:after {animation:none}
  .print-name {height:67cqw}
  .print-studio p {min-height:5.6em}
  .zoom-label {position:static;background:none;color:#18151e;padding:0;display:block;text-decoration:underline;text-underline-offset:3px}
- .billboard.print-edition img.desk-promo {width:74%;right:0;top:69%}
 }
 /* One screen, four reasons to host. */
 .server-story,.coach-lab,.session-story {background:#09090b;color:#f7f7f6;font:450 clamp(17px,1.38vw,21px)/1.46 var(--f-t);letter-spacing:-.026em;scroll-margin-top:0}

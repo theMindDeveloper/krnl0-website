@@ -1,23 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="476" height="140" viewBox="0 0 118.9292 35" role="img" aria-label="KRNL0">
-  <g transform="translate(0 0) scale(0.3182)">
-  <g fill="#dbff81" transform="matrix(1 .576 -1 .576 48 0)">
-    <rect x="2" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="2" y="26" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="26" width="20" height="20" rx="2.2"/>
-  </g>
-  <g fill="#c9f158" transform="matrix(1 .576 0 -1.152 0 82.944)">
-    <rect x="2" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="2" y="26" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="26" width="20" height="20" rx="2.2"/>
-  </g>
-  <g fill="#a5d333" transform="matrix(-1 .576 0 -1.152 96 82.944)">
-    <rect x="2" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="2" y="26" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="2" width="20" height="20" rx="2.2"/>
-    <rect x="26" y="26" width="20" height="20" rx="2.2"/>
-  </g>
+  <g transform="translate(0 1.5) scale(.165) translate(-31 -31)">
+    <g fill="#c9f158">
+      <rect x="31" y="31" width="92" height="92" rx="29"/>
+      <rect x="133" y="31" width="92" height="92" rx="29"/>
+      <rect x="31" y="133" width="92" height="92" rx="29"/>
+      <rect x="133" y="133" width="92" height="92" rx="29"/>
+    </g>
+    <g fill="none" stroke="#0b0c0f" stroke-width="10.6" stroke-linecap="round" stroke-linejoin="round">
+      <path transform="translate(77 77)" d="M0 -21A21 21 0 1 1-21 0"/>
+      <path transform="translate(179 77)" d="M-23 0L-7 16 24 -17"/>
+      <path transform="translate(77 179)" d="M-17 17V10M0 17V-4M17 17V-19"/>
+      <path transform="translate(179 179)" d="M-21 -16L-4 0 -21 16M5 16H22"/>
+    </g>
   </g>
   <g transform="translate(41.1455 8.225) scale(0.025)">
   <g fill="#fafaf8">
