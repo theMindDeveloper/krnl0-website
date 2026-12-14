@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="refine.css?v=9a1f51d36b">
 <script src="chapters.js?v=74650ae0b0" defer></script>
 <link rel="stylesheet" href="studio26.css?v=db2ba3488a">
-<link rel="stylesheet" href="skill.css?v=bfb244a55d">
+<link rel="stylesheet" href="skill.css?v=44f6002e7a">
 </head>
 <body id="top" class="guide skill-guide">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,74 +50,69 @@
 
 
 
-<main id="main" class="pg sk">
+<main id="main" class="sk">
 
-<section class="sk-top" aria-labelledby="sk-h">
-  <div class="sk-wrap">
-    <div class="sk-head">
-      <h1 id="sk-h">Plan with <span>your AI.</span></h1>
-      <div class="sk-pitch">
-        <p>The free KRNL0 skill lets Claude Code, Codex and other AI agents read your plans and fit your project into your day.</p>
-        <div class="sk-acts"><a class="sk-btn go" href="#install">Install the skill<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></a><a class="sk-btn quiet" href="https://github.com/theMindDeveloper/krnl0-skill">Read the guide</a></div>
-      </div>
+<section class="showcase vital sk-hero" aria-labelledby="h1">
+  <div class="vital-in">
+    <div class="product-copy">
+      <p class="product-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>KRNL0 skill</p>
+      <h1 id="h1">Plan with<br>your AI.</h1>
+      <p class="summary-text">Your AI agent reads your plans in KRNL0 and fits the project you are working on into your day.</p>
+      <a class="action" href="#install">Install the skill<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="coach-shortcut" href="#ask">What to ask ↓</a>
+      <div class="sk-agents" role="group" aria-label="Show the skill in"><button type="button" data-agent="claude" aria-pressed="true">Claude Code</button><button type="button" data-agent="codex" aria-pressed="false">Codex</button><button type="button" data-agent="gemini" aria-pressed="false">Gemini CLI</button></div>
     </div>
-
-    <div class="sk-stage" data-agent="claude">
-      <div class="sk-agents" role="group" aria-label="Show it in">
-        <button type="button" data-agent="claude" aria-pressed="true">Claude Code</button><button type="button" data-agent="codex" aria-pressed="false">Codex</button><button type="button" data-agent="gemini" aria-pressed="false">Gemini CLI</button>
-        <span class="note">Same skill, same request</span>
-      </div>
-      <div class="term" data-skin="claude" aria-label="An AI agent planning the day in its terminal">
+    <figure class="agent-art" data-agent="claude" aria-label="An AI agent adding plans to KRNL0 from its terminal">
+      <svg class="agent-tiles" viewBox="0 0 340 300" aria-hidden="true"></svg>
+      <div class="term" data-skin="claude">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>claude · ~/thesis</span></div>
-        <div class="term-body" aria-live="off"></div>
-        <div class="term-input" aria-hidden="true"><b>&gt;</b><span class="caret"></span></div>
+        <div class="term-body"></div>
       </div>
-      <div class="sk-app">
-        <img class="win" src="assets/v21/tool-calendar.webp" width="2080" height="1320" alt="The KRNL0 Calendar window with a study week" fetchpriority="high">
-        <div class="sk-toast" role="status">
-          <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>3 plans added to today</p>
-          <ol><li><b>09:00</b>Write the methods chapter<small>2 h</small></li><li><b>11:15</b>Fix the citation list<small>45 min</small></li><li><b>14:00</b>Run the statistics again<small>90 min</small></li></ol>
-        </div>
-        <img class="sk-key" src="assets/studio/key.webp" width="840" height="840" alt="">
-      </div>
-    </div>
+      <figcaption class="sk-result">
+        <div class="sk-ring"><b>3</b>plans</div>
+        <div class="who"><b>Added to today</b><span>09:00, 11:15 and 14:00</span></div>
+        <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sk-install" id="install" aria-labelledby="in-h">
-  <div class="sk-wrap">
-    <h2 id="in-h">One command to add it.</h2>
-    <p class="lead">Paste it into a terminal. It asks which of your agents should get the skill, and that is all the setup there is.</p>
-    <div class="sk-cmd"><code><em>$</em>npx skills add theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="npx skills add theMindDeveloper/krnl0-skill"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span></button></div>
-    <p class="small">Needs <a href="https://nodejs.org">Node.js</a> for <code>npx</code>. No Node? Use one of the ways below.</p>
-
-    <div class="sk-ways">
-      <div class="sk-way"><h3>Claude Code plugin</h3><p>Type these two lines inside Claude Code.</p>
-        <div class="sk-line"><code>/plugin marketplace add theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="/plugin marketplace add theMindDeveloper/krnl0-skill" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button></div>
-        <div class="sk-line"><code>/plugin install krnl0@krnl0</code><button class="sk-copy" type="button" data-copy="/plugin install krnl0@krnl0" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button></div></div>
-      <div class="sk-way"><h3>Codex</h3><p>Ask Codex to install it, then restart Codex.</p>
-        <div class="sk-line"><code>$skill-installer install the skill at skills/krnl0 from theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="$skill-installer install the skill at skills/krnl0 from theMindDeveloper/krnl0-skill" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button></div></div>
-      <div class="sk-way"><h3>By hand</h3><p>Copy the <a href="https://github.com/theMindDeveloper/krnl0-skill/tree/main/skills/krnl0">skills/krnl0 folder</a> into your agent's skills folder.</p>
-        <dl><div><dt>Claude Code</dt><dd>~/.claude/skills</dd></div><div><dt>Codex</dt><dd>~/.agents/skills</dd></div><div><dt>Gemini CLI</dt><dd>~/.gemini/skills</dd></div></dl></div>
+  <div class="sk-wrap sk-install-in">
+    <div>
+      <h2 id="in-h">One command.</h2>
+      <p>Paste it into a terminal. It asks which of your agents should get the skill.</p>
     </div>
-
-    <ol class="sk-steps">
-      <li><b>Add the skill</b>With the command above, once.</li>
-      <li><b>Keep KRNL0 open</b>Settings › AI tools is on unless you turned it off.</li>
-      <li><b>Ask in your own words</b>Start your agent in your project folder, the way you always do.</li>
-    </ol>
+    <div>
+      <div class="sk-cmd"><code><em>$</em>npx skills add theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="npx skills add theMindDeveloper/krnl0-skill"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lbl">Copy</span></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="lbl">Copied</span></span></button></div>
+      <p class="then">Then keep KRNL0 open and ask your agent. It needs <a href="https://nodejs.org">Node.js</a> for npx.</p>
+      <details class="sk-more"><summary>Other ways to install<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <dl>
+          <div><dt>Claude Code</dt><dd><code>/plugin marketplace add theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="/plugin marketplace add theMindDeveloper/krnl0-skill" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lbl">Copy</span></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="lbl">Copied</span></span></button></dd><dd><code>/plugin install krnl0@krnl0</code><button class="sk-copy" type="button" data-copy="/plugin install krnl0@krnl0" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lbl">Copy</span></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="lbl">Copied</span></span></button></dd></div>
+          <div><dt>Codex</dt><dd><code>$skill-installer install the skill at skills/krnl0 from theMindDeveloper/krnl0-skill</code><button class="sk-copy" type="button" data-copy="$skill-installer install the skill at skills/krnl0 from theMindDeveloper/krnl0-skill" aria-label="Copy"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lbl">Copy</span></span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="lbl">Copied</span></span></button></dd></div>
+          <div><dt>By hand</dt><dd class="txt">Copy the <a href="https://github.com/theMindDeveloper/krnl0-skill/tree/main/skills/krnl0">skills/krnl0 folder</a> into <code>~/.claude/skills</code>, <code>~/.agents/skills</code> or <code>~/.gemini/skills</code>.</dd></div>
+        </dl>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="sk-ask" aria-labelledby="ask-h">
+<section class="sk-ask" id="ask" aria-labelledby="ask-h">
   <div class="sk-wrap">
     <h2 id="ask-h">Ask it about your days.</h2>
-    <p class="lead">It reads your plans, to-dos, habits, timer and analytics in KRNL0. It shows you a plan before it adds several things, and asks before it moves anything you placed yourself.</p>
+    <p class="lead">It shows you a plan before it adds several things, and asks before it moves anything you placed yourself.</p>
     <div class="sk-cards">
-      <div class="sk-card c1"><q>Spread the launch work over the next two weeks.</q><p>It splits the project into plans and puts them in the free hours of your calendar.</p><img src="assets/v21/tool-calendar.webp" width="2080" height="1320" alt="The KRNL0 Calendar with the plans of a week" loading="lazy"></div>
-      <div class="sk-card c2"><q>Make me a to-do list for this project.</q><p>It reads the folder you are in and turns the open work into to-dos with times.</p><img src="assets/v21/tool-todo.webp" width="1200" height="1200" alt="The KRNL0 To-dos window" loading="lazy"></div>
-      <div class="sk-card c3"><q>How did my week go?</q><p>Focus time, habits, and planned against real hours, in plain words.</p><img src="assets/v21/analytics-overview.webp" width="1280" height="1400" alt="The KRNL0 Analytics window, Overview" loading="lazy"></div>
-      <div class="sk-card c4"><q>I slept badly. Should I do the hard part today?</q><p>Only if you allowed it once in KRNL0: it reads your sleep and study load from <a href="health.html">Health</a>.</p><img src="assets/v21/health-today.webp" width="1120" height="1440" alt="The KRNL0 Health window, Today" loading="lazy"></div>
+      <article class="sk-card c1"><q>Spread the launch work over the next two weeks.</q>
+        <span class="win"><img src="assets/v21/tool-calendar.webp" width="2080" height="1320" alt="The KRNL0 Calendar with a week of plans" loading="lazy"></span>
+        <div class="panel"><p class="ph">Launch, over two weeks</p><ol class="rows"><li><b>Mon</b>Write the landing copy<small>2 h</small></li><li><b>Wed</b>Record the demo<small>90 min</small></li><li><b>Fri</b>Send it to the testers<small>1 h</small></li></ol><p class="pf">and 9 more plans in free hours</p></div></article>
+      <article class="sk-card c2"><q>Make me a to-do list for this project.</q>
+        <span class="win"><img src="assets/v21/tool-todo.webp" width="1200" height="1200" alt="The KRNL0 To-dos window" loading="lazy"></span>
+        <div class="panel"><p class="ph">From ~/launch</p><ul class="checks"><li>Fix the sign-up error</li><li>Write the price page</li><li>Answer the beta emails</li><li>Ask Sam for the new logo</li></ul></div></article>
+      <article class="sk-card c3"><q>How did my week go?</q>
+        <span class="win"><img src="assets/v21/analytics-overview.webp" width="1280" height="1400" alt="The KRNL0 Analytics window, Overview" loading="lazy"></span>
+        <div class="stats" aria-label="Sample week"><div class="s1"><span>Focus</span><b>18 h</b></div><div class="s2"><span>Plans done</span><b>14 of 17</b></div><div class="s3"><span>Habits</span><b>5 of 7</b></div></div></article>
+      <article class="sk-card c4"><q>I slept badly. Should I do the hard part today?</q>
+        <span class="win"><img src="assets/v21/health-today.webp" width="1120" height="1440" alt="The KRNL0 Health window, Today" loading="lazy"></span>
+        <div class="panel"><p class="ph">Only with your OK in KRNL0</p><p class="say">You slept less, but you rested as usual. Do the hard part at 10:00, your calmest hour.</p></div></article>
     </div>
   </div>
 </section>
@@ -128,7 +123,7 @@
     <div class="sk-rules">
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4m8-4v4M9 14l6 4m0-4-6 4"/></svg><h3>Never your Google Calendar</h3><p>Events from your Google calendars are never passed to AI tools. Your agent asks you which hours are taken instead.</p></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.6-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.4-8 11-8 11z"/><path d="M9 12l2 2 4-4"/></svg><h3>Health only after your yes</h3><p>Sleep, heart rate and study load are read only after you allow it once in KRNL0. Your agent can't say yes for you.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Locked when KRNL0 is closed</h3><p>Agents get in only while KRNL0 is open and AI tools is on. A new key every start, and the switch locks them out.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Locked when KRNL0 is closed</h3><p>Agents get in only while KRNL0 is open and AI tools is on. Turn the switch off and they are locked out.</p></div>
     </div>
   </div>
 </section>
@@ -146,7 +141,6 @@
       <div><dt><code>workflows.md</code></dt><dd>Plan a day, make a to-do list, plan a project, review a week.</dd></div>
       <div><dt><code>health-and-coach.md</code></dt><dd>When it may read health data, and how to talk about it.</dd></div>
       <div><dt><code>connecting.md</code></dt><dd>How it finds KRNL0, and what to do when AI tools is off.</dd></div>
-      <div><dt><code>check.mjs</code></dt><dd>A one-line check that KRNL0 is open and answering.</dd></div>
     </dl>
   </div>
 </section>
@@ -189,7 +183,7 @@
   <div class="end-base"><span>&copy; 2026 KRNL0. Built in public by <a href="https://github.com/theMindDeveloper">theMindDeveloper</a>.</span><span>Version <span data-krnl-v>0.21.1</span></span></div>
 </div></footer>
 
-<script src="skill.js?v=43f20b02c2" defer></script>
+<script src="skill.js?v=b8f04d5945" defer></script>
 <script src="tabs.js?v=e91a9d8f44" defer></script>
 <script src="paper.js?v=1b5f520ce8" defer></script>
 </body>
