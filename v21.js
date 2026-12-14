@@ -90,7 +90,7 @@
       active=next;
       keys.forEach(x=>x.setAttribute('aria-pressed',String(x===k)));
       lab.dataset.art = kind;
-      const analytics=kind==='analytics';
+      const analytics=kind==='analytics' && chapters.length>1;   // one Analytics picture now: the Time chapter, no switcher
       title.textContent=k.dataset.title;
       bars.hidden=!analytics;
       markChapter(0);
