@@ -347,3 +347,14 @@ html.still .tool-props:before,html.still .tool-props:after {animation:none}
 /* No page scrollbar: the wheel, trackpad, keys and touch still scroll. */
 html {scrollbar-width:none}
 html::-webkit-scrollbar {display:none}
+
+/* One object rides in front of the headline and moves fastest when you scroll: the to-do key on wide screens,
+   the clock on phones. Phones keep three objects: clock, pencil, calendar. */
+.v21 .overture .composition .object.front {z-index:4;filter:none}
+@media (min-width:641px) {
+  .v21 .overture .composition .keycap {right:27%;top:15%;width:min(10%,170px)}
+}
+@media (max-width:640px) and (orientation:portrait) {
+  .v21 .overture .composition .keycap {display:none}
+  .v21 .overture .composition .timepiece {z-index:4;width:44vw;left:-18vw;top:20%}
+}
