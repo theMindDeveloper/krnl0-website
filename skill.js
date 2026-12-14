@@ -7,7 +7,6 @@
   if (art) {
     const svg = art.querySelector('.agent-tiles'), term = art.querySelector('.term'), body = art.querySelector('.term-body');
     const bar = art.querySelector('.term-bar span'), result = art.querySelector('.sk-result');
-    const buttons = [...hero.querySelectorAll('.sk-agents button')];
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const W = 17, H = 15, CX = 8, CY = 7;
     const EYES = [[6, 4], [6, 5], [10, 4], [10, 5]];
@@ -54,7 +53,7 @@
     let blink = 0;
     const blinkLoop = () => {
       clearTimeout(blink);
-      if (current !== 'claude' || still.matches) return;
+      if (current !== 'claude' || still.matches || !auto) return;
       blink = setTimeout(() => {
         const eyes = tiles.filter(({ x, y }) => EYES.some(([ex, ey]) => ex === x && ey === y));
         eyes.forEach(({ r }) => { r.style.transitionDelay = '0ms'; r.setAttribute('fill', COLORS.claude[0]); r.classList.remove('off'); });
@@ -87,7 +86,7 @@
       ]},
     };
     const ORDER = ['claude', 'codex', 'gemini'];
-    let run = 0, auto = true, timer = 0, visible = true, current = 'claude';
+    let run = 0, auto = !still.matches, timer = 0, visible = true, current = 'claude';
     const wait = (ms) => new Promise((r) => { timer = setTimeout(r, ms); });
     const line = (cls, html, animate) => {
       const p = document.createElement('div');
@@ -97,37 +96,123 @@
     const play = async (agent) => {
       const id = ++run; clearTimeout(timer); current = agent;
       hero.dataset.agent = agent; art.dataset.agent = agent; term.dataset.skin = agent;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.agent === agent)));
       current = agent; draw(agent); blinkLoop(); bar.textContent = SCRIPTS[agent].bar; body.textContent = ''; result.classList.remove('on');
       const s = SCRIPTS[agent];
-      if (still.matches) { s.lines.forEach(([c, h]) => line(c, h.replace(/^> /, '&gt; '), false)); result.classList.add('on'); return; }
+      if (still.matches || !auto) { s.lines.forEach(([c, h]) => line(c, h.replace(/^> /, '&gt; '), false)); result.classList.add('on'); return; }
       for (const [cls, html, delay, typed, added] of s.lines) {
-        await wait(delay); if (id !== run) return;
+        await wait(delay * .5); if (id !== run) return;
         if (typed) {
           const p = line(cls, '', true);
-          for (let i = 2; i <= html.length; i++) { p.textContent = html.slice(0, i); await wait(26); if (id !== run) return; }
+          for (let i = 2; i <= html.length; i++) { p.textContent = html.slice(0, i); await wait(16); if (id !== run) return; }
         } else line(cls, html, true);
         if (added) setTimeout(() => { if (id === run) result.classList.add('on'); }, 300);
       }
-      await wait(4600); if (id !== run || !auto || !visible) return;
+      await wait(2100); if (id !== run || !auto || !visible) return;
       play(ORDER[(ORDER.indexOf(agent) + 1) % ORDER.length]);
     };
-    buttons.forEach((b) => b.addEventListener('click', () => { auto = false; play(b.dataset.agent); }));
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
-      const was = visible; visible = e.isIntersecting;
-      if (visible && !was && auto) play(current);
-    }, { threshold: 0.2 }).observe(art);
-    requestAnimationFrame(() => play('claude'));
-  }
 
-  document.querySelectorAll('.sk-copy').forEach((btn) => btn.addEventListener('click', async () => {
-    const text = btn.dataset.copy;
-    try { await navigator.clipboard.writeText(text); }
-    catch (_) {
-      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (__) {} t.remove();
+    function resume(){
+      auto=!still.matches;
+      if(visible && !document.hidden) play(current);
+      else {run++;clearTimeout(timer);clearTimeout(blink);}
     }
-    btn.classList.add('copied');
-    setTimeout(() => btn.classList.remove('copied'), 1800);
+    still.addEventListener('change',resume);
+    document.addEventListener('visibilitychange',resume);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e])=>{
+      visible=e.isIntersecting;resume();
+    },{threshold:.12}).observe(art);
+    else resume();
+  }
+  const ask=document.querySelector('.sk-ask');
+  const words=[...ask.querySelectorAll('.phrase')];
+  const options=[['my thesis','a launch','my exam'],['mornings','afternoons']];
+  const selected=[0,0];
+  const plans=[
+    ['Read papers','Outline','Write draft','Citations','Edit draft'],
+    ['Write copy','Mockups','Test build','Record demo','Launch'],
+    ['Read notes','Flashcards','Practice','Mock exam','Review']
+  ];
+  const busy=['Team call','Class','Check-in','Workshop','Coffee'];
+  const tracks=ask.querySelectorAll('.week-track');
+  const copy=ask.querySelector('.ask-after button');
+  const timerMap=new WeakMap();
+  function compose(){
+    const [topic,pm]=selected;
+    const project=options[0][topic], period=options[1][pm];
+    words.forEach((button,i)=>{
+      const value=options[i][selected[i]];
+      button.firstElementChild.textContent=value;
+      button.setAttribute('aria-label',(i?'Change time, currently ':'Change project, currently ')+value);
+    });
+    const hour=pm?13:8;
+    const starts=[[0,2,1,0,2],[2,1,0,2,1],[1,0,2,1,0]][topic];
+    const ruler=ask.querySelector('.week-ruler');
+    ruler.innerHTML=[0,1,2,3].map(n=>'<span>'+String(hour+n).padStart(2,'0')+':00</span>').join('');
+    tracks.forEach((track,i)=>{
+      const fixed=[2,0,3,2,0][i];
+      const first=(starts[i]+pm)%3;
+      const start=first===fixed ? (first+1)%3:first;
+      const task=plans[topic][i];
+      const block=(text,n,style)=>{
+        const el=document.createElement('div');
+        el.className='appointment '+style;
+        el.style.setProperty('--hour',n);
+        el.style.setProperty('--day',i);
+        const title=document.createElement('b');
+        title.textContent=text;
+        el.append(title);
+        const time=document.createElement('time');
+        time.textContent=String(hour+n).padStart(2,'0')+':00';
+        el.append(time);
+        return el;
+      };
+      track.replaceChildren(track.firstElementChild,block(busy[i],fixed,'booked'),block(task,start,'proposed'));
+    });
+    ask.dataset.topic=topic;
+    copy.dataset.copy='Make time for '+project+' in the '+period+' this week. Find one free hour each weekday around my KRNL0 plans for these tasks: '+plans[topic].join(', ')+'. Show me the schedule before adding anything.';
+    copy.classList.remove('copied');
+    ask.nextElementSibling.dataset.topic=topic;
+  }
+  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+  const jobs=()=>[...ask.querySelectorAll('.proposed')];
+  words.forEach((button,j)=>button.addEventListener('click',()=>{
+    const old=jobs().map(e=>e.getBoundingClientRect());
+    selected[j]=(selected[j]+1)%options[j].length;
+    compose();
+
+    if(!motion.matches)return;
+    button.firstElementChild.animate([{transform:'translateY(.14em)',opacity:.35},{transform:'none',opacity:1}],{duration:250,easing:'ease-out'});
+    jobs().forEach((el,i)=>{
+      const a=old[i], b=el.getBoundingClientRect();
+      el.animate([{translate:(a.x-b.x)+'px '+(a.y-b.y)+'px',opacity:.65},{translate:'0px 0px',opacity:1}],
+        {duration:400,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    });
+  }));
+  compose();
+  new IntersectionObserver(([entry],observer)=>{
+    if(!entry.isIntersecting)return;
+    observer.disconnect();
+    if(motion.matches) jobs().forEach((job,i)=>job.animate([
+      {opacity:0,transform:'translateY(-20px) rotate(-4deg)'},{opacity:1,transform:'none'}
+    ],{duration:400,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+  },{threshold:.28}).observe(ask.querySelector('.week-demo'));
+  document.querySelectorAll('.sk-copy').forEach(button => button.addEventListener('click',async () => {
+    const text=button.dataset.copy;
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const field=document.createElement('textarea');
+      field.value=text;
+      field.style.cssText='position:fixed;top:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      let ok=false;
+      try {ok=document.execCommand('copy');}catch{}
+      field.remove();
+      button.focus({preventScroll:true});
+      if(!ok){window.prompt('Copy this text',text);return;}
+    }
+    clearTimeout(timerMap.get(button));
+    button.classList.add('copied');
+    timerMap.set(button,setTimeout(()=>button.classList.remove('copied'),1800));
   }));
 })();
