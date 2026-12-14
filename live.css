@@ -2,7 +2,7 @@
 /* ---------- 01 one canvas: the real app taken apart into its windows on hairline legs; scrolling lands every window on the one board ---------- */
 .bub.one { padding-top: clamp(10px, 1.6vw, 22px); padding-bottom: clamp(10px, 1.6vw, 22px); }
 .asm-pin { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(14px, 1.8vw, 26px); padding: clamp(18px, 2.4vw, 34px) 0; }
-.asm.is-live:not(.is-still) { height: calc(100svh - var(--bar) + 230vh); }
+.asm.is-live:not(.is-still) { height: calc(100svh - var(--bar) + 120vh); }
 .asm.is-live:not(.is-still) .asm-pin { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); grid-template-rows: auto minmax(0, 1fr); padding: clamp(16px, 3vh, 34px) 0 clamp(12px, 2.2vh, 26px); }
 
 /* the words stay with the picture while it plays: the heading on the left, one line and the count on the right */

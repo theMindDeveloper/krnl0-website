@@ -54,6 +54,7 @@
   // Build a heart from the same rounded squares as a habit check-in.
   const grid = document.querySelector('.heart-pixels');
   if (grid) {
+    grid.classList.add('tile-in');
     const limits = [3,2,1,0,0,0,0,1,2,3,4,5,6,7,8];
     const colors = ['#ff593f','#ff7059','#ff836c','#f3604a','#ff9079','#ff654d'];
     limits.forEach((n,y)=>{
@@ -63,6 +64,7 @@
         pixel.setAttribute('x',20*x+1);pixel.setAttribute('y',20*y+1);
         pixel.setAttribute('rx',3.6);pixel.setAttribute('width',18);pixel.setAttribute('height',18);
         pixel.setAttribute('fill',colors[(x*17+y*23+x*y)%colors.length]);
+        pixel.style.setProperty('--d',(Math.hypot(x-8,y-6)*55)+'ms');
         grid.append(pixel);
       }
     });
