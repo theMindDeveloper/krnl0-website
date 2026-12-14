@@ -216,7 +216,9 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
 .hardware .product {position:relative;align-self:end;height:clamp(125px,min(61cqw,29svh),260px);margin-top:5cqw}
 .hardware img {position:absolute;bottom:6%;left:0;width:100%;height:88%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 1.4cqw 1.6cqw #190e2730)}
 .hardware.health img {width:114%;left:-7%;height:127%;bottom:-8%;filter:none}
-.hardware.server img {height:84%}
+.hardware.server img {left:auto;width:auto;height:86%;object-position:right bottom}
+.hardware.server .sync-tablet {right:15%;max-width:83%}
+.hardware.server .sync-handset {right:5%;height:72%;bottom:3%}
 .hardware .product:before {content:"";position:absolute;inset:86% 9% -3%;background:radial-gradient(closest-side,#180b26a6,transparent);filter:blur(1.7cqw)}
 .hardware.health .product:before {display:none}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {

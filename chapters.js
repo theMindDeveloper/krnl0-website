@@ -79,3 +79,32 @@
   layout();
 })();
 
+
+// A local example only. Both views share the same task order.
+(() => {
+  const demo = document.querySelector('.sync-example');
+  if (!demo) return;
+  const list = demo.querySelector('.sync-list');
+  const phone = demo.querySelector('.sync-phone');
+  phone.append(list.cloneNode(true));
+  const screens = [...demo.querySelectorAll('.sync-list')];
+  const arrows = demo.querySelectorAll('.sync-transfer path');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  demo.addEventListener('change', event => {
+    const task = event.target;
+    if (!task.matches('input[type=checkbox]')) return;
+    const source = task.closest('.sync-list');
+    const index = [...source.querySelectorAll('input')].indexOf(task);
+    const target = screens.find(screen => screen !== source);
+    target.querySelectorAll('input')[index].checked = task.checked;
+    const total = source.querySelectorAll('input:checked').length;
+    screens.forEach(screen => {
+      screen.querySelector('small').textContent = total + '/' + screen.querySelectorAll('input').length;
+    });
+    if (calm.matches || task.matches(':focus-visible')) return;
+    const arrow = arrows[screens.indexOf(source)];
+    arrow.getAnimations().forEach(animation => animation.cancel());
+    arrow.animate([{color:'#c9f158'}, {color:'inherit'}], {duration:250});
+  });
+  demo.hidden = false;
+})();
