@@ -198,17 +198,27 @@
   .habit-test {width:min(100%,50svh);justify-self:center}
   .sync .product-copy h1 {max-width:10ch;margin:auto;font-size:clamp(43px,min(13.45vw,8.4svh),78px)}
   .sync-in {gap:clamp(22px,3.6svh,36px);grid-template-columns:minmax(0,1fr)}
-  /* On phones the Mac sits above three separate screens, with no overlap. */
-  .sync .lineup {
-    width:min(100%,49svh,460px);aspect-ratio:auto;display:grid;
-    grid-template-columns:1fr 15% 1fr;gap:clamp(10px,1.8svh,20px) 4%;align-items:center;
-    grid-template-areas:"mac mac mac" "tablet phone ink";
+  /* One back plane, with the smaller devices in front of the keyboard. */
+  .sync .lineup {width:min(100%,52svh,540px);aspect-ratio:1.24;--travel:0}
+  .lineup .monitor {
+    width:94%;left:3%;
+    transform:translateY(calc(5cqw * var(--travel))) scale(calc(1 - .04 * var(--travel)));
+    transform-origin:50% 25%;
   }
-  .sync .lineup>div {position:static;width:100%}
-  .sync .lineup .monitor {grid-area:mac;width:72%;justify-self:center}
-  .lineup .mobile {grid-area:phone}
-  .lineup .ipad {grid-area:tablet}
-  .lineup .e-reader {grid-area:ink}
+  .lineup .ipad {width:39%;bottom:6%;transform:translateY(calc(-2cqw * var(--travel)))}
+  .lineup .mobile {
+    width:21%;left:30%;
+    transform:translate(calc(-2cqw * var(--travel)),calc(-5cqw * var(--travel))) rotate(calc(-2deg + 2deg * var(--travel)));
+  }
+  .lineup .e-reader {
+    width:44%;bottom:3%;right:1%;
+    transform:translateY(calc(-2cqw * var(--travel))) rotate(calc(1.5deg - 1.5deg * var(--travel)));
+  }
+  @media(max-width:600px) {
+    .lineup .ipad {display:none}
+    .lineup .mobile {width:23%;left:3.5%}
+    .lineup .e-reader {width:53%;right:1.5%}
+  }
   .hosting-in img {max-height:44svh;object-fit:contain}
   .paper-hero {padding-bottom:0;align-content:end;row-gap:2svh}
   .desk-in .product-copy {width:100%}

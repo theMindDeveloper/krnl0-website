@@ -132,7 +132,7 @@ html.still .tool-props:before,html.still .tool-props:after {animation:none}
 /* E-paper */
 .ink-first .ink-art {width:min(108%,79svh);display:grid;place-items:center}
 .ink-first .ink-art .pixel-day {opacity:.85}
-.ink-first .desk-display {position:absolute;width:118%;height:auto;max-width:none;top:11%;left:-14%;filter:drop-shadow(0 3cqw 2.2cqw #110c24a3)}
+.ink-first .desk-display {position:absolute;width:100%;height:auto;max-width:none;top:28%;left:-1%;transform:perspective(220cqw) rotateY(-9deg) rotateZ(4deg);filter:drop-shadow(0 3cqw 2.2cqw #110c24a3)}
 .ink-guide .ink-modes {padding:clamp(34px,6svh,78px) 0}
 .ink-modes .ink-index {grid-template-columns:1fr auto}
 .ink-modes .ink-index .ink-pick button[aria-pressed=true] {background:#19151e;color:white}

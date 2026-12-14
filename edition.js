@@ -82,6 +82,38 @@
     spark.querySelector('circle').setAttribute('cy',y(values.at(-1)));
   }
 
+  // Let the keyboard recede behind the two foreground screens as the page scrolls.
+  const devices = document.querySelector('.sync .lineup');
+  if (devices) {
+    const motion = matchMedia('(max-width:760px) and (prefers-reduced-motion:no-preference)');
+    let frame = 0, last = -1;
+    function drawDepth() {
+      frame = 0;
+      const progress = Math.min(1, Math.max(0, scrollY / (innerHeight * .65)));
+      if (progress === last) return;
+      last = progress;
+      devices.style.setProperty('--travel', progress);
+    }
+    function queueDepth() {
+      if (!frame) frame = requestAnimationFrame(drawDepth);
+    }
+    function updateDepth() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (motion.matches) {
+        drawDepth();
+        addEventListener('scroll', queueDepth, {passive:true});
+      } else {
+        removeEventListener('scroll', queueDepth);
+        last = -1;
+        devices.style.removeProperty('--travel');
+      }
+    }
+    motion.addEventListener('change', updateDepth);
+    addEventListener('resize', updateDepth);
+    updateDepth();
+  }
+
   const picker = document.querySelector('.dv-looks');
   if(picker) {
     const descriptions = {
