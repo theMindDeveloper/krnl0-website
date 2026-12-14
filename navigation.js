@@ -16,6 +16,7 @@
 (() => {
   const motifs = [
     ['.overture', 'day', '#cafa58'],
+    ['.sk-hero', 'binary', '#cafa58'],
     ['.vital', 'pulse', '#ff775c'],
     ['.sync', 'sync', '#a8bbff'],
     ['.ink-first', 'ink', '#bf9afa'],
@@ -57,6 +58,23 @@
       }
       ctx.lineWidth = 1.4;
       ctx.stroke();
+      return;
+    }
+    if (kind === 'binary') {
+      // Ones and zeros ride a slow wave from right to left: the skill page's own line.
+      const step = 13, drift = (t*38)%step;
+      ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let lane=-1; lane<=1; lane++) {
+        for (let x=-drift, i=0; x<=width+step; x+=step, i++) {
+          const n = Math.floor((x+t*38)/step), phase = (x/period)*3.2;
+          const y = mid + mid*(.42*Math.sin(phase+t*.18) + .12*Math.cos(phase*1.9-t*.11)) + lane*13;
+          const bit = ((n*2654435761+lane*97)>>>0)%7 < 3 ? '1' : '0';
+          ctx.globalAlpha = (lane ? .32 : .9) * Math.min(1, x/120, (width-x)/120);
+          if (ctx.globalAlpha > 0) ctx.fillText(bit, x, y);
+        }
+      }
+      ctx.globalAlpha = 1;
       return;
     }
     if (kind === 'sync') {
@@ -162,4 +180,17 @@
       nav.querySelectorAll('a')[1].classList.toggle('reading-tools',entry.isIntersecting);
     },{rootMargin:'-30% 0px -30%'}).observe(lab);
   }
+})();
+
+
+// The pixel KRNL0 at the foot of every page builds itself one tile at a time, left to right, when it comes into view.
+(() => {
+  const mark = document.querySelector('.pixel-brand svg');
+  if (!mark || !('IntersectionObserver' in window)) return;
+  mark.querySelectorAll('g').forEach((g) => {
+    const gx = parseFloat((g.getAttribute('transform') || '').replace(/[^\d.]+/, '')) || 0;
+    g.querySelectorAll('rect').forEach((r) => r.style.setProperty('--d', ((gx + +r.getAttribute('x')) * 22 + +r.getAttribute('y') * 14) + 'ms'));
+  });
+  mark.classList.add('tile-wait');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { mark.classList.remove('tile-wait'); mark.classList.add('tile-in'); io.disconnect(); } }, { threshold: 0.4 }).observe(mark);
 })();

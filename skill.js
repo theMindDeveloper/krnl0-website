@@ -1,4 +1,4 @@
-// The skill page hero: a glyph from each agent's own terminal (Claude Code's spark, Codex's >_, Gemini CLI's
+// The skill page hero: a glyph from each agent's own terminal (an original pixel creature for Claude Code, Codex's boxed >_, Gemini CLI's
 // four-point star) drawn in the same rounded tiles as Health's heart, with the agent's terminal adding plans to
 // KRNL0 over it. The tiles move from one glyph to the next. Copy buttons copy their command.
 (() => {
@@ -10,6 +10,7 @@
     const buttons = [...hero.querySelectorAll('.sk-agents button')];
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const W = 17, H = 15, CX = 8, CY = 7;
+    const EYES = [[6, 4], [6, 5], [10, 4], [10, 5]];
 
     // which tiles each glyph uses
     const seg = (px, py, ax, ay, bx, by) => {
@@ -17,14 +18,21 @@
       return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
     };
     const SHAPES = {
-      claude: (x, y) => {               // an eight-ray spark
-        const dx = x - CX, dy = y - CY, r = Math.hypot(dx, dy);
-        if (r > 7.3) return false;
-        if (r < 1.7) return true;
-        const a = Math.atan2(dy, dx), k = Math.round(a / (Math.PI / 4)) * (Math.PI / 4);
-        return Math.abs(Math.sin(a - k)) * r < (r < 4 ? 0.95 : 0.75);
+      claude: (x, y) => {               // an original little creature: antennae, a body with two eyes, arms and feet
+        if (EYES.some(([ex, ey]) => ex === x && ey === y)) return false;
+        if ((x === 6 || x === 10) && y === 0) return true;
+        if ((x === 7 || x === 9) && y === 1) return true;
+        if (y >= 2 && y <= 8 && x >= 4 && x <= 12) return !((x === 4 || x === 12) && (y === 2 || y === 8));
+        if ((x === 2 || x === 3 || x === 13 || x === 14) && y === 5) return true;
+        if ((x === 2 || x === 14) && y === 4) return true;
+        if ((x === 5 || x === 6 || x === 10 || x === 11) && (y === 9 || y === 10)) return true;
+        return false;
       },
-      codex: (x, y) => seg(x, y, 1.5, 1, 7, 5.5) < 1.05 || seg(x, y, 7, 5.5, 1.5, 10) < 1.05 || (y >= 9 && y <= 10 && x >= 9 && x <= 15),
+      codex: (x, y) => {                // >_ in a box, as at the top of Codex's terminal
+        const edge = (y === 0 || y === 9) && x >= 1 && x <= 15 || (x === 1 || x === 15) && y >= 0 && y <= 9;
+        if (edge) return !((x === 1 || x === 15) && (y === 0 || y === 9));
+        return [[3,2],[4,3],[5,4],[4,5],[3,6]].some(([cx, cy]) => cx === x && cy === y) || (y === 6 && x >= 8 && x <= 12);
+      },
       gemini: (x, y) => {               // a four-point star
         const dx = Math.abs(x - CX) / 7.4, dy = Math.abs(y - CY) / 7.4;
         return Math.sqrt(dx) + Math.sqrt(dy) <= 1.02;
@@ -32,7 +40,7 @@
     };
     const COLORS = {
       claude: ['#ff593f', '#ff7059', '#ff836c', '#f3604a', '#ff9079', '#ff654d'],
-      codex: ['#20cde5', '#3fd7ec', '#62e0f1', '#14bcd4', '#86e8f5', '#2fc6dd'],
+      codex: ['#f4f4f2', '#e2e2df', '#d0d0cc', '#ffffff', '#bdbdb8', '#ececea'],
       gemini: ['#ab94fc', '#9b82f7', '#bca9ff', '#8f74f2', '#c9b9ff', '#a58cfa'],
     };
     const tiles = [];
@@ -43,6 +51,16 @@
       r.style.transitionDelay = (Math.hypot(x - CX, y - CY) * 22) + 'ms';
       r.classList.add('off'); svg.append(r); tiles.push({ r, x, y });
     }
+    let blink = 0;
+    const blinkLoop = () => {
+      clearTimeout(blink);
+      if (current !== 'claude' || still.matches) return;
+      blink = setTimeout(() => {
+        const eyes = tiles.filter(({ x, y }) => EYES.some(([ex, ey]) => ex === x && ey === y));
+        eyes.forEach(({ r }) => { r.style.transitionDelay = '0ms'; r.setAttribute('fill', COLORS.claude[0]); r.classList.remove('off'); });
+        setTimeout(() => { eyes.forEach(({ r }) => r.classList.add('off')); blinkLoop(); }, 160);
+      }, 2600 + Math.random() * 2200);
+    };
     const draw = (agent) => tiles.forEach(({ r, x, y }) => {
       const on = SHAPES[agent](x, y);
       r.classList.toggle('off', !on);
@@ -80,7 +98,7 @@
       const id = ++run; clearTimeout(timer); current = agent;
       hero.dataset.agent = agent; art.dataset.agent = agent; term.dataset.skin = agent;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.agent === agent)));
-      draw(agent); bar.textContent = SCRIPTS[agent].bar; body.textContent = ''; result.classList.remove('on');
+      current = agent; draw(agent); blinkLoop(); bar.textContent = SCRIPTS[agent].bar; body.textContent = ''; result.classList.remove('on');
       const s = SCRIPTS[agent];
       if (still.matches) { s.lines.forEach(([c, h]) => line(c, h.replace(/^> /, '&gt; '), false)); result.classList.add('on'); return; }
       for (const [cls, html, delay, typed, added] of s.lines) {

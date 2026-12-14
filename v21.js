@@ -55,9 +55,15 @@
     const NAMES = chapters.map(s=>s.dataset.chapter[0].toUpperCase()+s.dataset.chapter.slice(1));
     function present(image,text){
       image.loading='eager';
+      if (image.hidden) { image.classList.remove('shot-in'); void image.offsetWidth; image.classList.add('shot-in'); }
       shots.forEach(s=>s.hidden=s!==image);
       copy.textContent=text;
     }
+    // Every tool's picture is fetched and decoded before it is asked for, once the section is near,
+    // so a tap shows it at once instead of waiting a second or two for the download.
+    const warm = () => shots.forEach(s=>{ s.loading='eager'; if (s.decode) s.decode().catch(()=>{}); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e],io)=>{ if (e.isIntersecting) { warm(); io.disconnect(); } },{rootMargin:'1600px 0px'}).observe(lab);
+    else warm();
     const questions = [
       'How much focus time did you log each day?',
       'Which hours do you use most for focused work?',
