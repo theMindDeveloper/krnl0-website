@@ -358,3 +358,6 @@ html::-webkit-scrollbar {display:none}
   .v21 .overture .composition .keycap {display:none}
   .v21 .overture .composition .timepiece {z-index:4;width:44vw;left:-18vw;top:20%}
 }
+/* the calendar sits level with the space between the headline and the buttons */
+@media (min-width:641px) { .v21 .overture .composition .date {bottom:auto;top:47%} }
+@media (max-width:640px) and (orientation:portrait) { .v21 .overture .composition .date {bottom:auto;top:52%;width:34vw;right:-5vw} }
