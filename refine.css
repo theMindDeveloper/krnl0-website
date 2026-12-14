@@ -326,7 +326,10 @@ main .answers-list p {padding:0 5% 24px 0;margin:0}
  .ink-spec p {margin-inline:auto}
  .compare-link {margin:8px 0 0 14px;font-size:14px}
 }
-@media(max-width:380px){.sync .compare-link {display:flex;justify-content:center;margin:4px 0 0}}
+@media(max-width:380px){
+ .sync .product-copy .action {padding-inline:14px;gap:8px}
+ .sync .compare-link {margin-left:12px}
+}
 
 :is(.still,.offstage) :is(.eyes,.mouth) {animation-play-state:paused}
 
