@@ -13,7 +13,7 @@
 
   // a link to a section of the home page may open there (the home page otherwise always opens at the top)
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href^="index.html#"]'); if (!a) return;
+    const a = e.target.closest && e.target.closest('a[href^="./#"]'); if (!a) return;
     try { sessionStorage.setItem('krnl-jump', '#' + a.getAttribute('href').split('#')[1]); } catch (_) {}
   });
 
