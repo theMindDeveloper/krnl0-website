@@ -361,3 +361,6 @@ html::-webkit-scrollbar {display:none}
 /* the calendar sits level with the space between the headline and the buttons */
 @media (min-width:641px) { .v21 .overture .composition .date {bottom:auto;top:47%} }
 @media (max-width:640px) and (orientation:portrait) { .v21 .overture .composition .date {bottom:auto;top:52%;width:34vw;right:-5vw} }
+
+/* Inside KRNL0: no panel behind the window, only the dot grid on the section's own black */
+.v21 #tools .still-life {background:transparent}

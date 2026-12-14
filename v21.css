@@ -311,7 +311,7 @@
 @media (max-width:380px){ .v21 .layouts .shots img {max-height:calc(100svh - var(--bar) - 266px)} .v21 .tool-shot img {max-height:calc(100svh - var(--bar) - 2*var(--pad) - 266px)} }
 @media (max-width:380px){ .v21 .layouts .shots img {max-height:calc(100svh - var(--bar) - 280px)} .v21 .tool-shot img {max-height:calc(100svh - var(--bar) - 2*var(--pad) - 280px)} }
 /* the One canvas scene: cut-outs follow the windows' real corners; the hairlines belong to the floating state and fade once every window has landed */
-.v21 .asm-s, .v21 .asm-w {border-radius:calc(18px * var(--u))}
+.v21 .asm-s, .v21 .asm-w {border-radius:calc(23px * var(--u))}
 .v21 .asm-board {border-radius:calc(20px * var(--u))}
 .v21 .asm-w, .v21 .asm-board {transition:box-shadow .5s ease}
 .v21 .asm.is-one .asm-w, .v21 .asm.is-one .asm-board, .v21 .asm.is-still .asm-w, .v21 .asm.is-still .asm-board {box-shadow:none}

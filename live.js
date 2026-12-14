@@ -104,7 +104,7 @@
         // (or, on a screen too short for that, when the heading reaches the top bar)
         const vh = tall(), r = scene.getBoundingClientRect(), bar = document.querySelector('.hd'), top = (bar ? bar.offsetHeight : 68) + 16;
         const mid = top - 16 + (vh - top + 16 - r.height) / 2;
-        const start = vh - r.height * 0.6, end = Math.max(top - 8, Math.min(start - 180, Math.max(mid, top + (r.top - pin.getBoundingClientRect().top))));
+        const start = vh - r.height * 0.15, end = Math.max(top - 8, Math.min(start - 180, Math.max(mid - vh * 0.26, top + (r.top - pin.getBoundingClientRect().top))));
         pT = clamp((start - r.top) / (start - end));
         return;
       }

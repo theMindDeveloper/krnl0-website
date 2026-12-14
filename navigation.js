@@ -132,7 +132,7 @@
   control.className='signal-switch';
   const pref=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=false;
-  try { paused=paused||localStorage.getItem('krnl0-motion')==='paused'; }catch{}
+  try { localStorage.removeItem('krnl0-motion'); }catch{}
   function update(){
     document.documentElement.classList.toggle('still',paused);
     control.title=paused?'Play background animation':'Pause background animation';
@@ -143,7 +143,6 @@
   pref.addEventListener('change',schedule);
   resize();
   update();
-  strip.after(control);
   control.addEventListener('click',()=>{
     paused=!paused; update();
     try { localStorage.setItem('krnl0-motion',paused?'paused':'playing'); }catch{}
