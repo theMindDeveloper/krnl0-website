@@ -1,0 +1,53 @@
+/* Nine tools, one canvas: the app's five windows hang around an empty board and drop into their places as you
+   scroll, each landing with a lime ring. When the app is whole the section holds still (the page settles there),
+   and the same task lights up in the Timer, the Clock, the To-dos and the Calendar. */
+.bld {--run:105vh;--hold:48vh;position:relative}
+.js .bld {height:calc(100svh - var(--bar) + var(--run) + var(--hold))}
+.bld-pin {display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(14px,2.4svh,30px);padding:clamp(16px,3svh,34px) 0 clamp(14px,2.6svh,28px)}
+.js .bld-pin {position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}
+.bld-snap {position:absolute;left:0;width:1px;height:1px;top:calc(var(--run) + 12px);scroll-snap-align:start;pointer-events:none}
+html:has(.bld) {scroll-snap-type:y proximity}
+
+/* the five names light up as their windows land */
+.bld-names {list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bld-names li {display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px;border-radius:99px;background:#17181b;color:#8d8e94;font:500 13px/1 var(--f-t);transition:background-color .35s,color .35s}
+.bld-names li:before {content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
+.bld-names li.on {background:#1f2414;color:var(--accent)}
+.bld-said {margin:0;min-height:1.4em;font:500 15px/1.35 var(--f-t);color:var(--accent);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+.bld.is-done .bld-said {opacity:1;transform:none}
+
+.bld-stage {position:relative;min-height:0;container-type:size}
+.bld-flat {display:block;width:100%;height:auto;border-radius:14px}
+.js .bld-flat {display:none}
+.bld-board {--u:.6;position:absolute;left:50%;top:50%;width:calc(1600px * var(--u));height:calc(976px * var(--u));translate:-50% -50%;border-radius:calc(14px * var(--u));
+  background:radial-gradient(#ffffff16 calc(1.1px * var(--u) + .4px),transparent calc(1.5px * var(--u) + .5px)) 0 0/calc(24px * var(--u)) calc(24px * var(--u)),#08090d;box-shadow:0 0 0 1px #ffffff12,0 40px 80px -30px #000c}
+.no-js .bld-board,html:not(.js) .bld-board {display:none}
+.bld-bar,.bld-w {position:absolute;background-image:image-set(url("assets/app/board-1600.webp") 1x,url("assets/app/board.webp") 2x);background-repeat:no-repeat;background-size:calc(1600px * var(--u)) calc(976px * var(--u))}
+.bld-bar {left:0;top:0;width:100%;height:calc(47px * var(--u));background-position:0 0;border-radius:calc(14px * var(--u)) calc(14px * var(--u)) 0 0}
+.bld-slot,.bld-w,.bld-hl {position:absolute;left:calc(var(--x) * var(--u) * 1px);top:calc(var(--y) * var(--u) * 1px);width:calc(var(--w) * var(--u) * 1px);height:calc(var(--h) * var(--u) * 1px);border-radius:calc(23px * var(--u))}
+.bld-slot {border:1.5px dashed #c9f15840;transition:border-color .4s}
+.bld-w {display:block;background-position:calc(var(--x) * var(--u) * -1px) calc(var(--y) * var(--u) * -1px);background-color:#1c1d21;will-change:transform;
+  box-shadow:0 0 0 1px #ffffff14,0 calc(46px * var(--u) + 10px) calc(70px * var(--u) + 14px) -10px #000d;transition:box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.bld-w.is-down {box-shadow:0 0 0 1px #ffffff0d}
+.bld-w:after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2.5px var(--accent);opacity:0;pointer-events:none}
+.bld-w.ping:after {animation:bld-ping .75s cubic-bezier(.22,1,.36,1)}
+@keyframes bld-ping {from{opacity:1;transform:scale(1)} to{opacity:0;transform:scale(1.04)}}
+.bld-w:focus-visible {outline:2.5px solid var(--accent);outline-offset:3px}
+@media (hover:hover){ .bld.is-done .bld-w:hover {box-shadow:0 0 0 2px var(--accent)} }
+
+/* the same task, four places: outlined once the app is whole */
+.bld-hl {border-radius:calc(10px * var(--u));box-shadow:0 0 0 2px var(--accent),0 0 0 6px #c9f15826;opacity:0;transform:scale(1.06);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:3}
+.bld.is-done .bld-hl {opacity:1;transform:none}
+.bld.is-done .bld-hl:nth-of-type(2) {transition-delay:.18s} .bld.is-done .bld-hl:nth-of-type(3) {transition-delay:.36s} .bld.is-done .bld-hl:nth-of-type(4) {transition-delay:.54s}
+
+@media (max-width:760px){
+  .bld {--run:115vh;--hold:42vh}
+  .bld-names {justify-content:center}
+  .bld-names li {min-height:26px;padding:0 10px;font-size:12px}
+  .bld-said {text-align:center;font-size:14px}
+  .bld-hl {box-shadow:0 0 0 1.5px var(--accent),0 0 0 4px #c9f15826}
+}
+@media (prefers-reduced-motion:reduce),(max-height:560px){
+  .js .bld {height:auto} .js .bld-pin {position:relative;height:auto} .bld-stage {aspect-ratio:1600/976} .bld-snap {display:none}
+  html:has(.bld) {scroll-snap-type:none}
+}
