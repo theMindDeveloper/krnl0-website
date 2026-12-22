@@ -1,0 +1,86 @@
+/* What does the server add? Four points on the left, the real device on a dotted disc on the right. */
+@property --dot {syntax:"<color>";inherits:true;initial-value:#b49aff}
+@property --grow {syntax:"<percentage>";inherits:true;initial-value:100%}
+.adds {--dot:#b49aff;background:#09090b;color:#f7f7f6;font:450 18px/1.42 var(--f-t);letter-spacing:-.024em;transition:--dot .5s}
+.adds-in {box-sizing:border-box;width:var(--frame);margin:auto;min-height:min(calc(100svh - var(--bar) - 1px),860px);padding:clamp(28px,5svh,60px) 0;display:grid;grid-template:"t s" auto "l s" 1fr/minmax(0,41fr) minmax(0,55fr);column-gap:4%;align-content:center}
+.adds-top {grid-area:t;padding-top:clamp(0px,calc((100svh - 700px)*.18),36px)}
+.adds h2 {margin:0;font:540 clamp(44px,min(5.3vw,9svh),76px)/.99 var(--f-t);letter-spacing:-.068em}
+.adds-top p {margin:18px 0 0;color:#b9b9c3;text-wrap:pretty}
+.adds ul {grid-area:l;align-self:start;list-style:none;margin:clamp(16px,3.4svh,34px) 0 0;padding:0}
+.adds li {--own:#b49aff;border-top:1px solid #2f2f34}
+.adds li:nth-child(2) {--own:#ff8268}
+.adds li:nth-child(3) {--own:#f3f1e9}
+.adds li:nth-child(4) {--own:#c9f158}
+.adds h3 {margin:0;font:530 clamp(21px,1.8vw,26px)/1.1 var(--f-t);letter-spacing:-.045em}
+.adds h3,.adds h3 button {display:flex;align-items:center;gap:16px;width:100%;min-height:clamp(52px,7.2svh,64px)}
+.adds h3 button {padding:0;border:0;background:none;color:#c3c3ca;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:color .2s}
+.adds h3 button:hover {color:#fff}
+.adds h3 button:focus-visible {outline:2px solid var(--own);outline-offset:-3px;border-radius:10px}
+.adds h3 svg {flex:none;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:color .2s}
+.adds li.on h3 button {color:#fff}
+.adds li.on h3 svg {color:var(--own)}
+.adds li p {margin:0;color:#b9b9c3;text-wrap:pretty;padding:0 0 20px 43px}
+.adds a {color:var(--own);font-weight:560;text-decoration:none}
+.adds a:hover {color:#fff}
+.js .adds .fold {display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s .4s}
+.js .adds .fold>div {overflow:hidden;min-height:0}
+.js .adds li.on .fold {grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--ease),visibility 0s}
+
+.adds-stage {grid-area:s;align-self:center;justify-self:end;position:relative;width:min(100%,calc(100svh - var(--bar) - 70px));aspect-ratio:1;container-type:inline-size}
+.adds-stage:before {content:"";position:absolute;inset:0;--gap:2.04cqw;border-radius:50%;background:radial-gradient(circle,var(--dot) calc(var(--gap)*.28),transparent calc(var(--gap)*.33)) center/var(--gap) var(--gap);mask-image:radial-gradient(closest-side,#000 calc(var(--grow) - 2%),transparent var(--grow))}
+.adds-view {position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.adds-view.on {opacity:1;visibility:visible;transition:opacity .22s}
+.adds-view>* {position:absolute;height:auto;filter:drop-shadow(0 2.4cqw 2.4cqw #0009)}
+.adds-laptop {width:104cqw;max-width:none;left:-2cqw;top:12cqw}
+.adds-ipad {width:86cqw;left:0;top:15cqw}
+.adds-iphone {width:32cqw;right:2cqw;top:27cqw}
+.adds-server {width:90cqw;left:5cqw;top:22cqw}
+.adds-eink {width:98cqw;left:1cqw;top:20cqw}
+@media (prefers-reduced-motion:no-preference) {
+ .adds-stage.go:before {animation:adds-disc .8s var(--ease) both}
+ .adds-stage.go .on>* {animation:adds-rise .7s var(--ease) both}
+ .adds-stage.go .on>:nth-child(2) {animation-delay:.09s}
+ .js .adds-stage.wait:before {--grow:0%}
+ .js .adds-stage.wait .adds-view {opacity:0}
+}
+@keyframes adds-disc {from{--grow:34%}}
+@keyframes adds-rise {from{translate:0 9cqw;opacity:0}}
+
+@media (max-width:850px) {
+ .adds-in {grid-template:"t" auto "s" auto "l" auto/minmax(0,1fr);min-height:0;padding:28px 0;max-width:620px}
+ .adds-top {padding:0}
+ .adds h2 {font-size:clamp(38px,10.4vw,68px)}
+ .adds-top p {display:none}
+ .adds-stage {justify-self:center;width:min(100%,46svh,540px);margin:20px 0 4px}
+ .adds ul {margin-top:16px}
+ .adds li p {font-size:17px;padding:0 0 16px 40px}
+ .adds h3 {font-size:clamp(19px,5vw,25px)}
+ .adds h3,.adds h3 button {min-height:50px;gap:13px}
+}
+@media (max-width:480px) {
+ .adds-in {padding:22px 0 18px}
+ .adds-stage {width:min(88%,37svh);margin-top:14px}
+ .adds-stage:before {--gap:3.1cqw}
+ .adds ul {margin-top:12px}
+ .adds li p {font-size:16px;line-height:1.36;padding-bottom:13px}
+ .adds h3 button {min-height:46px}
+}
+@media (max-height:500px) and (orientation:landscape) {
+ .adds-in {grid-template:"t s" auto "l s" auto/minmax(0,54fr) minmax(0,42fr);min-height:0;max-width:none;padding:14px 0}
+ .adds-top {padding:0}
+ .adds-stage:before {--gap:3.1cqw}
+ .adds h2 {font-size:28px}
+ .adds h2 br,.adds-top p {display:none}
+ .adds-stage {justify-self:end;width:min(100%,calc(100svh - var(--bar) - 40px));margin:0}
+ .adds ul {margin-top:8px}
+ .adds h3 {font-size:18px}
+ .adds h3,.adds h3 button {min-height:44px;gap:12px}
+ .adds h3 svg {width:22px;height:22px}
+ .adds li p {font-size:15px;line-height:1.33;padding:0 0 8px 34px}
+}
+@media (prefers-reduced-motion:reduce) {.adds,.adds *,.js .adds .fold,.js .adds li.on .fold {transition:none!important}}
+@media (max-width:480px) and (max-height:780px) {
+ .adds-in {padding:16px 0 10px}
+ .adds-stage {width:min(84%,33svh);margin-top:10px}
+ .adds ul {margin-top:8px}
+}
