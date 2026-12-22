@@ -38,6 +38,8 @@
 <link rel="stylesheet" href="refine.css?v=e97a2229ac">
 <script src="chapters.js?v=07278eb31d" defer></script>
 <link rel="stylesheet" href="studio26.css?v=e3226aa864">
+<link rel="stylesheet" href="adds.css?v=7132b7071a">
+<script src="adds.js?v=9aa0424693" defer></script>
 </head>
 <body id="top" class="guide server-guide">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,36 +75,23 @@
     </figure>
   </div>
 </section>
-<section id="compare" class="server-story" aria-labelledby="compare-title">
- <div class="studio-width">
-  <div class="sync-story">
+<section id="compare" class="adds" aria-labelledby="compare-title">
+ <div class="adds-in">
+  <div class="adds-top">
    <h2 id="compare-title">What does the<br> server add?</h2>
    <p>Your board lives on your computer. Run KRNL0 Server at home to keep your devices in sync.</p>
-   <figure class="sync-example" hidden>
-    <div class="sync-pair">
-     <div class="sync-desktop" role="group" aria-label="Desktop tasks">
-      <div class="sync-bar"><i></i><i></i><i></i><b>KRNL0</b></div>
-      <div class="sync-list">
-       <strong>Today <small>1/3</small></strong>
-       <label><input type="checkbox" checked><span>Pick photos</span><time>10:00</time></label>
-       <label><input type="checkbox"><span>Edit cover</span><time>11:00</time></label>
-       <label><input type="checkbox"><span>Send PDF</span><time>14:00</time></label>
-      </div>
-     </div>
-     <svg class="sync-transfer" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
-      <path d="M4 13h22V5h4v4h4v4h4v4h-4v4h-4v4h-4v-8H4z"/>
-      <path d="M36 29H14v8h-4v-4H6v-4H2v-4h4v-4h4v-4h4v8h22z"/>
-     </svg>
-     <div class="sync-phone" role="group" aria-label="Phone tasks"></div>
-    </div>
-    <figcaption>Try checking off a task on either screen.</figcaption>
-   </figure>
   </div>
-  <div class="capabilities">
-    <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></svg><h3>Sync across computers</h3><p>Plan your week at home and pick it up on your laptop. Work offline and KRNL0 catches up when you reconnect.</p></div>
-    <div><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>A web app on your own network</h3><p>Open your server address on a phone or tablet. Start a timer, change a plan or tick off a habit in the browser. <a href="#phone">See how</a></p></div>
-    <div><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h6M6 13h12"/></svg><h3>A schedule for your desk</h3><p>Give an <a href="trmnl.html">E-ink display</a> its own read-only key. It can fetch the day’s agenda without changing your board.</p></div>
-    <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 0 6M3 3v6h6m3-2v5l4 2"/></svg><h3>Daily backups</h3><p>Your server keeps a daily copy. Before a big change, you can also <a href="#cmds">make a backup yourself</a>.</p></div>
+  <ul>
+   <li class="on"><h3><button type="button" aria-expanded="true" aria-controls="adds-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></svg>Sync across computers</button></h3><div class="fold" id="adds-1"><div><p>Plan your week at home and pick it up on your laptop. Work offline and KRNL0 catches up when you reconnect.</p></div></div></li>
+   <li><h3><button type="button" aria-expanded="false" aria-controls="adds-2"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>A web app on your own network</button></h3><div class="fold" id="adds-2"><div><p>Open your server address on a phone or tablet. Start a timer, change a plan or tick off a habit in the browser. <a href="#phone">See how</a></p></div></div></li>
+   <li><h3><button type="button" aria-expanded="false" aria-controls="adds-3"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h6M6 13h12"/></svg>A schedule for your desk</button></h3><div class="fold" id="adds-3"><div><p>Give an <a href="trmnl.html">E-ink display</a> its own read-only key. It can fetch the day’s agenda without changing your board.</p></div></div></li>
+   <li><h3><button type="button" aria-expanded="false" aria-controls="adds-4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 0 6M3 3v6h6m3-2v5l4 2"/></svg>Daily backups</button></h3><div class="fold" id="adds-4"><div><p>Your server keeps a daily copy. Before a big change, you can also <a href="#cmds">make a backup yourself</a>.</p></div></div></li>
+  </ul>
+  <div class="adds-stage">
+   <div class="adds-view on"><img class="adds-laptop" src="assets/stills/krnl-macbook-board.webp" width="1867" height="1375" loading="lazy" decoding="async" alt="KRNL0 on a laptop"></div>
+   <div class="adds-view"><img class="adds-ipad" src="assets/stills/krnl-ipad.webp" width="1881" height="1340" loading="lazy" decoding="async" alt="KRNL0 in the browser on a tablet"><img class="adds-iphone" src="assets/stills/krnl-iphone.webp" width="1068" height="2131" loading="lazy" decoding="async" alt="KRNL0 in the browser on a phone"></div>
+   <div class="adds-view"><img class="adds-eink" src="assets/trmnl/graphite-today.webp" width="1536" height="944" loading="lazy" decoding="async" alt="Today’s schedule on an E-ink display"></div>
+   <div class="adds-view"><img class="adds-server" src="assets/studio/server-graphite.webp" width="1254" height="780" loading="lazy" decoding="async" alt="A small home server"></div>
   </div>
  </div>
 </section>

@@ -1,0 +1,19 @@
+/* Inside KRNL0: the drawn week (views.js) and the app window share one stage. */
+.still-life canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#tools:is([data-show=draw],[data-show=land]) .still-life img {opacity:0}
+#tools[data-show] .still-life img {animation:none}
+.tool-props:before,.tool-props:after {transition:scale .5s cubic-bezier(.3,1.5,.5,1) .5s,opacity .2s .5s}
+#tools[data-show=draw] .tool-props:before,#tools[data-show=draw] .tool-props:after {scale:.4;opacity:0;transition:scale .22s,opacity .16s}
+.look-switch {display:none}
+.js #tools .look-switch {display:flex;align-self:center;gap:2px;margin:0 12px 0 auto;padding:3px;border-radius:40px;background:#1b1c20}
+#tools .look-switch button {min-height:38px;padding:0 15px;border:0;border-radius:40px;background:none;color:#b9b9c0;font:500 15px/1 var(--f-t);letter-spacing:-.03em;cursor:pointer;white-space:nowrap}
+#tools .look-switch button:hover {color:#fff}
+#tools .look-switch button[aria-pressed=true] {background:#f7f7f6;color:#111}
+#tools .look-switch button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:851px) and (min-height:821px){ .v21 #tools .still-life {height:clamp(400px,calc(100svh - 442px),640px)} }
+@media(max-width:850px){
+ .js #tools .switch-tools {display:none}
+ .js #tools .look-switch {margin-right:0}
+ #tools .look-switch button {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){ .tool-props:before,.tool-props:after {transition:none!important} }
