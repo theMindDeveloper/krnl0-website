@@ -177,7 +177,7 @@
   }
 
   let view = Math.max(0, VIEWS.indexOf(root.dataset.art)) + (still ? 8 : 0), from = null, start = 0, raf = 0, on = false, hover = null, open = still ? 1 : 0, openAt = 0;
-  const LAST = 1200, LAND = 1050;
+  const LAST = 700, LAND = 600;
   const state = (s) => { if (root.dataset.show !== s) root.dataset.show = s; };
   function shot(q, a, s) {   // the app window, as it comes up under the tiles or stays behind while they lift off
     const i = shots[VIEWS[q]]; if (a <= 0 || !i || !i.complete || !i.naturalWidth) return;
@@ -284,8 +284,8 @@
   // After the drawing comes the window. Until someone takes over, the next tool follows, once round.
   function plan(wait) {
     clearTimeout(timer); title.setAttribute('aria-live', taken ? 'polite' : 'off'); if (!on || still) return;
-    if (view < 8) timer = setTimeout(() => (paused() ? plan() : show(view + 8)), wait || LAST + (taken ? 1000 : 1400));
-    else if (!taken && turns < keys.length - 1) timer = setTimeout(() => { if (paused()) return plan(); if (taken) return; turns++; const k = keys[(keys.findIndex((k) => k.dataset.kind === root.dataset.art) + 1) % keys.length]; own = k.dataset.kind; k.click(); }, LAND + 2100);
+    if (view < 8) timer = setTimeout(() => (paused() ? plan() : show(view + 8)), wait || LAST + (taken ? 350 : 700));
+    else if (!taken && turns < keys.length - 1) timer = setTimeout(() => { if (paused()) return plan(); if (taken) return; turns++; const k = keys[(keys.findIndex((k) => k.dataset.kind === root.dataset.art) + 1) % keys.length]; own = k.dataset.kind; k.click(); }, LAND + 1800);
   }
   const take = () => { if (taken) return; taken = true; if (view > 7) plan(); };
   root.addEventListener('pointerdown', take); root.addEventListener('keydown', take);
@@ -304,7 +304,7 @@
       return Math.abs(u) <= p.L / 2 && Math.abs(w) <= p.T / 2;
     }) || null;
   }
-  canvas.addEventListener('click', (e) => { const t = hit(e); if (!t) return; plan(2500); if (view === 5) t.tickT = t.tickT ? 0 : 1; else t.doneT = t.doneT ? 0 : 1; wake(); });
+  canvas.addEventListener('click', (e) => { const t = hit(e); if (!t) return; plan(1500); if (view === 5) t.tickT = t.tickT ? 0 : 1; else t.doneT = t.doneT ? 0 : 1; wake(); });
   if (matchMedia('(hover: hover)').matches) {
     canvas.addEventListener('pointermove', (e) => { const t = hit(e); if (t === hover) return; hover = t; canvas.style.cursor = t ? 'pointer' : ''; if (view === 0) wake(); });
     canvas.addEventListener('pointerleave', () => { hover = null; if (view === 0) wake(); });
