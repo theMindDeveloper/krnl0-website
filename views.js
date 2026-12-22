@@ -273,25 +273,25 @@
   let zero = performance.now(); const wake = () => { if (!raf && on) raf = requestAnimationFrame(draw); };
 
   // ---- choosing a view. The tool buttons own the choice: the tiles fly to that tool, then land in its window.
-  let timer = 0, taken = still, turns = 0, own = '', pinned = false;
-  const title = root.querySelector('#tool-title'), hows = [...root.querySelectorAll('.look-switch button')];
-  const mark = () => hows.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.how === 'app') === view > 7)));
+  let timer = 0, taken = still, turns = 0, own = '';
+  const title = root.querySelector('#tool-title');
   function show(v) {
     if (v === view) return; const calm = paused();
     from = calm ? null : { view, pure: !from, long: v > 7 ? LAND : LAST, poses: items.map((t) => ({ ...(t.p || pose(view, t)) })) };
-    if (openAt) open = 1; view = v; start = performance.now(); if (v === 3) zero = start; hover = null; canvas.style.cursor = ''; mark();
+    if (openAt) open = 1; view = v; start = performance.now(); if (v === 3) zero = start; hover = null; canvas.style.cursor = '';
     state(v > 7 ? 'land' : 'draw'); cancelAnimationFrame(raf); raf = 0; if (on || calm) draw(start); plan();
   }
   // After the drawing comes the window. Until someone takes over, the next tool follows, once round.
-  function plan() {
+  function plan(wait) {
     clearTimeout(timer); title.setAttribute('aria-live', taken ? 'polite' : 'off'); if (!on || still) return;
-    if (view < 8) { if (!pinned) timer = setTimeout(() => (paused() ? plan() : show(view + 8)), LAST + (taken ? 1500 : 1800)); }
+    if (view < 8) timer = setTimeout(() => (paused() ? plan() : show(view + 8)), wait || LAST + (taken ? 1000 : 1400));
     else if (!taken && turns < keys.length - 1) timer = setTimeout(() => { if (paused()) return plan(); if (taken) return; turns++; const k = keys[(keys.findIndex((k) => k.dataset.kind === root.dataset.art) + 1) % keys.length]; own = k.dataset.kind; k.click(); }, LAND + 2100);
   }
   const take = () => { if (taken) return; taken = true; if (view > 7) plan(); };
   root.addEventListener('pointerdown', take); root.addEventListener('keydown', take);
-  new MutationObserver(() => { const q = VIEWS.indexOf(root.dataset.art); if (q < 0 || q === view % 8) return; if (root.dataset.art !== own) take(); own = ''; pinned = false; show(paused() ? q + 8 : q); }).observe(root, { attributes: true, attributeFilter: ['data-art'] });
-  hows.forEach((b) => b.addEventListener('click', () => { pinned = b.dataset.how !== 'app'; show(view % 8 + (pinned ? 0 : 8)); plan(); }));
+  new MutationObserver(() => { const q = VIEWS.indexOf(root.dataset.art); if (q < 0 || q === view % 8) return; if (root.dataset.art !== own) take(); own = ''; show(paused() ? q + 8 : q); }).observe(root, { attributes: true, attributeFilter: ['data-art'] });
+  // the chosen tool, pressed again, plays its transition again
+  keys.forEach((k) => k.addEventListener('click', () => { if (view > 7 && k.dataset.kind === VIEWS[view - 8] && !paused()) show(view - 8); }));
 
   // ---- ticking a task: done here is done in every view
   function hit(e) {
@@ -304,7 +304,7 @@
       return Math.abs(u) <= p.L / 2 && Math.abs(w) <= p.T / 2;
     }) || null;
   }
-  canvas.addEventListener('click', (e) => { const t = hit(e); if (!t) return; pinned = true; clearTimeout(timer); if (view === 5) t.tickT = t.tickT ? 0 : 1; else t.doneT = t.doneT ? 0 : 1; wake(); });
+  canvas.addEventListener('click', (e) => { const t = hit(e); if (!t) return; plan(2500); if (view === 5) t.tickT = t.tickT ? 0 : 1; else t.doneT = t.doneT ? 0 : 1; wake(); });
   if (matchMedia('(hover: hover)').matches) {
     canvas.addEventListener('pointermove', (e) => { const t = hit(e); if (t === hover) return; hover = t; canvas.style.cursor = t ? 'pointer' : ''; if (view === 0) wake(); });
     canvas.addEventListener('pointerleave', () => { hover = null; if (view === 0) wake(); });
@@ -313,5 +313,5 @@
   new ResizeObserver(() => { measure(); from = null; if (W > 0) draw(performance.now()); }).observe(stage);
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { if (!openAt) openAt = performance.now(); wake(); } plan(); }, { threshold: .4 }).observe(stage);
   document.fonts.load('560 15px Geist').then(wake);
-  state(still ? 'app' : 'draw'); mark(); measure();
+  state(still ? 'app' : 'draw'); measure();
 })();
